@@ -1,0 +1,1071 @@
+{
+  "$description": "Inhoud van de vakpagina (Vakken > vak). Per vak: korte beschrijving, lesmomenten, cursus in modules en toetsen. De opdrachten komen uit assignments.json (zelfde courseId). Elke module heeft weeks (label) en files: theorie (dia's), labo of oefening, en extra (startbestanden, checklist of opname). Cijfers per onderdeel = 'grade' van opdrachten en toetsen (op 20, null = nog geen cijfer); 'weight' = aandeel in het eindcijfer in %, opdrachten + toetsen = 100. Het gemiddelde in results.json is het gemiddelde van de cijfers die er al zijn. Per toets: description (leerstof), details (form, location, duration, bring) en submission (null = geen inzending; type quiz, upload of form met opensAt en closesAt). Voor opensAt kan je nog niet indienen. Per toets: description (leerstof), details (form, location, duration, bring) en submission (null = geen inzending; type quiz, upload of form met opensAt en closesAt). Voor opensAt kan je nog niet indienen.",
+  "today": "2026-11-19",
+  "scale": {
+    "max": 20,
+    "pass": 10
+  },
+  "attemptRules": {
+    "max": 3,
+    "counts": "laatste",
+    "text": "Je kan tot 3 keer indienen. De laatste poging telt."
+  },
+  "courses": [
+    {
+      "courseId": "idv",
+      "description": "Je leert interfaces ontwerpen die voor iedereen werken: van design system en toegankelijkheid tot datavisualisatie in React.",
+      "schedule": "Wo 08:30 les · Do 10:45 labo · B.105",
+      "modules": [
+        {
+          "id": "idv-m1",
+          "title": "Design herhaling",
+          "description": "Kleur, typografie en layout: de regels waarmee je elk scherm nakijkt.",
+          "items": "3 lessen · slides en checklist",
+          "weeks": "Week 1–3",
+          "files": [
+            {
+              "id": "idv-m1-f1",
+              "type": "theorie",
+              "label": "Theorie",
+              "title": "Dia's: Design herhaling",
+              "format": "PDF",
+              "size": "2,1 MB"
+            },
+            {
+              "id": "idv-m1-f3",
+              "type": "extra",
+              "label": "Extra",
+              "title": "Design checklist",
+              "format": "PDF",
+              "size": "180 kB"
+            }
+          ]
+        },
+        {
+          "id": "idv-m2",
+          "title": "Design systems",
+          "description": "Tokens, components en variables in Figma, in light en dark mode.",
+          "items": "2 lessen · slides en oefening",
+          "weeks": "Week 4–5",
+          "files": [
+            {
+              "id": "idv-m2-f1",
+              "type": "theorie",
+              "label": "Theorie",
+              "title": "Dia's: Design systems",
+              "format": "PDF",
+              "size": "3,4 MB"
+            },
+            {
+              "id": "idv-m2-f2",
+              "type": "oefening",
+              "label": "Oefening",
+              "title": "Oefening: Design systems",
+              "format": "PDF",
+              "size": "310 kB"
+            },
+            {
+              "id": "idv-m2-f3",
+              "type": "extra",
+              "label": "Extra",
+              "title": "Opname van de les",
+              "format": "Video",
+              "size": "52 min"
+            }
+          ]
+        },
+        {
+          "id": "idv-m3",
+          "title": "Affordances en accessibility",
+          "description": "Signifiers, states en WCAG AA in design en code.",
+          "items": "2 lessen · slides en labo",
+          "weeks": "Week 6–7",
+          "files": [
+            {
+              "id": "idv-m3-f1",
+              "type": "theorie",
+              "label": "Theorie",
+              "title": "Dia's: Affordances en accessibility",
+              "format": "PDF",
+              "size": "4,8 MB"
+            },
+            {
+              "id": "idv-m3-f2",
+              "type": "labo",
+              "label": "Labo",
+              "title": "Labo-opgave: Affordances en accessibility",
+              "format": "PDF",
+              "size": "420 kB"
+            },
+            {
+              "id": "idv-m3-f3",
+              "type": "extra",
+              "label": "Extra",
+              "title": "Startbestanden labo",
+              "format": "ZIP",
+              "size": "1,2 MB"
+            }
+          ]
+        },
+        {
+          "id": "idv-m4",
+          "title": "Datavisualisatie",
+          "description": "De juiste grafiek kiezen en ze zelf bouwen in SVG.",
+          "items": "3 lessen · slides en labo",
+          "weeks": "Week 8–10",
+          "files": [
+            {
+              "id": "idv-m4-f1",
+              "type": "theorie",
+              "label": "Theorie",
+              "title": "Dia's: Datavisualisatie",
+              "format": "PDF",
+              "size": "1,6 MB"
+            },
+            {
+              "id": "idv-m4-f2",
+              "type": "labo",
+              "label": "Labo",
+              "title": "Labo-opgave: Datavisualisatie",
+              "format": "PDF",
+              "size": "420 kB"
+            },
+            {
+              "id": "idv-m4-f3",
+              "type": "extra",
+              "label": "Extra",
+              "title": "Startbestanden labo",
+              "format": "ZIP",
+              "size": "1,2 MB"
+            }
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "id": "idv-t1",
+          "title": "Tussentijdse quiz: design checklist",
+          "type": "quiz",
+          "date": "2026-11-06T10:45:00+01:00",
+          "weight": 10,
+          "grade": 15,
+          "description": "Vragen over kleur, typografie, layout en contrast uit de design checklist.",
+          "details": {
+            "form": "Online quiz · gesloten boek",
+            "location": "Online, op het leerplatform (tijdens de les)",
+            "duration": "30 min",
+            "bring": "Je laptop"
+          },
+          "submission": {
+            "type": "quiz",
+            "opensAt": "2026-11-06T10:45:00+01:00",
+            "closesAt": "2026-11-06T11:15:00+01:00",
+            "text": "Quiz op het leerplatform"
+          }
+        },
+        {
+          "id": "idv-t2",
+          "title": "Examen (schriftelijk)",
+          "type": "examen",
+          "date": "2027-01-22T09:00:00+01:00",
+          "weight": 30,
+          "grade": null,
+          "description": "Alle leerstof: design checklist, design systems, accessibility en datavisualisatie. Je reviewt een scherm en verbetert het.",
+          "details": {
+            "form": "Schriftelijk · gesloten boek",
+            "location": "Lokaal B.105",
+            "duration": "2 uur",
+            "bring": "Studentenkaart en een pen"
+          },
+          "submission": null
+        }
+      ]
+    },
+    {
+      "courseId": "fe",
+      "description": "Je bouwt toegankelijke, responsive websites met moderne HTML en CSS, en zet je eerste stappen in JavaScript.",
+      "schedule": "Ma 08:30 les · Do 08:30 labo · B.214",
+      "modules": [
+        {
+          "id": "fe-m1",
+          "title": "Semantische HTML",
+          "description": "Landmarks, koppen en formulieren die een screen reader begrijpt.",
+          "items": "2 lessen · slides en labo",
+          "weeks": "Week 1–2",
+          "files": [
+            {
+              "id": "fe-m1-f1",
+              "type": "theorie",
+              "label": "Theorie",
+              "title": "Dia's: Semantische HTML",
+              "format": "PDF",
+              "size": "3,4 MB"
+            },
+            {
+              "id": "fe-m1-f2",
+              "type": "labo",
+              "label": "Labo",
+              "title": "Labo-opgave: Semantische HTML",
+              "format": "PDF",
+              "size": "420 kB"
+            },
+            {
+              "id": "fe-m1-f3",
+              "type": "extra",
+              "label": "Extra",
+              "title": "Startbestanden labo",
+              "format": "ZIP",
+              "size": "1,2 MB"
+            }
+          ]
+        },
+        {
+          "id": "fe-m2",
+          "title": "Responsive layout",
+          "description": "Mobile first met media queries en vloeiende eenheden.",
+          "items": "2 lessen · slides en labo",
+          "weeks": "Week 3–4",
+          "files": [
+            {
+              "id": "fe-m2-f1",
+              "type": "theorie",
+              "label": "Theorie",
+              "title": "Dia's: Responsive layout",
+              "format": "PDF",
+              "size": "4,8 MB"
+            },
+            {
+              "id": "fe-m2-f2",
+              "type": "labo",
+              "label": "Labo",
+              "title": "Labo-opgave: Responsive layout",
+              "format": "PDF",
+              "size": "420 kB"
+            },
+            {
+              "id": "fe-m2-f3",
+              "type": "extra",
+              "label": "Extra",
+              "title": "Startbestanden labo",
+              "format": "ZIP",
+              "size": "1,2 MB"
+            }
+          ]
+        },
+        {
+          "id": "fe-m3",
+          "title": "CSS custom properties",
+          "description": "Variables, thema's en de cascade slim gebruiken.",
+          "items": "1 les · slides en labo",
+          "weeks": "Week 5",
+          "files": [
+            {
+              "id": "fe-m3-f1",
+              "type": "theorie",
+              "label": "Theorie",
+              "title": "Dia's: CSS custom properties",
+              "format": "PDF",
+              "size": "1,6 MB"
+            },
+            {
+              "id": "fe-m3-f2",
+              "type": "labo",
+              "label": "Labo",
+              "title": "Labo-opgave: CSS custom properties",
+              "format": "PDF",
+              "size": "420 kB"
+            },
+            {
+              "id": "fe-m3-f3",
+              "type": "extra",
+              "label": "Extra",
+              "title": "Startbestanden labo",
+              "format": "ZIP",
+              "size": "1,2 MB"
+            }
+          ]
+        },
+        {
+          "id": "fe-m4",
+          "title": "Flexbox en Grid",
+          "description": "Lay-outs in één en twee dimensies, zonder trucs.",
+          "items": "2 lessen · slides en labo",
+          "weeks": "Week 6–7",
+          "files": [
+            {
+              "id": "fe-m4-f1",
+              "type": "theorie",
+              "label": "Theorie",
+              "title": "Dia's: Flexbox en Grid",
+              "format": "PDF",
+              "size": "5,2 MB"
+            },
+            {
+              "id": "fe-m4-f2",
+              "type": "labo",
+              "label": "Labo",
+              "title": "Labo-opgave: Flexbox en Grid",
+              "format": "PDF",
+              "size": "420 kB"
+            },
+            {
+              "id": "fe-m4-f3",
+              "type": "extra",
+              "label": "Extra",
+              "title": "Startbestanden labo",
+              "format": "ZIP",
+              "size": "1,2 MB"
+            }
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "id": "fe-t1",
+          "title": "Portfolio-site (presentatie)",
+          "type": "presentatie",
+          "date": "2027-01-15T13:45:00+01:00",
+          "weight": 25,
+          "grade": null,
+          "description": "Je stelt je portfolio-site voor in 10 minuten: structuur, responsive gedrag en toegankelijkheid.",
+          "details": {
+            "form": "Presentatie",
+            "location": "Lokaal B.214",
+            "duration": "10 min + 5 min vragen",
+            "bring": "Je laptop en een HDMI-adapter"
+          },
+          "submission": {
+            "type": "upload",
+            "opensAt": "2027-01-04T09:00:00+01:00",
+            "closesAt": "2027-01-14T23:59:00+01:00",
+            "text": "de link naar je site en je slides (PDF)"
+          }
+        },
+        {
+          "id": "fe-t2",
+          "title": "Examen (praktisch, op pc)",
+          "type": "examen",
+          "date": "2027-01-26T09:00:00+01:00",
+          "weight": 30,
+          "grade": null,
+          "description": "Je bouwt een responsive pagina met semantische HTML, Flexbox en Grid.",
+          "details": {
+            "form": "Praktisch, op pc · open boek (MDN)",
+            "location": "PC-lokaal B.112",
+            "duration": "3 uur",
+            "bring": "Studentenkaart"
+          },
+          "submission": {
+            "type": "upload",
+            "opensAt": "2027-01-26T09:00:00+01:00",
+            "closesAt": "2027-01-26T12:00:00+01:00",
+            "text": "je ZIP-bestand"
+          }
+        }
+      ]
+    },
+    {
+      "courseId": "be",
+      "description": "Je bouwt een REST API in Node.js met Express, met routing, middleware, validatie en een database.",
+      "schedule": "Di 08:30 les (B.214) · Di 10:45 labo (B.112)",
+      "modules": [
+        {
+          "id": "be-m1",
+          "title": "Node.js en npm",
+          "description": "Modules, packages en je eerste server.",
+          "items": "1 les · slides en labo",
+          "weeks": "Week 1",
+          "files": [
+            {
+              "id": "be-m1-f1",
+              "type": "theorie",
+              "label": "Theorie",
+              "title": "Dia's: Node.js en npm",
+              "format": "PDF",
+              "size": "4,8 MB"
+            },
+            {
+              "id": "be-m1-f2",
+              "type": "labo",
+              "label": "Labo",
+              "title": "Labo-opgave: Node.js en npm",
+              "format": "PDF",
+              "size": "420 kB"
+            },
+            {
+              "id": "be-m1-f3",
+              "type": "extra",
+              "label": "Extra",
+              "title": "Startbestanden labo",
+              "format": "ZIP",
+              "size": "1,2 MB"
+            }
+          ]
+        },
+        {
+          "id": "be-m2",
+          "title": "Express routing",
+          "description": "Routes, parameters en statuscodes.",
+          "items": "2 lessen · slides en labo",
+          "weeks": "Week 2–3",
+          "files": [
+            {
+              "id": "be-m2-f1",
+              "type": "theorie",
+              "label": "Theorie",
+              "title": "Dia's: Express routing",
+              "format": "PDF",
+              "size": "1,6 MB"
+            },
+            {
+              "id": "be-m2-f2",
+              "type": "labo",
+              "label": "Labo",
+              "title": "Labo-opgave: Express routing",
+              "format": "PDF",
+              "size": "420 kB"
+            },
+            {
+              "id": "be-m2-f3",
+              "type": "extra",
+              "label": "Extra",
+              "title": "Startbestanden labo",
+              "format": "ZIP",
+              "size": "1,2 MB"
+            }
+          ]
+        },
+        {
+          "id": "be-m3",
+          "title": "Middleware",
+          "description": "Logging, foutafhandeling en validatie op één plek.",
+          "items": "1 les · slides en labo",
+          "weeks": "Week 4",
+          "files": [
+            {
+              "id": "be-m3-f1",
+              "type": "theorie",
+              "label": "Theorie",
+              "title": "Dia's: Middleware",
+              "format": "PDF",
+              "size": "5,2 MB"
+            },
+            {
+              "id": "be-m3-f2",
+              "type": "labo",
+              "label": "Labo",
+              "title": "Labo-opgave: Middleware",
+              "format": "PDF",
+              "size": "420 kB"
+            },
+            {
+              "id": "be-m3-f3",
+              "type": "extra",
+              "label": "Extra",
+              "title": "Startbestanden labo",
+              "format": "ZIP",
+              "size": "1,2 MB"
+            }
+          ]
+        },
+        {
+          "id": "be-m4",
+          "title": "REST API's",
+          "description": "CRUD-endpoints ontwerpen en testen.",
+          "items": "2 lessen · slides en labo",
+          "weeks": "Week 5–6",
+          "files": [
+            {
+              "id": "be-m4-f1",
+              "type": "theorie",
+              "label": "Theorie",
+              "title": "Dia's: REST API's",
+              "format": "PDF",
+              "size": "2,9 MB"
+            },
+            {
+              "id": "be-m4-f2",
+              "type": "labo",
+              "label": "Labo",
+              "title": "Labo-opgave: REST API's",
+              "format": "PDF",
+              "size": "420 kB"
+            },
+            {
+              "id": "be-m4-f3",
+              "type": "extra",
+              "label": "Extra",
+              "title": "Startbestanden labo",
+              "format": "ZIP",
+              "size": "1,2 MB"
+            }
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "id": "be-t1",
+          "title": "Tussentijdse test: API's",
+          "type": "test",
+          "date": "2026-12-10T10:45:00+01:00",
+          "weight": 15,
+          "grade": null,
+          "description": "Je bouwt en test een kleine REST API in Express, met routes en statuscodes.",
+          "details": {
+            "form": "Praktisch, op pc · open boek",
+            "location": "PC-lokaal B.112",
+            "duration": "1 uur 30",
+            "bring": "Studentenkaart"
+          },
+          "submission": {
+            "type": "upload",
+            "opensAt": "2026-12-10T10:45:00+01:00",
+            "closesAt": "2026-12-10T12:15:00+01:00",
+            "text": "je ZIP-bestand (zonder node_modules)"
+          }
+        },
+        {
+          "id": "be-t2",
+          "title": "Examen (praktisch, op pc)",
+          "type": "examen",
+          "date": "2027-01-20T09:00:00+01:00",
+          "weight": 40,
+          "grade": null,
+          "description": "Een volledige REST API met routing, middleware, validatie en een database.",
+          "details": {
+            "form": "Praktisch, op pc · open boek",
+            "location": "PC-lokaal B.112",
+            "duration": "3 uur",
+            "bring": "Studentenkaart"
+          },
+          "submission": {
+            "type": "upload",
+            "opensAt": "2027-01-20T09:00:00+01:00",
+            "closesAt": "2027-01-20T12:00:00+01:00",
+            "text": "je ZIP-bestand (zonder node_modules)"
+          }
+        }
+      ]
+    },
+    {
+      "courseId": "db",
+      "description": "Je ontwerpt relationele databases en haalt er gegevens uit met SQL.",
+      "schedule": "Ma 10:45 les (A.105) · Wo 10:45 labo (B.112)",
+      "modules": [
+        {
+          "id": "db-m1",
+          "title": "Het relationele model",
+          "description": "Tabellen, sleutels en relaties.",
+          "items": "1 les · slides",
+          "weeks": "Week 1",
+          "files": [
+            {
+              "id": "db-m1-f1",
+              "type": "theorie",
+              "label": "Theorie",
+              "title": "Dia's: Het relationele model",
+              "format": "PDF",
+              "size": "1,6 MB"
+            },
+            {
+              "id": "db-m1-f3",
+              "type": "extra",
+              "label": "Extra",
+              "title": "Opname van de les",
+              "format": "Video",
+              "size": "52 min"
+            }
+          ]
+        },
+        {
+          "id": "db-m2",
+          "title": "Normalisatie",
+          "description": "Van een rommelige lijst naar de derde normaalvorm.",
+          "items": "2 lessen · slides en oefening",
+          "weeks": "Week 2–3",
+          "files": [
+            {
+              "id": "db-m2-f1",
+              "type": "theorie",
+              "label": "Theorie",
+              "title": "Dia's: Normalisatie",
+              "format": "PDF",
+              "size": "5,2 MB"
+            },
+            {
+              "id": "db-m2-f2",
+              "type": "oefening",
+              "label": "Oefening",
+              "title": "Oefening: Normalisatie",
+              "format": "PDF",
+              "size": "310 kB"
+            },
+            {
+              "id": "db-m2-f3",
+              "type": "extra",
+              "label": "Extra",
+              "title": "Opname van de les",
+              "format": "Video",
+              "size": "52 min"
+            }
+          ]
+        },
+        {
+          "id": "db-m3",
+          "title": "ERD",
+          "description": "Entiteiten en relaties tekenen voor je ze bouwt.",
+          "items": "1 les · slides en labo",
+          "weeks": "Week 4",
+          "files": [
+            {
+              "id": "db-m3-f1",
+              "type": "theorie",
+              "label": "Theorie",
+              "title": "Dia's: ERD",
+              "format": "PDF",
+              "size": "2,9 MB"
+            },
+            {
+              "id": "db-m3-f2",
+              "type": "labo",
+              "label": "Labo",
+              "title": "Labo-opgave: ERD",
+              "format": "PDF",
+              "size": "420 kB"
+            },
+            {
+              "id": "db-m3-f3",
+              "type": "extra",
+              "label": "Extra",
+              "title": "Startbestanden labo",
+              "format": "ZIP",
+              "size": "1,2 MB"
+            }
+          ]
+        },
+        {
+          "id": "db-m4",
+          "title": "SQL-queries",
+          "description": "SELECT, JOIN, GROUP BY en subqueries.",
+          "items": "3 lessen · slides en labo",
+          "weeks": "Week 5–7",
+          "files": [
+            {
+              "id": "db-m4-f1",
+              "type": "theorie",
+              "label": "Theorie",
+              "title": "Dia's: SQL-queries",
+              "format": "PDF",
+              "size": "2,1 MB"
+            },
+            {
+              "id": "db-m4-f2",
+              "type": "labo",
+              "label": "Labo",
+              "title": "Labo-opgave: SQL-queries",
+              "format": "PDF",
+              "size": "420 kB"
+            },
+            {
+              "id": "db-m4-f3",
+              "type": "extra",
+              "label": "Extra",
+              "title": "Startbestanden labo",
+              "format": "ZIP",
+              "size": "1,2 MB"
+            }
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "id": "db-t1",
+          "title": "Quiz SQL",
+          "type": "quiz",
+          "date": "2026-12-17T10:45:00+01:00",
+          "weight": 15,
+          "grade": null,
+          "description": "SELECT, JOIN, GROUP BY en subqueries op een kleine database.",
+          "details": {
+            "form": "Online quiz · gesloten boek",
+            "location": "Online, op het leerplatform (tijdens het labo)",
+            "duration": "45 min",
+            "bring": "Je laptop"
+          },
+          "submission": {
+            "type": "quiz",
+            "opensAt": "2026-12-17T10:45:00+01:00",
+            "closesAt": "2026-12-17T11:30:00+01:00",
+            "text": "Quiz op het leerplatform"
+          }
+        },
+        {
+          "id": "db-t2",
+          "title": "Examen (schriftelijk)",
+          "type": "examen",
+          "date": "2027-01-28T13:00:00+01:00",
+          "weight": 40,
+          "grade": null,
+          "description": "Normaliseren, een ERD tekenen en SQL-queries schrijven op papier.",
+          "details": {
+            "form": "Schriftelijk · gesloten boek",
+            "location": "Lokaal A.105",
+            "duration": "2 uur 30",
+            "bring": "Studentenkaart en een pen"
+          },
+          "submission": null
+        }
+      ]
+    },
+    {
+      "courseId": "proj",
+      "description": "Je werkt in een team van vier aan een echte opdracht, in sprints van twee weken met een opdrachtgever.",
+      "schedule": "Ma 13:45 labo (C.002) · Do 16:00 les (online) · Vr 13:45 labo",
+      "modules": [
+        {
+          "id": "proj-m1",
+          "title": "Scrum in de praktijk",
+          "description": "Rollen, backlog en sprintplanning.",
+          "items": "1 les · slides",
+          "weeks": "Week 1",
+          "files": [
+            {
+              "id": "proj-m1-f1",
+              "type": "theorie",
+              "label": "Theorie",
+              "title": "Dia's: Scrum in de praktijk",
+              "format": "PDF",
+              "size": "5,2 MB"
+            },
+            {
+              "id": "proj-m1-f3",
+              "type": "extra",
+              "label": "Extra",
+              "title": "Opname van de les",
+              "format": "Video",
+              "size": "52 min"
+            }
+          ]
+        },
+        {
+          "id": "proj-m2",
+          "title": "Samenwerken met Git",
+          "description": "Branches, pull requests en code reviews.",
+          "items": "1 les · slides en labo",
+          "weeks": "Week 2",
+          "files": [
+            {
+              "id": "proj-m2-f1",
+              "type": "theorie",
+              "label": "Theorie",
+              "title": "Dia's: Samenwerken met Git",
+              "format": "PDF",
+              "size": "2,9 MB"
+            },
+            {
+              "id": "proj-m2-f2",
+              "type": "labo",
+              "label": "Labo",
+              "title": "Labo-opgave: Samenwerken met Git",
+              "format": "PDF",
+              "size": "420 kB"
+            },
+            {
+              "id": "proj-m2-f3",
+              "type": "extra",
+              "label": "Extra",
+              "title": "Startbestanden labo",
+              "format": "ZIP",
+              "size": "1,2 MB"
+            }
+          ]
+        },
+        {
+          "id": "proj-m3",
+          "title": "Feedback geven en krijgen",
+          "description": "Retro's en peer feedback die vooruit helpen.",
+          "items": "1 les · slides en oefening",
+          "weeks": "Week 3",
+          "files": [
+            {
+              "id": "proj-m3-f1",
+              "type": "theorie",
+              "label": "Theorie",
+              "title": "Dia's: Feedback geven en krijgen",
+              "format": "PDF",
+              "size": "2,1 MB"
+            },
+            {
+              "id": "proj-m3-f2",
+              "type": "oefening",
+              "label": "Oefening",
+              "title": "Oefening: Feedback geven en krijgen",
+              "format": "PDF",
+              "size": "310 kB"
+            },
+            {
+              "id": "proj-m3-f3",
+              "type": "extra",
+              "label": "Extra",
+              "title": "Opname van de les",
+              "format": "Video",
+              "size": "52 min"
+            }
+          ]
+        },
+        {
+          "id": "proj-m4",
+          "title": "Presenteren",
+          "description": "Een demo opbouwen voor een opdrachtgever.",
+          "items": "1 les · slides",
+          "weeks": "Week 4",
+          "files": [
+            {
+              "id": "proj-m4-f1",
+              "type": "theorie",
+              "label": "Theorie",
+              "title": "Dia's: Presenteren",
+              "format": "PDF",
+              "size": "3,4 MB"
+            },
+            {
+              "id": "proj-m4-f3",
+              "type": "extra",
+              "label": "Extra",
+              "title": "Opname van de les",
+              "format": "Video",
+              "size": "52 min"
+            }
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "id": "proj-t1",
+          "title": "Peer assessment",
+          "type": "evaluatie",
+          "date": "2027-01-15T17:00:00+01:00",
+          "weight": 20,
+          "grade": null,
+          "description": "Je beoordeelt jezelf en je drie teamgenoten op samenwerking, inzet en communicatie.",
+          "details": {
+            "form": "Online formulier",
+            "location": "Op het leerplatform",
+            "duration": "± 20 min",
+            "bring": "Niets"
+          },
+          "submission": {
+            "type": "form",
+            "opensAt": "2027-01-08T09:00:00+01:00",
+            "closesAt": "2027-01-15T17:00:00+01:00",
+            "text": "het formulier"
+          }
+        },
+        {
+          "id": "proj-t2",
+          "title": "Eindpresentatie",
+          "type": "presentatie",
+          "date": "2027-01-22T13:45:00+01:00",
+          "weight": 35,
+          "grade": null,
+          "description": "Je team stelt het eindproduct voor aan de opdrachtgever, met een demo en de conclusies van je retro.",
+          "details": {
+            "form": "Presentatie met demo",
+            "location": "Lokaal C.002",
+            "duration": "20 min + 10 min vragen",
+            "bring": "Een laptop met de demo"
+          },
+          "submission": {
+            "type": "upload",
+            "opensAt": "2027-01-11T09:00:00+01:00",
+            "closesAt": "2027-01-21T23:59:00+01:00",
+            "text": "je slides (PDF)"
+          }
+        }
+      ]
+    },
+    {
+      "courseId": "prog",
+      "description": "Vak uit het 1e jaar. Je leert programmeren in JavaScript: variabelen, beslissingen, lussen, functies en arrays.",
+      "schedule": "Di 13:45 les · Do 13:45 labo · A.012",
+      "modules": [
+        {
+          "id": "prog-m1",
+          "title": "Variabelen en types",
+          "description": "Waarden bewaren en ermee rekenen.",
+          "items": "2 lessen · slides en oefenreeks",
+          "weeks": "Week 1–2",
+          "files": [
+            {
+              "id": "prog-m1-f1",
+              "type": "theorie",
+              "label": "Theorie",
+              "title": "Dia's: Variabelen en types",
+              "format": "PDF",
+              "size": "2,9 MB"
+            },
+            {
+              "id": "prog-m1-f2",
+              "type": "oefening",
+              "label": "Oefenreeks",
+              "title": "Oefenreeks: Variabelen en types",
+              "format": "ZIP",
+              "size": "86 kB"
+            },
+            {
+              "id": "prog-m1-f3",
+              "type": "extra",
+              "label": "Extra",
+              "title": "Opname van de les",
+              "format": "Video",
+              "size": "52 min"
+            }
+          ]
+        },
+        {
+          "id": "prog-m2",
+          "title": "Beslissingen",
+          "description": "if, else en vergelijkingen.",
+          "items": "1 les · slides en oefenreeks",
+          "weeks": "Week 3",
+          "files": [
+            {
+              "id": "prog-m2-f1",
+              "type": "theorie",
+              "label": "Theorie",
+              "title": "Dia's: Beslissingen",
+              "format": "PDF",
+              "size": "2,1 MB"
+            },
+            {
+              "id": "prog-m2-f2",
+              "type": "oefening",
+              "label": "Oefenreeks",
+              "title": "Oefenreeks: Beslissingen",
+              "format": "ZIP",
+              "size": "86 kB"
+            },
+            {
+              "id": "prog-m2-f3",
+              "type": "extra",
+              "label": "Extra",
+              "title": "Opname van de les",
+              "format": "Video",
+              "size": "52 min"
+            }
+          ]
+        },
+        {
+          "id": "prog-m3",
+          "title": "Functies",
+          "description": "Code hergebruiken met parameters en return.",
+          "items": "2 lessen · slides en oefenreeks",
+          "weeks": "Week 4–5",
+          "files": [
+            {
+              "id": "prog-m3-f1",
+              "type": "theorie",
+              "label": "Theorie",
+              "title": "Dia's: Functies",
+              "format": "PDF",
+              "size": "3,4 MB"
+            },
+            {
+              "id": "prog-m3-f2",
+              "type": "oefening",
+              "label": "Oefenreeks",
+              "title": "Oefenreeks: Functies",
+              "format": "ZIP",
+              "size": "86 kB"
+            },
+            {
+              "id": "prog-m3-f3",
+              "type": "extra",
+              "label": "Extra",
+              "title": "Opname van de les",
+              "format": "Video",
+              "size": "52 min"
+            }
+          ]
+        },
+        {
+          "id": "prog-m4",
+          "title": "Lussen en arrays",
+          "description": "Herhalen en werken met lijsten.",
+          "items": "2 lessen · slides en oefenreeks",
+          "weeks": "Week 6–7",
+          "files": [
+            {
+              "id": "prog-m4-f1",
+              "type": "theorie",
+              "label": "Theorie",
+              "title": "Dia's: Lussen en arrays",
+              "format": "PDF",
+              "size": "4,8 MB"
+            },
+            {
+              "id": "prog-m4-f2",
+              "type": "oefening",
+              "label": "Oefenreeks",
+              "title": "Oefenreeks: Lussen en arrays",
+              "format": "ZIP",
+              "size": "86 kB"
+            },
+            {
+              "id": "prog-m4-f3",
+              "type": "extra",
+              "label": "Extra",
+              "title": "Opname van de les",
+              "format": "Video",
+              "size": "52 min"
+            }
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "id": "prog-t1",
+          "title": "Tussentijdse test",
+          "type": "test",
+          "date": "2026-11-20T09:00:00+01:00",
+          "weight": 20,
+          "grade": null,
+          "description": "Variabelen, beslissingen en functies: 5 korte programmeeropdrachten.",
+          "details": {
+            "form": "Praktisch, op pc · gesloten boek",
+            "location": "PC-lokaal A.012",
+            "duration": "1 uur 30",
+            "bring": "Studentenkaart"
+          },
+          "submission": {
+            "type": "upload",
+            "opensAt": "2026-11-20T09:00:00+01:00",
+            "closesAt": "2026-11-20T10:30:00+01:00",
+            "text": "je .js-bestand"
+          }
+        },
+        {
+          "id": "prog-t2",
+          "title": "Examen (praktisch, op pc)",
+          "type": "examen",
+          "date": "2027-01-19T09:00:00+01:00",
+          "weight": 50,
+          "grade": null,
+          "description": "Alle leerstof: lussen, arrays en functies in grotere opgaven.",
+          "details": {
+            "form": "Praktisch, op pc · gesloten boek",
+            "location": "PC-lokaal A.012",
+            "duration": "3 uur",
+            "bring": "Studentenkaart"
+          },
+          "submission": {
+            "type": "upload",
+            "opensAt": "2027-01-19T09:00:00+01:00",
+            "closesAt": "2027-01-19T12:00:00+01:00",
+            "text": "je .js-bestand"
+          }
+        }
+      ]
+    }
+  ]
+}

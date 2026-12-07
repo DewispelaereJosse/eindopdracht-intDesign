@@ -1,0 +1,95 @@
+{
+  "$description": "Berichten: aankondigingen (van docenten of diensten, met een titel, niet te beantwoorden) en gesprekken (chat met medestudenten of coach, zonder onderwerp, wel te beantwoorden). Drie mappen: Ontvangen (messages), Verzonden (sent) en Concepten (drafts). Nieuwste eerst. 'read' en 'unreadCount' zijn de beginstaat; openen zet read op true en verlaagt unreadCount. De filter geldt enkel voor Ontvangen.",
+  "today": "2026-11-19",
+  "unreadCount": 3,
+  "folders": ["Ontvangen", "Verzonden", "Concepten"],
+  "filters": ["Alles", "Aankondigingen", "Gesprekken"],
+  "sent": [
+    {
+      "id": "v1",
+      "to": { "name": "Milan Peeters", "initials": "MP", "role": "Verpleegkunde · jaar 2" },
+      "replyTo": "m3",
+      "text": "Ja hoor! Ik deel mijn examens straks met je via de agenda.",
+      "sentAt": "2026-11-18T22:10"
+    },
+    {
+      "id": "v2",
+      "to": { "name": "Elien Coppens", "initials": "EC", "role": "Trajectcoach" },
+      "replyTo": "m5",
+      "text": "Dinsdag om 14:00 past mij. Zal ik naar je bureau komen?",
+      "sentAt": "2026-11-16T18:30"
+    }
+  ],
+  "drafts": [
+    {
+      "id": "c1",
+      "to": { "name": "Yara Claes", "initials": "YC", "role": "Journalistiek · jaar 1" },
+      "text": "Hey Yara! Zin om samen te studeren voor Database Design? Ik dacht aan woensdagnamiddag in de bib.",
+      "savedAt": "2026-11-17T20:45"
+    }
+  ],
+  "messages": [
+    {
+      "id": "m1",
+      "type": "aankondiging",
+      "from": { "name": "Lotte Vanhoutte", "initials": "LV", "role": "Interaction Design & Data Visualisation" },
+      "courseId": "idv",
+      "title": "Labo verplaatst naar B.204",
+      "preview": "Het labo van vandaag (10:45) gaat door in lokaal B.204.",
+      "text": "Het labo van vandaag (10:45) gaat door in lokaal B.204 in plaats van B.105. Neem je laptop en lader mee.\n\nTot straks!",
+      "sentAt": "2026-11-19T07:45",
+      "read": false,
+      "canReply": false
+    },
+    {
+      "id": "m2",
+      "type": "aankondiging",
+      "from": { "name": "Studentensecretariaat", "initials": "SS", "role": "Algemeen" },
+      "courseId": null,
+      "title": "Examenrooster januari staat online",
+      "preview": "Je persoonlijke examenrooster staat in je agenda.",
+      "text": "Je persoonlijke examenrooster staat in je agenda. Controleer of er geen overlappingen zijn en meld problemen vóór 4 december.",
+      "sentAt": "2026-11-18T16:20",
+      "read": false,
+      "canReply": false
+    },
+    {
+      "id": "m3",
+      "type": "gesprek",
+      "from": { "name": "Milan Peeters", "initials": "MP", "role": "Verpleegkunde · jaar 2" },
+      "courseId": null,
+      "text": "Hey Noor! Kan je ook je examens delen? Dan plannen we het groepswerk rond jouw toetsen.",
+      "sentAt": "2026-11-18T21:03",
+      "read": false,
+      "canReply": true
+    },
+    {
+      "id": "m4",
+      "type": "aankondiging",
+      "from": { "name": "Pieter Declercq", "initials": "PD", "role": "Frontend Development" },
+      "courseId": "fe",
+      "title": "Meer tijd voor Labo 6",
+      "preview": "Je kan Labo 6 indienen tot vrijdag 20 november.",
+      "text": "Je kan Labo 6 (Flexbox en Grid) nu indienen tot vrijdag 20 november om 23:59.",
+      "sentAt": "2026-11-17T17:00",
+      "read": true,
+      "canReply": false
+    },
+    {
+      "id": "m5",
+      "type": "gesprek",
+      "from": { "name": "Elien Coppens", "initials": "EC", "role": "Trajectcoach" },
+      "courseId": "proj",
+      "text": "Dag Noor, zullen we volgende week je combinatietraject bespreken? Laat je weten welk moment je past?",
+      "sentAt": "2026-11-16T10:30",
+      "read": true,
+      "canReply": true
+    }
+  ],
+  "newMessage": {
+    "recipients": ["Milan Peeters · Verpleegkunde", "Yara Claes · Journalistiek", "Lina Wouters · Orthopedagogie", "Elien Coppens · Trajectcoach"],
+    "validation": { "text": "Schrijf eerst een bericht" },
+    "confirmation": "Bericht verstuurd",
+    "draftConfirmation": "Opgeslagen bij concepten"
+  }
+}

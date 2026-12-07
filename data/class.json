@@ -1,0 +1,34 @@
+{
+  "group": "2TI-B",
+  "studentCount": 24,
+  "coach": {
+    "name": "Elien Coppens",
+    "role": "Trajectcoach"
+  },
+  "teachers": [
+    {
+      "name": "Lotte Vanhoutte",
+      "courseId": "idv"
+    },
+    {
+      "name": "Pieter Declercq",
+      "courseId": "fe"
+    },
+    {
+      "name": "Sofie Lambrecht",
+      "courseId": "be"
+    },
+    {
+      "name": "Wout Verhaeghe",
+      "courseId": "db"
+    },
+    {
+      "name": "Elien Coppens",
+      "courseId": "proj"
+    },
+    {
+      "name": "Bram Vanneste",
+      "courseId": "prog"
+    }
+  ]
+}

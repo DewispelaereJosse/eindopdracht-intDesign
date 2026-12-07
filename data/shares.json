@@ -1,0 +1,47 @@
+[
+  {
+    "id": "sh1",
+    "person": {
+      "name": "Milan Peeters",
+      "program": "Verpleegkunde",
+      "year": 2
+    },
+    "active": true,
+    "shares": {
+      "schedule": true,
+      "exams": true,
+      "ownEvents": false,
+      "location": true
+    }
+  },
+  {
+    "id": "sh2",
+    "person": {
+      "name": "Yara Claes",
+      "program": "Journalistiek",
+      "year": 1
+    },
+    "active": true,
+    "shares": {
+      "schedule": true,
+      "exams": false,
+      "ownEvents": false,
+      "location": false
+    }
+  },
+  {
+    "id": "sh3",
+    "person": {
+      "name": "Lina Wouters",
+      "program": "Orthopedagogie",
+      "year": 2
+    },
+    "active": false,
+    "shares": {
+      "schedule": true,
+      "exams": true,
+      "ownEvents": false,
+      "location": false
+    }
+  }
+]

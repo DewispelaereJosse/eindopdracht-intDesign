@@ -1,0 +1,12 @@
+{
+  "$description": "Gemiddelde van de evaluaties tot nu per vak, op 20, met het klasgemiddelde als vergelijking. Geslaagd vanaf 10.",
+  "scale": { "max": 20, "pass": 10 },
+  "results": [
+    { "courseId": "be",   "average": 9.5,  "classAverage": 11.5, "evaluations": 2 },
+    { "courseId": "prog", "average": 11,   "classAverage": 12,   "evaluations": 2 },
+    { "courseId": "db",   "average": 12,   "classAverage": 11,   "evaluations": 1 },
+    { "courseId": "fe",   "average": 13,   "classAverage": 12.5, "evaluations": 2 },
+    { "courseId": "proj", "average": 14,   "classAverage": 13.5, "evaluations": 1 },
+    { "courseId": "idv",  "average": 15.5, "classAverage": 13,   "evaluations": 2 }
+  ]
+}
