@@ -1,0 +1,21 @@
+/* Figma 'Profiel': smalle kaart met wie je bent, rechts gegevens + voorkeuren */
+.p-profiel {
+  display: grid;
+  gap: var(--space-layout);
+  align-items: start;
+
+  @media (width >= 64rem) {
+    grid-template-columns: minmax(16rem, 1fr) 2.5fr;
+  }
+}
+
+.p-profiel__identity {
+  align-items: center;
+  text-align: center;
+}
+
+.p-profiel__cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-layout);
+}

@@ -1,0 +1,4 @@
+/* Pijl naar links (zie .c-nav-icon__arrow in NavIcon.css) */
+.c-nav-icon--arrow-left {
+  --c-nav-icon-arrow-x: -2px;
+}

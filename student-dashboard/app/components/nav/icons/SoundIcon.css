@@ -1,0 +1,44 @@
+/* Voorlezen: bij hover gaan de twee golven naar buiten (groter, scale
+   rond het middelpunt van de boog, 12, 12) en vervagen. Tegelijk komen
+   er twee nieuwe uit de luidspreker die op de oude plaatsen eindigen
+   (scale 1 en 1.8). Op het einde ziet het icoon er dus weer uit zoals in
+   rust, maar het geluid is 'verder gegaan'.
+
+   Geluid gaat niet achteruit: bij het weggaan van de muis spoelt het
+   niet terug. De duur hangt af van de progress: naar 1 = 250ms, naar 0 =
+   0ms. Dan springen de golven meteen terug naar rust, en dat zie je niet,
+   want het eindbeeld is hetzelfde als het rustbeeld. Hover je opnieuw,
+   dan gaan de golven weer naar buiten. */
+.c-nav-icon__wave {
+  transition-duration: calc(
+    var(--c-nav-icon-duration) * var(--c-nav-icon-progress)
+  );
+  transform-origin: 12px 12px;
+  /* De lijn blijft even dik terwijl de golf groter wordt. Die dikte is
+     dan in px van het scherm, niet in eenheden van de viewBox: 2 van 24
+     = 1/12 van de grootte van het icoon (die zet de knop) */
+  vector-effect: non-scaling-stroke;
+  stroke-width: calc(var(--c-icon-button-icon-size, 1.5rem) / 12);
+}
+
+/* Oud: van 1 en 1.8 naar buiten, en weg */
+.c-nav-icon__wave--old-near {
+  scale: calc(1 + 1.2 * var(--c-nav-icon-progress));
+  opacity: calc(1 - var(--c-nav-icon-progress));
+}
+
+.c-nav-icon__wave--old-far {
+  scale: calc(1.8 + 1.2 * var(--c-nav-icon-progress));
+  opacity: calc(1 - var(--c-nav-icon-progress));
+}
+
+/* Nieuw: van bij de luidspreker (0.2 en 0.6) naar de oude plaatsen */
+.c-nav-icon__wave--new-near {
+  scale: calc(0.2 + 0.8 * var(--c-nav-icon-progress));
+  opacity: var(--c-nav-icon-progress);
+}
+
+.c-nav-icon__wave--new-far {
+  scale: calc(0.6 + 1.2 * var(--c-nav-icon-progress));
+  opacity: var(--c-nav-icon-progress);
+}

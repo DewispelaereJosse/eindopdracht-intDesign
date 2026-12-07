@@ -1,0 +1,73 @@
+.c-grade-bar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-100);
+}
+
+.c-grade-bar__score {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-050);
+}
+
+.c-grade-bar__value {
+  font: var(--font-weight-bold) var(--font-size-32) / var(--line-height-40)
+    var(--font-family-base);
+}
+
+.c-grade-bar__class {
+  margin-inline-start: auto;
+}
+
+.c-grade-bar__svg {
+  inline-size: 100%;
+  block-size: 0.75rem;
+  overflow: visible;
+}
+
+.c-grade-bar__track,
+.c-grade-bar__fill {
+  stroke-width: 0.5rem;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.c-grade-bar__track {
+  stroke: var(--color-chart-grid);
+}
+
+.c-grade-bar__fill {
+  stroke: var(--color-chart-accent);
+  transform-box: fill-box;
+  transform-origin: left;
+  animation: c-grade-bar-groei var(--motion-duration-traag)
+    var(--motion-easing-uit) both;
+}
+
+.c-grade-bar__tick {
+  stroke: var(--color-chart-context);
+  stroke-width: 0.125rem;
+  vector-effect: non-scaling-stroke;
+}
+
+@keyframes c-grade-bar-groei {
+  from {
+    scale: 0 1;
+  }
+}
+
+.c-grade-bar__axis {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  color: var(--color-text-subtle);
+  font: var(--font-weight-regular) var(--font-size-12) / var(--line-height-20)
+    var(--font-family-base);
+}
+
+/* Het label '10' precies onder het streepje */
+.c-grade-bar__pass {
+  position: absolute;
+  inset-inline-start: calc(var(--pass-ratio) * 100%);
+  translate: -50% 0;
+}

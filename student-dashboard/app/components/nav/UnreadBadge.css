@@ -1,0 +1,29 @@
+.c-unread-badge {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 1.25rem;
+  block-size: 1.25rem;
+  padding-inline: var(--space-050);
+  border-radius: var(--radius-full);
+  background-color: var(--color-background-unread);
+  color: var(--color-text-inverse);
+  font: var(--font-weight-medium) var(--font-size-12) / 1
+    var(--font-family-base);
+  transition: scale var(--motion-duration-normaal)
+    var(--motion-easing-terugveren);
+
+  @starting-style {
+    scale: 1.5;
+  }
+}
+
+/* Het cijfer optisch in het midden. Een regel tekst heeft onder de
+   basislijn ruimte voor de staart van g en p; een cijfer gebruikt die niet
+   en leek daardoor te hoog te staan. text-box knipt de regel af van de
+   bovenkant van een hoofdletter (cap) tot de basislijn (alphabetic): dan
+   centreert place-items enkel het cijfer zelf. Kent een browser text-box
+   niet, dan blijft het zoals voordien. */
+.c-unread-badge__count {
+  display: block;
+  text-box: trim-both cap alphabetic;
+}

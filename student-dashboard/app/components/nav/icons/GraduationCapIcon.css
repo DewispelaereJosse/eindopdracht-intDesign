@@ -1,0 +1,42 @@
+/* Studieoverzicht: het kwastje wordt naar de andere kant gelegd, zoals op
+   een proclamatie. Het hangt aan het knopje in het midden van de hoed
+   (12, 10) en draait een halve cirkel rond dat knopje, over de vóórkant
+   van de hoed: van de rechterpunt (22, 10) naar de linkerpunt (2, 10).
+   De hoed ligt plat en je ziet hem schuin van voren, dus die cirkel is
+   een platte ellips (half zo hoog als breed).
+
+   Zo bouw je dat met enkel rotate en scale, in 4 lagen:
+   1. ellipse: maakt de cirkel half zo hoog (vast, beweegt niet)
+   2. orbit:   draait 180° rond het knopje (de beweging)
+   3. upright: draait het kwastje even veel terug, zodat het recht blijft
+               hangen
+   4. tassel:  vast 2× zo hoog, om laag 1 op te heffen
+   Netto verschuift het kwastje enkel langs de ellips: het wordt niet
+   scheef of plat. */
+.c-nav-icon__tassel-ellipse {
+  transform-origin: 12px 10px;
+  scale: 1 0.5;
+}
+
+.c-nav-icon__tassel-orbit {
+  transform-origin: 12px 10px;
+  /* Positief = met de klok mee: van rechts via vooraan (onder) naar links */
+  rotate: calc(180deg * var(--c-nav-icon-progress));
+}
+
+.c-nav-icon__tassel-upright {
+  /* Het bovenste punt van het kwastje, waar het aan het koord hangt */
+  transform-origin: 22px 10px;
+  rotate: calc(-180deg * var(--c-nav-icon-progress));
+}
+
+.c-nav-icon__tassel {
+  transform-origin: 22px 10px;
+  scale: 1 2;
+}
+
+/* Een halve cirkel is een langere weg: iets trager, anders vliegt het */
+.c-nav-icon__tassel-orbit,
+.c-nav-icon__tassel-upright {
+  transition-duration: var(--motion-duration-traag);
+}

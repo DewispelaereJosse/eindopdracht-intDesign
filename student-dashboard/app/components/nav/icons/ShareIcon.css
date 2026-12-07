@@ -1,0 +1,41 @@
+/* Agenda delen: een visualisatie van 'delen'. Drie stappen van 150ms:
+   1. de kleur verschijnt in het middelste bolletje
+   2. ze splitst en reist langs de twee lijnen naar de andere bolletjes
+      (het middelste is dan weer leeg)
+   Terug (weg met de muis) in omgekeerde volgorde: eerst terugreizen naar
+   het midden, dan vervagen.
+
+   Twee transitions met een delay die van de richting afhangt
+   (progress 1 = erheen, 0 = terug):
+   - opacity:   erheen meteen (0ms), terug pas na het reizen (2 stappen)
+   - translate: erheen na het verschijnen (1 stap), terug meteen (0ms)
+
+   De kleur zet de knop (parent zet variables, child beslist): het accent
+   van de app, of op een primary knop de tekstkleur van die knop. */
+.c-nav-icon--share {
+  --c-nav-icon-share-step: var(--motion-duration-snel);
+}
+
+.c-nav-icon__share-dot {
+  fill: var(--c-nav-icon-accent, var(--color-icon-brand));
+  stroke: none;
+  opacity: var(--c-nav-icon-progress);
+  transition-property: translate, opacity;
+  transition-duration:
+    calc(var(--c-nav-icon-share-step) * 2), var(--c-nav-icon-share-step);
+  transition-delay:
+    calc(var(--c-nav-icon-share-step) * var(--c-nav-icon-progress)),
+    calc(var(--c-nav-icon-share-step) * 2 * (1 - var(--c-nav-icon-progress)));
+}
+
+/* Van het middelste bolletje (6, 12) naar rechtsboven (18, 5) en
+   rechtsonder (18, 19) */
+.c-nav-icon__share-dot--up {
+  translate: calc(12px * var(--c-nav-icon-progress))
+    calc(-7px * var(--c-nav-icon-progress));
+}
+
+.c-nav-icon__share-dot--down {
+  translate: calc(12px * var(--c-nav-icon-progress))
+    calc(7px * var(--c-nav-icon-progress));
+}

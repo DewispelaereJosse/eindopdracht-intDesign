@@ -1,0 +1,56 @@
+/* Pagina 'Meer' (gsm): de onderdelen die niet in de tabbalk passen, als
+   één lijst in een kader (common ground, → les Design herhaling). */
+.p-meer__list {
+  margin-block-end: var(--space-300);
+  overflow: hidden;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-large);
+  background-color: var(--color-background-surface);
+
+  & li + li {
+    border-block-start: 1px solid var(--color-border-default);
+  }
+}
+
+.p-meer__item {
+  --p-meer-item-color: var(--color-text-default);
+
+  display: flex;
+  align-items: center;
+  gap: var(--space-150);
+  inline-size: 100%;
+  min-block-size: 3.5rem;
+  padding-inline: var(--space-200);
+  border: 0;
+  background-color: transparent;
+  color: var(--p-meer-item-color);
+  font: var(--font-weight-medium) var(--font-size-16) / var(--line-height-24)
+    var(--font-family-base);
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--motion-duration-snel)
+    var(--motion-easing-uit);
+
+  &:hover {
+    background-color: var(--color-background-sunken);
+  }
+
+  & svg {
+    flex-shrink: 0;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+  }
+
+  & span {
+    flex: 1;
+  }
+}
+
+.p-meer__item--danger {
+  --p-meer-item-color: var(--color-text-danger);
+}
+
+.p-meer__chevron {
+  color: var(--color-icon-default);
+}

@@ -1,0 +1,81 @@
+/* Figma: 'Versiering'. De kaart is position: relative + isolation: isolate,
+   dus z-index: -1 legt deze laag achter de inhoud maar boven de achtergrond
+   van de kaart. Langs een kant: 12px breed, in de witruimte (padding 24px). */
+.c-card-decor {
+  --c-card-decor-size: 0.75rem;
+  --c-card-decor-color: var(--color-decor-paars);
+  --c-card-decor-image: none;
+
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-color: var(--c-card-decor-color);
+  background-image: var(--c-card-decor-image);
+  background-position: center;
+  background-size: cover;
+  opacity: var(--c-card-decor-opacity, 1);
+  pointer-events: none;
+
+  &[data-positie='links'] {
+    inset-inline-end: auto;
+    inline-size: var(--c-card-decor-size);
+  }
+
+  &[data-positie='rechts'] {
+    inset-inline-start: auto;
+    inline-size: var(--c-card-decor-size);
+  }
+
+  &[data-positie='boven'] {
+    inset-block-end: auto;
+    block-size: var(--c-card-decor-size);
+  }
+
+  &[data-positie='onder'] {
+    inset-block-start: auto;
+    block-size: var(--c-card-decor-size);
+  }
+}
+
+/* Kleur: design tokens per naam */
+.c-card-decor[data-soort='kleur'] {
+  &[data-kleur='blauw'] {
+    --c-card-decor-color: var(--color-decor-blauw);
+  }
+
+  &[data-kleur='turquoise'] {
+    --c-card-decor-color: var(--color-decor-turquoise);
+  }
+
+  &[data-kleur='roze'] {
+    --c-card-decor-color: var(--color-decor-roze);
+  }
+
+  &[data-kleur='bruin'] {
+    --c-card-decor-color: var(--color-decor-bruin);
+  }
+
+  &[data-kleur='grijs'] {
+    --c-card-decor-color: var(--color-decor-grijs);
+  }
+}
+
+/* Afbeelding: geen kleur eronder, enkel het beeld */
+.c-card-decor[data-soort='afbeelding'] {
+  --c-card-decor-color: transparent;
+
+  &[data-afbeelding='bergen'] {
+    --c-card-decor-image: url('/versiering/bergen.svg');
+  }
+
+  &[data-afbeelding='golven'] {
+    --c-card-decor-image: url('/versiering/golven.svg');
+  }
+
+  /* Stippen is een patroon: herhalen in plaats van uitrekken */
+  &[data-afbeelding='stippen'] {
+    --c-card-decor-image: url('/versiering/stippen.svg');
+
+    background-size: 3rem;
+  }
+}

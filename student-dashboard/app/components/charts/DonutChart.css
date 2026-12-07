@@ -1,0 +1,42 @@
+.c-donut {
+  position: relative;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  inline-size: 7.5rem;
+  aspect-ratio: 1;
+}
+
+.c-donut__svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.c-donut__track,
+.c-donut__value {
+  fill: none;
+  stroke-width: 5;
+}
+
+.c-donut__track {
+  stroke: var(--color-chart-grid);
+}
+
+.c-donut__value {
+  stroke: var(--color-chart-accent);
+  /* Eenmalig tekenen van 0 tot de waarde */
+  animation: c-donut-teken var(--motion-duration-traag) var(--motion-easing-uit)
+    both;
+}
+
+@keyframes c-donut-teken {
+  from {
+    stroke-dasharray: 0 100;
+  }
+}
+
+.c-donut__label {
+  position: absolute;
+  font: var(--font-weight-bold) var(--font-size-20) / var(--line-height-28)
+    var(--font-family-base);
+}

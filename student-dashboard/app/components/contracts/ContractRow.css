@@ -1,0 +1,84 @@
+/* Figma 'Contractrij': icoon in een vakje, tekst, rechts status + knoppen.
+   Smalle kaart: status en knoppen onder de tekst (container query). */
+.c-contract-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-150);
+  align-items: start;
+  padding-block: var(--space-200);
+  border-block-end: 1px solid var(--color-border-default);
+
+  &:last-child {
+    border-block-end: 0;
+  }
+
+  @container (width >= 32rem) {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+  }
+}
+
+.c-contract-row__icon {
+  display: grid;
+  place-items: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: var(--radius-medium);
+  background-color: var(--color-background-sunken);
+  color: var(--color-icon-default);
+
+  & svg {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+  }
+}
+
+.c-contract-row__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-025);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.c-contract-row__meta {
+  color: var(--color-text-subtle);
+  font: var(--font-weight-regular) var(--font-size-12) / var(--line-height-20)
+    var(--font-family-base);
+}
+
+/* Afgekeurd: de reden inline, met icoon (niet enkel rood) */
+.c-contract-row__reason {
+  display: flex;
+  gap: var(--space-050);
+  margin-block-start: var(--space-050);
+  color: var(--color-text-danger);
+  font: var(--font-weight-regular) var(--font-size-14) / var(--line-height-20)
+    var(--font-family-base);
+
+  & svg {
+    flex-shrink: 0;
+    inline-size: 1rem;
+    block-size: 1rem;
+    margin-block-start: 0.125rem;
+  }
+}
+
+.c-contract-row__end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-150);
+  grid-column: 1 / -1;
+
+  @container (width >= 32rem) {
+    grid-column: auto;
+    justify-content: flex-end;
+  }
+}
+
+.c-contract-row__actions {
+  display: flex;
+  gap: var(--space-100);
+}

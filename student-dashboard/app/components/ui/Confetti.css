@@ -1,0 +1,89 @@
+/* Figma: 'Confetti' (Desktop, bij het Opdrachtpaneel). Uitleg van de
+   interactie: Confetti.tsx */
+.c-confetti {
+  /* Wacht tot de view transition van het paneel klaar is (badge, nieuwe
+     poging). Tijdens die transition toont de browser een 'foto' van de
+     pagina: confetti die al valt, zou daarna plots halfweg opduiken. */
+  --c-confetti-start: var(--motion-duration-traag);
+  /* De snippers starten verspreid over deze tijd: het regent even */
+  --c-confetti-spread: calc(2 * var(--motion-duration-traag));
+  /* Valtijd van een gemiddeld snipper. Lang voor een animatie, maar het is
+     een viering die zelden gebeurt, niets blokkeert en niet knippert
+     (→ les Micro interactions: één keer mag meer karakter hebben) */
+  --c-confetti-duration: calc(6 * var(--motion-duration-traag));
+
+  position: fixed;
+  /* Onder de melding (z-index 10): die blijft leesbaar */
+  z-index: 9;
+  inset: 0;
+  overflow: clip;
+  /* Je kan gewoon verder klikken door de confetti heen */
+  pointer-events: none;
+
+  /* Bewegende inhoud: bij reduced motion geen confetti (de melding met
+     vinkje zegt al dat het gelukt is) */
+  @media (prefers-reduced-motion: reduce) {
+    display: none;
+  }
+}
+
+.c-confetti__piece {
+  /* Kleuren: de versierkleuren (color/decor, ook voor de kaartversiering).
+     Fel, en geen system colors: groen/rood/oranje/geel betekenen iets
+     (→ les Design checklist) */
+  --c-confetti__piece-color: var(--color-decor-paars);
+
+  position: absolute;
+  inset-block-start: calc(-1 * var(--space-300));
+  inset-inline-start: calc(var(--c-confetti__piece-x) * 1%);
+  inline-size: var(--space-100);
+  block-size: var(--space-150);
+  border-radius: var(--radius-small);
+  background-color: var(--c-confetti__piece-color);
+  /* Alleen translate, rotate en opacity: vlot, geen herberekening van de
+     lay-out (→ les Micro interactions) */
+  animation: c-confetti-val
+    calc(var(--c-confetti-duration) * var(--c-confetti__piece-speed)) linear
+    calc(
+      var(--c-confetti-start) + var(--c-confetti__piece-delay) *
+        var(--c-confetti-spread)
+    )
+    both;
+}
+
+.c-confetti__piece--kleur-2 {
+  --c-confetti__piece-color: var(--color-decor-blauw);
+}
+
+.c-confetti__piece--kleur-3 {
+  --c-confetti__piece-color: var(--color-decor-turquoise);
+}
+
+.c-confetti__piece--kleur-4 {
+  --c-confetti__piece-color: var(--color-decor-roze);
+}
+
+/* Een derde is een rondje: niet alles even hoekig */
+.c-confetti__piece--rond {
+  block-size: var(--space-100);
+  border-radius: 50%;
+}
+
+/* Vallen (linear: confetti valt aan een vaste snelheid), opzij waaien en
+   tollen. De draai rond een schuine as (1 1 0) laat een snipper 'flapperen'
+   zoals papier. Op het einde vervaagt het, dus niets verdwijnt plots. */
+@keyframes c-confetti-val {
+  from {
+    translate: 0 0;
+    rotate: 1 1 0 0turn;
+  }
+  80% {
+    opacity: 1;
+  }
+  to {
+    translate: calc(var(--c-confetti__piece-drift) * var(--space-800))
+      calc(100dvh + var(--space-300));
+    rotate: 1 1 0 calc(var(--c-confetti__piece-spin) * 1turn);
+    opacity: 0;
+  }
+}

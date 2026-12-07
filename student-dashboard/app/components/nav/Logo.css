@@ -1,0 +1,32 @@
+/* Logo (Figma: component 'Logo mark'). Kleur via een component variable die
+   een design token krijgt, zo volgt het light en dark mode
+   (→ les CSS Variables). */
+.c-logo {
+  --c-logo-color: var(--color-background-brand-default);
+
+  flex-shrink: 0;
+  inline-size: 2.5rem;
+  block-size: auto;
+  overflow: visible;
+}
+
+.c-logo__line,
+.c-logo__page,
+.c-logo__cover {
+  stroke: var(--c-logo-color);
+  stroke-miterlimit: 10;
+  stroke-width: 1.6;
+}
+
+.c-logo__line {
+  fill: none;
+}
+
+.c-logo__page {
+  fill: var(--color-background-surface);
+}
+
+.c-logo__cover {
+  fill: var(--c-logo-color);
+  stroke-width: 1.3;
+}

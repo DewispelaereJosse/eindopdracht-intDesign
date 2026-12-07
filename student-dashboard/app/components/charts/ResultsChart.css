@@ -1,0 +1,278 @@
+/* Figma: component 'Resultaten per vak' */
+.c-results-chart {
+  /* Het streepje bij 'geslaagd' (in de legende en in de grafiek) */
+  --c-results-chart-pass-opacity: 0.6;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-200);
+}
+
+.c-results-chart__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-300);
+  color: var(--color-text-subtle);
+  font: var(--font-weight-regular) var(--font-size-12) / var(--line-height-20)
+    var(--font-family-base);
+}
+
+.c-results-chart__key {
+  --c-results-chart-key: var(--color-chart-accent);
+
+  display: flex;
+  align-items: center;
+  gap: var(--space-100);
+
+  &::before {
+    content: '';
+    inline-size: 1rem;
+    block-size: 0.375rem;
+    border-radius: var(--radius-full);
+    background-color: var(--c-results-chart-key);
+  }
+}
+
+.c-results-chart__key--klas {
+  --c-results-chart-key: var(--color-chart-comparison);
+}
+
+/* Het streepje bij 'geslaagd', zelfde stijl als in de grafiek */
+.c-results-chart__key--pass::before {
+  inline-size: 0.125rem;
+  block-size: 0.875rem;
+  background-color: var(--color-chart-context);
+  opacity: var(--c-results-chart-pass-opacity);
+}
+
+/* Grid voor rijen + as. ol, li en link gebruiken subgrid: zo staan de
+   namen, bars en waarden van alle rijen in dezelfde kolommen.
+   Smal (< 24rem): alles onder elkaar.
+   Middel (24rem+): naam en waarde op één regel, de bar eronder.
+   Breed (38rem+): naam | bar | waarde op één regel (compact). */
+.c-results-chart__plot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--space-100);
+
+  @container (width >= 24rem) {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  @container (width >= 38rem) {
+    grid-template-columns: fit-content(17rem) minmax(0, 1fr) auto;
+  }
+}
+
+.c-results-chart__rows,
+.c-results-chart__row,
+.c-results-chart__link {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+
+.c-results-chart__rows {
+  /* Geen gat tussen de rijen: de ruimte zit als padding ín elke link (zie
+     hieronder). Zo sluiten de klikzones aan en is er tijdens het bewegen
+     nooit een moment waarop niets aangewezen is (dat gaf geflikker). */
+  row-gap: 0;
+  /* De padding van de eerste en laatste rij weer wegnemen: de afstand tot
+     de legende en de as blijft dezelfde */
+  margin-block: calc(var(--space-150) / -2);
+}
+
+.c-results-chart__row {
+  transition: opacity var(--motion-duration-snel) var(--motion-easing-uit);
+}
+
+/* Highlight: wijs je één vak aan (muis of toetsenbord), dan vervagen de andere */
+.c-results-chart__rows:has(.c-results-chart__link:is(:hover, :focus-visible))
+  .c-results-chart__row:not(:has(:hover, :focus-visible)) {
+  opacity: 0.4;
+}
+
+.c-results-chart__link {
+  align-items: center;
+  gap: var(--space-050) var(--space-200);
+  /* Samen 12px tussen twee rijen, zoals vroeger de row-gap */
+  padding-block: calc(var(--space-150) / 2);
+  border-radius: var(--radius-small);
+  color: var(--color-text-default);
+  text-decoration: none;
+
+  /* De padding geeft al ruimte tussen de focus ring en de tekst */
+  &:focus-visible {
+    outline-offset: 0;
+  }
+}
+
+.c-results-chart__name {
+  font: var(--font-weight-regular) var(--font-size-14) / var(--line-height-20)
+    var(--font-family-base);
+
+  .c-results-chart__link:hover & {
+    text-decoration: underline;
+  }
+}
+
+.c-results-chart__value {
+  display: flex;
+  align-items: center;
+  gap: var(--space-050);
+  white-space: nowrap;
+  font: var(--font-weight-regular) var(--font-size-14) / var(--line-height-20)
+    var(--font-family-base);
+
+  @container (width >= 24rem) {
+    justify-content: flex-end;
+  }
+}
+
+.c-results-chart__score {
+  font-weight: var(--font-weight-medium);
+}
+
+.c-results-chart__warning {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-050);
+  margin-inline-end: var(--space-050);
+  color: var(--color-text-danger);
+  font-size: var(--font-size-12);
+  font-weight: var(--font-weight-medium);
+
+  & svg {
+    inline-size: 1rem;
+    block-size: 1rem;
+  }
+
+  & + .c-results-chart__score {
+    color: var(--color-text-danger);
+  }
+}
+
+/* De SVG: 1.25rem hoog = de viewBox van 20 → 1 eenheid = 1px.
+   Smal en middel: op een eigen regel onder naam en waarde. */
+.c-results-chart__bars {
+  grid-row: 3;
+  grid-column: 1 / -1;
+  inline-size: 100%;
+  block-size: 1.25rem;
+  overflow: visible;
+
+  @container (width >= 24rem) {
+    grid-row: 2;
+  }
+
+  @container (width >= 38rem) {
+    grid-row: 1;
+    grid-column: 2;
+  }
+}
+
+.c-results-chart__value {
+  grid-row: 2;
+
+  @container (width >= 24rem) {
+    grid-row: 1;
+    grid-column: 2;
+  }
+
+  @container (width >= 38rem) {
+    grid-column: 3;
+  }
+}
+
+/* Geslaagd: kort, dun en half doorzichtig, onder de bars. Context, geen
+   boodschap: grijs (→ les Data visualisatie, 'grijs voor context'). */
+.c-results-chart__pass {
+  stroke: var(--color-chart-context);
+  stroke-width: 0.125rem;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  opacity: var(--c-results-chart-pass-opacity);
+}
+
+/* Beide bars even dik (6px, ronde uiteinden). In rust op dezelfde lijn. */
+.c-results-chart__bar {
+  --c-results-chart-bar: var(--color-chart-accent);
+  /* Hoever elke bar opzij schuift bij hover/focus, in eenheden van de
+     viewBox (= px). Bar 6 + tussenruimte 2: 2 × 4 = 8. */
+  --c-results-chart-split: 0px;
+
+  stroke: var(--c-results-chart-bar);
+  stroke-width: 0.375rem;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  translate: 0 var(--c-results-chart-split);
+  /* Op de initiële state: het uit elkaar en terug schuiven animeert allebei */
+  transition: translate var(--motion-duration-snel) var(--motion-easing-uit);
+
+  /* Groeien van links, één keer bij het laden, per rij 60ms later */
+  transform-box: fill-box;
+  transform-origin: left;
+  animation: c-chart-groei var(--motion-duration-traag) var(--motion-easing-uit)
+    calc(var(--i) * 60ms) both;
+}
+
+.c-results-chart__bar--klas {
+  --c-results-chart-bar: var(--color-chart-comparison);
+}
+
+/* Aanwijzen: jij naar boven, klas naar onder. Enkel translate (geen
+   y-attribuut of hoogte animeren), binnen de ruimte die de rij al heeft. */
+.c-results-chart__link:is(:hover, :focus-visible) {
+  & .c-results-chart__bar--student {
+    --c-results-chart-split: calc(-1 * var(--space-050));
+  }
+
+  & .c-results-chart__bar--klas {
+    --c-results-chart-split: var(--space-050);
+  }
+}
+
+@keyframes c-chart-groei {
+  from {
+    scale: 0 1;
+  }
+}
+
+/* De as staat in de kolom van de bars: 0 links, max rechts en het cijfer
+   van 'geslaagd' precies onder de streepjes */
+.c-results-chart__axis {
+  position: relative;
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  color: var(--color-text-subtle);
+  font: var(--font-weight-regular) var(--font-size-12) / var(--line-height-20)
+    var(--font-family-base);
+
+  @container (width >= 38rem) {
+    grid-column: 2;
+  }
+}
+
+.c-results-chart__axis-pass {
+  position: absolute;
+  inset-inline-start: calc(var(--pass-ratio) * 100%);
+  translate: -50% 0;
+}
+
+/* Legende links, de notitie over wat niet past rechts, op één regel:
+   zo kost de notitie geen extra hoogte (zie useFitCount) */
+.c-results-chart__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-100) var(--space-300);
+}
+
+/* Meta tekst: klein en lichter (→ les Design checklist) */
+.c-results-chart__hidden {
+  color: var(--color-text-subtle);
+  font: var(--font-weight-regular) var(--font-size-12) / var(--line-height-20)
+    var(--font-family-base);
+}

@@ -1,0 +1,122 @@
+.p-berichten {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-layout);
+
+  /* Breed: lijst + bericht naast elkaar */
+  @media (width >= 64rem) {
+    grid-template-columns: minmax(20rem, 0.55fr) minmax(0, 1fr);
+  }
+
+  /* Smal: is er een bericht open, dan verdwijnt de lijst; anders het lege vak */
+  @media (width < 64rem) {
+    &[data-open] .p-berichten__list,
+    &:not([data-open]) .p-berichten__detail {
+      display: none;
+    }
+  }
+
+  /* Breed en hoog genoeg: de pagina is precies schermhoog en de lijst scrollt
+     in haar kaart. Een filter (Alles → Gesprekken) maakt de pagina dus niet
+     korter: niets springt (Figma: beide kaarten even hoog). */
+  @media (width >= 64rem) and (height >= 40rem) {
+    flex: 1;
+    min-block-size: 0;
+    align-items: stretch;
+  }
+}
+
+@media (width >= 64rem) and (height >= 40rem) {
+  .c-app__main:has(> .p-berichten) {
+    block-size: 100dvh;
+  }
+
+  .p-berichten__list {
+    min-block-size: 0;
+  }
+
+  .p-berichten__list .p-berichten__items {
+    flex: 1;
+    min-block-size: 0;
+    /* Boven en onder wat ruimte voor de focusring. Links en rechts: de
+       scrollbalk staat in de padding van de kaart (.c-card__scroll in
+       Card.css), zodat de berichten niet smaller worden als hij verschijnt
+       (bv. Gesprekken → Alles) en links en rechts even ver van de rand
+       blijven. */
+    margin-block: calc(-1 * var(--space-050));
+    padding-block: var(--space-050);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  /* Het geopende bericht scrolt zelf. Zelfde idee als .c-card__scroll:
+     - both-edges: links en rechts evenveel plaats voor de scrollbalk, dus
+       een lang en een kort bericht zijn even breed
+     - geen padding opzij; de inhoud is even breed als het vak min de
+       padding (24px) en de rand (1px) aan elke kant, en staat in het
+       midden. 100cqi = de breedte van het vak (de container hieronder).
+       Zo staat de tekst links en rechts op 24px van de rand, met of
+       zonder scrollbalk. */
+  .p-berichten__detail {
+    container-type: inline-size;
+    display: grid;
+    min-block-size: 0;
+
+    & > * {
+      min-block-size: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+
+    & > :not(.c-message-detail--leeg) {
+      padding-inline: 0;
+      scrollbar-gutter: stable both-edges;
+
+      & > :not(.visually-hidden) {
+        inline-size: calc(100cqi - 2 * (var(--space-card) + 1px));
+        margin-inline: auto;
+      }
+    }
+  }
+}
+
+.p-berichten__controls {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-150);
+
+  & .c-toggle-group--segment {
+    flex-wrap: wrap;
+    align-self: flex-start;
+  }
+}
+
+.p-berichten__items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-050);
+
+  /* Bij een filter: elk bericht hangt in de groep van de lijst (het
+     venster), die het afknipt op de rand van het scrollvak (global.css,
+     'lijst-venster') */
+  & > li {
+    view-transition-group: nearest;
+  }
+}
+
+.p-berichten__outgoing {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-050);
+  padding: var(--space-150);
+  border-radius: var(--radius-medium);
+  background-color: var(--color-background-sunken);
+}
+
+.p-berichten__outgoing-top {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-100);
+}

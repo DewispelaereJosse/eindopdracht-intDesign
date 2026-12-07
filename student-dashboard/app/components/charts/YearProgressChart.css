@@ -1,0 +1,89 @@
+.c-year-chart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-200);
+}
+
+.c-year-chart__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-300);
+  color: var(--color-text-subtle);
+  font: var(--font-weight-regular) var(--font-size-12) / var(--line-height-20)
+    var(--font-family-base);
+}
+
+.c-year-chart__key {
+  --c-year-chart-key: var(--color-chart-accent);
+
+  display: flex;
+  align-items: center;
+  gap: var(--space-100);
+
+  &::before {
+    content: '';
+    inline-size: 1rem;
+    block-size: 0.375rem;
+    border-radius: var(--radius-full);
+    background-color: var(--c-year-chart-key);
+  }
+}
+
+.c-year-chart__key--opgenomen {
+  --c-year-chart-key: var(--color-chart-comparison);
+}
+
+.c-year-chart__rows {
+  display: flex;
+  flex-direction: column;
+  /* Tussen de jaren 3× zoveel ruimte als tussen label en balk: zo hoort
+     elk label duidelijk bij zijn eigen balk (gestalt) */
+  gap: var(--space-300);
+}
+
+.c-year-chart__row {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: space-between;
+  gap: var(--space-100) var(--space-200);
+}
+
+.c-year-chart__value {
+  font-weight: var(--font-weight-medium);
+}
+
+.c-year-chart__bar {
+  grid-column: 1 / -1;
+  inline-size: 100%;
+  block-size: 0.5rem;
+  overflow: visible;
+}
+
+.c-year-chart__track,
+.c-year-chart__part {
+  stroke-width: 0.5rem;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.c-year-chart__track {
+  stroke: var(--color-chart-grid);
+}
+
+.c-year-chart__part {
+  stroke: var(--color-chart-accent);
+  transform-box: fill-box;
+  transform-origin: left;
+  animation: c-year-chart-groei var(--motion-duration-traag)
+    var(--motion-easing-uit) calc(var(--i) * 60ms) both;
+}
+
+.c-year-chart__part--opgenomen {
+  stroke: var(--color-chart-comparison);
+}
+
+@keyframes c-year-chart-groei {
+  from {
+    scale: 0 1;
+  }
+}

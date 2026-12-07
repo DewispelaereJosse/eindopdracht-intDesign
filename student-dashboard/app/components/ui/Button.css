@@ -1,0 +1,80 @@
+/* Figma: component 'Knop' (Primair, Secundair, Gevaar) met states */
+.c-button {
+  --c-button-background: var(--color-background-surface);
+  --c-button-background-hovered: var(--color-background-sunken);
+  --c-button-background-pressed: var(--color-background-sunken);
+  --c-button-color: var(--color-text-default);
+  --c-button-border: var(--color-border-default);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-100);
+  min-block-size: 2.5rem;
+  padding: var(--space-100) var(--space-200);
+  border: 1px solid var(--c-button-border);
+  border-radius: var(--radius-medium);
+  background-color: var(--c-button-background);
+  color: var(--c-button-color);
+  font: var(--font-weight-medium) var(--font-size-14) / var(--line-height-20)
+    var(--font-family-base);
+  text-decoration: none;
+  white-space: nowrap;
+  /* Transition op de initiële state: werkt in beide richtingen */
+  transition:
+    background-color var(--motion-duration-snel) var(--motion-easing-uit),
+    scale var(--motion-duration-snel) var(--motion-easing-uit);
+
+  & svg {
+    flex-shrink: 0;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+  }
+
+  &:hover {
+    background-color: var(--c-button-background-hovered);
+  }
+
+  &:active {
+    background-color: var(--c-button-background-pressed);
+    scale: 0.97;
+  }
+
+  /* Disabled: gedempt én een cursor, de tekst legt uit waarom (niet enkel kleur) */
+  &:disabled {
+    --c-button-background: var(--color-background-sunken);
+    --c-button-background-hovered: var(--color-background-sunken);
+    --c-button-color: var(--color-text-disabled);
+    --c-button-border: transparent;
+    cursor: not-allowed;
+    scale: 1;
+  }
+}
+
+.c-button--primary {
+  --c-button-background: var(--color-background-brand-default);
+  --c-button-background-hovered: var(--color-background-brand-hovered);
+  --c-button-background-pressed: var(--color-background-brand-pressed);
+  --c-button-color: var(--color-text-inverse);
+  --c-button-border: transparent;
+  /* Een bewegend icoon met een accentkleur (bv. Agenda delen) neemt hier
+     de tekstkleur: paars op een paarse knop zou je niet zien */
+  --c-nav-icon-accent: var(--color-text-inverse);
+}
+
+/* Figma: 'Delen intrekken'. Een rand in plaats van vol rood: de actie
+   is omkeerbaar, maar wel destructief. Je bevestigt ze nog in een dialog. */
+.c-button--danger-outline {
+  --c-button-background-hovered: var(--color-background-danger-subtle);
+  --c-button-background-pressed: var(--color-background-danger-subtle);
+  --c-button-color: var(--color-text-danger);
+  --c-button-border: var(--color-text-danger);
+}
+
+.c-button--danger {
+  --c-button-background: var(--color-background-danger-default);
+  --c-button-background-hovered: var(--color-background-danger-hovered);
+  --c-button-background-pressed: var(--color-background-danger-hovered);
+  --c-button-color: var(--color-text-inverse);
+  --c-button-border: transparent;
+}

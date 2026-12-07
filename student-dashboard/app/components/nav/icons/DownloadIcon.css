@@ -1,0 +1,5 @@
+/* Downloaden: de pijl schuift naar beneden (zie .c-nav-icon__arrow in
+   NavIcon.css) */
+.c-nav-icon--download {
+  --c-nav-icon-arrow-y: 2px;
+}

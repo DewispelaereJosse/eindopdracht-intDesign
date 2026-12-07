@@ -1,0 +1,42 @@
+/* Figma: component 'Statusbadge' */
+.c-status-badge {
+  --c-status-badge-background: var(--color-background-sunken);
+  --c-status-badge-color: var(--color-text-subtle);
+
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--space-050);
+  padding: var(--space-025) var(--space-100);
+  border-radius: var(--radius-full);
+  background-color: var(--c-status-badge-background);
+  color: var(--c-status-badge-color);
+  font: var(--font-weight-medium) var(--font-size-12) / var(--line-height-20)
+    var(--font-family-base);
+  white-space: nowrap;
+
+  & svg {
+    inline-size: 0.875rem;
+    block-size: 0.875rem;
+  }
+}
+
+.c-status-badge--brand {
+  --c-status-badge-background: var(--color-background-brand-subtle);
+  --c-status-badge-color: var(--color-text-brand);
+}
+
+.c-status-badge--success {
+  --c-status-badge-background: var(--color-background-success-subtle);
+  --c-status-badge-color: var(--color-text-success);
+}
+
+.c-status-badge--danger {
+  --c-status-badge-background: var(--color-background-danger-subtle);
+  --c-status-badge-color: var(--color-text-danger);
+}
+
+.c-status-badge--warning {
+  --c-status-badge-background: var(--color-background-warning-subtle);
+  --c-status-badge-color: var(--color-text-warning);
+}

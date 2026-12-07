@@ -1,0 +1,14 @@
+/* Wanneer?: 'Hele dag' en daaronder Datum, Van en Tot op één rij (ze horen
+   samen: gestalt), elk zo breed als de invoer (→ les Focus on Forms).
+   Te smal (gsm)? Dan schuiven Van en Tot naar de volgende regel (wrap). */
+.c-event-form__when {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-150);
+}
+
+.c-event-form__times {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-150);
+}

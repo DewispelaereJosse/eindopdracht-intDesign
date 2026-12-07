@@ -1,0 +1,107 @@
+/* Een vak in het raster van Start. Grid zodat de kaart de hoogte van het
+   vak volgt (belangrijk als Start precies op het scherm past). */
+.c-card-slot {
+  position: relative;
+  display: grid;
+  min-block-size: 0;
+  min-inline-size: 0;
+  border-radius: var(--radius-large);
+}
+
+.c-card-slot__card {
+  display: grid;
+  min-block-size: 0;
+
+  /* Tijdens het aanpassen iets gedempt: je kiest, je leest niet */
+  [data-bewerken] > & {
+    opacity: 0.85;
+  }
+}
+
+/* Figma 'Aanpaskader': gestippeld; gekozen = volle, dikkere rand + hoekpunten
+   (ResizeEdges). Vorm en dikte, niet enkel kleur (→ les Accessibility). */
+.c-card-slot__frame {
+  --c-card-slot-frame-style: dashed;
+  --c-card-slot-frame-width: 0.125rem;
+  --c-card-slot-frame-color: var(--color-border-brand);
+
+  position: absolute;
+  inset: calc(-1 * var(--space-050));
+  padding: 0;
+  border: var(--c-card-slot-frame-width) var(--c-card-slot-frame-style)
+    var(--c-card-slot-frame-color);
+  border-radius: calc(var(--radius-large) + var(--space-050));
+  background: none;
+  /* Grab: je kan de kaart vastpakken en slepen; een klik kiest ze */
+  cursor: grab;
+  transition: background-color var(--motion-duration-snel)
+    var(--motion-easing-uit);
+
+  &:hover {
+    background-color: color-mix(
+      in oklch,
+      var(--color-background-brand-subtle) 40%,
+      transparent
+    );
+  }
+
+  /* De state staat al in de HTML (aria-pressed): daarop stylen */
+  &[aria-pressed='true'] {
+    --c-card-slot-frame-style: solid;
+    --c-card-slot-frame-width: 0.1875rem;
+  }
+
+  &:active {
+    cursor: grabbing;
+  }
+
+  &:focus-visible {
+    outline: 0.125rem solid var(--color-border-focused);
+    outline-offset: 0.125rem;
+  }
+}
+
+/* De kaart die je sleept blijft als 'gat' achter: gedempt */
+.c-card-slot[data-gesleept] {
+  opacity: 0.5;
+}
+
+/* Neerzetzone tijdens het slepen: een gekleurde zone over de kaart */
+.c-card-slot[data-neerzetten] .c-card-slot__frame {
+  --c-card-slot-frame-style: solid;
+
+  background-color: color-mix(
+    in oklch,
+    var(--color-background-brand-subtle) 70%,
+    transparent
+  );
+}
+
+/* Schalen: de kaart volgt de pointer, zoals een venster dat je aan de rand
+   groter trekt. Ze ligt dan even boven de andere kaarten (z-index +
+   schaduw) en is niet gedempt. Linksboven blijft vast; trek je links, dan
+   de rechterkant. Dit is directe manipulatie, geen animatie: de maat volgt
+   de pointer 1-op-1. Na het loslaten glijdt de kaart naar haar formaat
+   (view transition in start.tsx). */
+.c-card-slot[data-schalen] {
+  z-index: 2;
+  align-self: start;
+  justify-self: start;
+  inline-size: var(--c-card-slot-live-width);
+  block-size: var(--c-card-slot-live-height);
+  /* Voor het raster blijft de kaart even hoog als bij het indrukken: de
+     marge trekt het verschil eraf. Zo schuiven en rekken de andere kaarten
+     niet mee tijdens het trekken, pas na het loslaten (vloeiend). */
+  margin-block-end: calc(
+    var(--c-card-slot-start-height) - var(--c-card-slot-live-height)
+  );
+  box-shadow: var(--elevation-overlay);
+
+  &[data-schalen='links'] {
+    justify-self: end;
+  }
+
+  & > .c-card-slot__card {
+    opacity: 1;
+  }
+}

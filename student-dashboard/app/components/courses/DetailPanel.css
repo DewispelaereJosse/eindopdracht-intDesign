@@ -1,0 +1,119 @@
+.c-detail-panel {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-300);
+  padding: var(--space-card);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-large);
+  background-color: var(--color-background-surface);
+}
+
+.c-detail-panel__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-200);
+}
+
+.c-detail-panel__titles {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-100);
+
+  & h2:focus {
+    outline: none;
+  }
+}
+
+/* Nieuwe badge (bv. Te doen → Ingediend) verschijnt met een kleine pop */
+.c-detail-panel__badge > * {
+  transition: scale var(--motion-duration-normaal)
+    var(--motion-easing-terugveren);
+
+  @starting-style {
+    scale: 0.6;
+  }
+}
+
+/* Twee kolommen als het paneel breed genoeg is */
+.c-detail-panel__columns {
+  display: grid;
+  gap: var(--space-400);
+
+  @container (width >= 48rem) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.c-detail-panel__column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-300);
+  min-inline-size: 0;
+}
+
+/* Gestalt (→ les Design herhaling): tussen secties 24px, tussen titel en
+   inhoud 12px, tussen titel en zijn uitleg 2px. Wat samenhoort staat dichter. */
+.c-detail-panel__section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-150);
+}
+
+.c-detail-panel__heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-025);
+}
+
+/* Inleverdatum · Gewicht · Cijfer */
+.c-detail-panel__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-200) var(--space-400);
+
+  & dt {
+    color: var(--color-text-subtle);
+    font: var(--font-weight-regular) var(--font-size-14) / var(--line-height-20)
+      var(--font-family-base);
+  }
+
+  & dd {
+    margin: 0;
+    font: var(--font-weight-medium) var(--font-size-14) / var(--line-height-20)
+      var(--font-family-base);
+  }
+}
+
+.c-detail-panel__facts--stacked {
+  flex-direction: column;
+}
+
+.c-detail-panel__file {
+  display: flex;
+  align-items: center;
+  gap: var(--space-100);
+  font: var(--font-weight-medium) var(--font-size-14) / var(--line-height-20)
+    var(--font-family-base);
+
+  & svg {
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    color: var(--color-icon-default);
+  }
+}
+
+.c-detail-panel__feedback {
+  padding: var(--space-150) var(--space-200);
+  border-radius: var(--radius-medium);
+  background-color: var(--color-background-brand-subtle);
+
+  & p:first-child {
+    color: var(--color-text-brand);
+    font: var(--font-weight-medium) var(--font-size-12) / var(--line-height-20)
+      var(--font-family-base);
+  }
+}

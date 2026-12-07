@@ -1,0 +1,79 @@
+/* Figma: rij in de kaarten 'Opdrachten' en 'Toetsen' op de vakpagina */
+.c-panel-link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'datum   cijfer'
+    'titel   cijfer'
+    'status  status';
+  align-items: center;
+  /* Binnen een item 2px tussen de regels, rondom 16px: één blok */
+  gap: var(--space-025) var(--space-200);
+  padding: var(--space-200);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-medium);
+  background-color: var(--color-background-surface);
+  color: var(--color-text-default);
+  text-decoration: none;
+  transition: background-color var(--motion-duration-snel)
+    var(--motion-easing-uit);
+
+  &:hover {
+    background-color: var(--color-background-sunken);
+
+    & .c-panel-link__title {
+      text-decoration: underline;
+    }
+  }
+
+  /* Breed genoeg: status tussen titel en cijfer, zoals in Figma */
+  @container (width >= 30rem) {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      'datum  status cijfer'
+      'titel  status cijfer';
+  }
+}
+
+.c-panel-link__date {
+  grid-area: datum;
+  color: var(--color-text-subtle);
+  font: var(--font-weight-regular) var(--font-size-12) / var(--line-height-20)
+    var(--font-family-base);
+}
+
+.c-panel-link__title {
+  grid-area: titel;
+  font: var(--font-weight-medium) var(--font-size-16) / var(--line-height-24)
+    var(--font-family-base);
+}
+
+.c-panel-link__status {
+  grid-area: status;
+  justify-self: start;
+  margin-block-start: var(--space-100);
+
+  @container (width >= 30rem) {
+    margin-block-start: 0;
+  }
+}
+
+.c-panel-link__grade {
+  grid-area: cijfer;
+  text-align: end;
+  font: var(--font-weight-medium) var(--font-size-14) / var(--line-height-20)
+    var(--font-family-base);
+
+  & small {
+    display: block;
+    color: var(--color-text-subtle);
+    font-size: var(--font-size-12);
+    font-weight: var(--font-weight-regular);
+  }
+}
+
+.c-panel-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-150);
+}

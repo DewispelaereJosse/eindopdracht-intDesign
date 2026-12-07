@@ -1,0 +1,57 @@
+.c-message-detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-200);
+  min-block-size: 20rem;
+  padding: var(--space-card);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-large);
+  background-color: var(--color-background-surface);
+
+  & h2:focus {
+    outline: none;
+  }
+}
+
+/* Figma: icoon en tekst in het bovenste deel van de kaart, niet in het midden */
+.c-message-detail--leeg {
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--space-100);
+  padding-block-start: calc(2 * var(--space-800));
+  text-align: center;
+
+  & > svg {
+    inline-size: 2rem;
+    block-size: 2rem;
+    color: var(--color-icon-default);
+  }
+}
+
+.c-message-detail__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-150);
+
+  & time {
+    margin-inline-start: auto;
+  }
+}
+
+.c-message-detail__text {
+  max-inline-size: 65ch;
+  white-space: pre-line;
+}
+
+.c-message-detail__reply {
+  align-self: flex-end;
+  max-inline-size: 80%;
+  padding: var(--space-150) var(--space-200);
+  border-radius: var(--radius-large);
+  background-color: var(--color-background-brand-subtle);
+}
+
+.c-message-detail__note {
+  padding-block-start: var(--space-200);
+  border-block-start: 1px solid var(--color-border-default);
+}

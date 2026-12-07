@@ -1,0 +1,137 @@
+/* Figma 'Indelingspaneel': bovenaan in het midden, boven alles (top layer).
+   Binnenkomen met @starting-style, vertrekken met allow-discrete. */
+.c-layout-panel {
+  inset: var(--space-300) 0 auto;
+  margin-inline: auto;
+  padding: var(--space-200);
+  border: 0.125rem solid var(--color-border-brand);
+  border-radius: var(--radius-large);
+  background-color: var(--color-background-surface);
+  color: var(--color-text-default);
+  box-shadow: var(--elevation-overlay);
+  opacity: 0;
+  translate: 0 -0.5rem;
+  transition:
+    opacity var(--motion-duration-snel) var(--motion-easing-in),
+    translate var(--motion-duration-snel) var(--motion-easing-in),
+    display var(--motion-duration-snel) allow-discrete,
+    overlay var(--motion-duration-snel) allow-discrete;
+
+  &:popover-open {
+    display: flex;
+    opacity: 1;
+    translate: 0 0;
+    transition-timing-function: var(--motion-easing-uit);
+
+    @starting-style {
+      opacity: 0;
+      translate: 0 -0.5rem;
+    }
+  }
+}
+
+.c-layout-panel__group {
+  display: flex;
+  gap: var(--space-200);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* Gsm-indelingen enkel op een smal scherm, de andere enkel op een groot.
+   display: none haalt de verborgen groep ook uit de toegankelijkheidsboom. */
+.c-layout-panel__group--desktop {
+  @media (width < 80rem) {
+    display: none;
+  }
+}
+
+.c-layout-panel__group--mobile {
+  @media (width >= 80rem) {
+    display: none;
+  }
+}
+
+.c-layout-panel__tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-100);
+  padding: var(--space-100);
+  border-radius: var(--radius-medium);
+  color: var(--color-text-default);
+  font: var(--font-weight-regular) var(--font-size-12) / var(--line-height-20)
+    var(--font-family-base);
+  cursor: pointer;
+
+  &:has(:checked) {
+    color: var(--color-text-brand);
+    font-weight: var(--font-weight-medium);
+  }
+
+  &:has(:focus-visible) {
+    outline: 0.125rem solid var(--color-border-focused);
+    outline-offset: 0.125rem;
+  }
+}
+
+/* Het mini-raster. Hover = brand-rand op de tegels, gekozen = gevulde tegels. */
+.c-layout-panel__preview {
+  --c-layout-panel-tile: var(--color-background-surface);
+  --c-layout-panel-tile-border: var(--color-border-default);
+
+  display: grid;
+  gap: var(--space-050);
+  inline-size: 5.5rem;
+  block-size: 3.5rem;
+
+  & span {
+    border: 1px solid var(--c-layout-panel-tile-border);
+    border-radius: var(--radius-small);
+    background-color: var(--c-layout-panel-tile);
+    transition:
+      background-color var(--motion-duration-snel) var(--motion-easing-uit),
+      border-color var(--motion-duration-snel) var(--motion-easing-uit);
+  }
+
+  .c-layout-panel__tile:hover & {
+    --c-layout-panel-tile-border: var(--color-border-brand);
+  }
+
+  .c-layout-panel__tile:has(:checked) & {
+    --c-layout-panel-tile: var(--color-background-brand-default);
+    --c-layout-panel-tile-border: var(--color-background-brand-default);
+  }
+
+  &[data-indeling='standaard'] {
+    grid-template-columns: 2fr 1fr;
+  }
+
+  &[data-indeling='gelijk'] {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  &[data-indeling='drie-kolommen'] {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: 2fr 1fr;
+
+    & span:last-child {
+      grid-column: 1 / -1;
+    }
+  }
+
+  /* Gsm: smal en hoog */
+  &[data-indeling='volledig'],
+  &[data-indeling='compact'] {
+    inline-size: 2.5rem;
+    block-size: 4rem;
+  }
+
+  &[data-indeling='volledig'] {
+    grid-template-rows: 1fr 1fr;
+  }
+
+  &[data-indeling='compact'] {
+    grid-template-rows: repeat(3, 1fr);
+  }
+}

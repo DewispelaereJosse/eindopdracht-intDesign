@@ -1,0 +1,50 @@
+.c-schedule-card__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-100);
+
+  /* Vaste breedte: "Vandaag" → "Week van ma 16 nov" laat de knoppen niet
+     verspringen */
+  & p {
+    min-inline-size: 8.5rem;
+    text-align: center;
+  }
+}
+
+.c-schedule-card__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-100);
+}
+
+.c-schedule-card__empty {
+  padding: var(--space-300);
+  border-radius: var(--radius-medium);
+  background-color: var(--color-background-sunken);
+  color: var(--color-text-subtle);
+  text-align: center;
+}
+
+/* Dag/Week en vorige/volgende: de lessen zijn tijdens de view transition
+   een foto bovenop de pagina, en die knipt het scrollvak niet af. Daarom
+   wordt het scrollvak zelf een groep (class 'rooster-venster', zie
+   ScheduleCard) en hangen de lessen daaronder (nearest = de dichtstbijzijnde
+   groep erboven). overflow: clip knipt ze af op de rand van het vak, net
+   zoals buiten de animatie: er springt niets op het einde.
+   Het vak zelf (leeg, zonder lessen) beweegt niet en vervaagt niet. */
+.c-schedule-card__body > * {
+  view-transition-group: nearest;
+}
+
+::view-transition-group(.rooster-venster) {
+  overflow: clip;
+  animation: none;
+}
+
+::view-transition-old(.rooster-venster) {
+  display: none;
+}
+
+::view-transition-new(.rooster-venster) {
+  animation: none;
+}

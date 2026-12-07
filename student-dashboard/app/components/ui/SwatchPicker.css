@@ -1,0 +1,155 @@
+/* Figma: 'Hoofdkleurkiezer' (Instellingen) en 'Kleurkiezer' (Kaart aanpassen) */
+.c-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-200);
+}
+
+.c-swatches__option {
+  --c-swatches-color: var(--color-swatch-paars);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-050);
+  min-inline-size: 3rem;
+  color: var(--color-text-subtle);
+  font: var(--font-weight-regular) var(--font-size-12) / var(--line-height-20)
+    var(--font-family-base);
+  cursor: pointer;
+
+  /* :has() leest de state van de verborgen radio: geen extra class nodig */
+  &:has(:checked) {
+    color: var(--color-text-default);
+    font-weight: var(--font-weight-medium);
+  }
+}
+
+/* Elke staal toont zijn eigen kleur (design tokens, geen base tokens) */
+[data-palet='hoofdkleur'] {
+  & [data-kleur='blauw'] {
+    --c-swatches-color: var(--color-swatch-blauw);
+  }
+
+  & [data-kleur='turquoise'] {
+    --c-swatches-color: var(--color-swatch-turquoise);
+  }
+
+  & [data-kleur='roze'] {
+    --c-swatches-color: var(--color-swatch-roze);
+  }
+}
+
+[data-palet='versiering'] {
+  & [data-kleur='paars'] {
+    --c-swatches-color: var(--color-decor-paars);
+  }
+
+  & [data-kleur='blauw'] {
+    --c-swatches-color: var(--color-decor-blauw);
+  }
+
+  & [data-kleur='turquoise'] {
+    --c-swatches-color: var(--color-decor-turquoise);
+  }
+
+  & [data-kleur='roze'] {
+    --c-swatches-color: var(--color-decor-roze);
+  }
+
+  & [data-kleur='bruin'] {
+    --c-swatches-color: var(--color-decor-bruin);
+  }
+
+  & [data-kleur='grijs'] {
+    --c-swatches-color: var(--color-decor-grijs);
+  }
+}
+
+.c-swatches__swatch {
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border: 0.1875rem solid var(--color-background-surface);
+  border-radius: var(--radius-full);
+  background-color: var(--c-swatches-color);
+  outline: 0.125rem solid transparent;
+  color: var(--color-text-inverse);
+  transition: outline-color var(--motion-duration-snel) var(--motion-easing-uit);
+
+  & svg {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    padding: var(--space-025);
+    border-radius: var(--radius-full);
+    background-color: var(--c-swatches-color);
+    scale: 0;
+    transition: scale var(--motion-duration-snel) var(--motion-easing-uit);
+  }
+
+  /* Gekozen: ring + vinkje (niet enkel kleur) */
+  :has(> :checked) > &,
+  [aria-pressed='true'] > & {
+    outline-color: var(--color-text-default);
+
+    & svg {
+      scale: 1;
+    }
+  }
+
+  /* De radio is visueel verborgen: de focus ring komt op het staal */
+  :has(> :focus-visible) > & {
+    outline-color: var(--color-border-focused);
+    outline-offset: 0.125rem;
+  }
+}
+
+/* 'Meer' in de Hoofdkleurkiezer: gestippeld rondje met een palet */
+.c-swatches__more {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-050);
+  min-inline-size: 3rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-subtle);
+  font: var(--font-weight-regular) var(--font-size-12) / var(--line-height-20)
+    var(--font-family-base);
+
+  & .c-swatches__swatch {
+    --c-swatches-color: transparent;
+
+    border: 1px dashed var(--color-border-input);
+    color: var(--color-icon-default);
+
+    & svg {
+      scale: 1;
+    }
+  }
+
+  /* Eigen kleur gekozen: het rondje toont die kleur + een vinkje */
+  &[aria-pressed='true'] {
+    color: var(--color-text-default);
+    font-weight: var(--font-weight-medium);
+
+    & .c-swatches__swatch {
+      --c-swatches-color: var(--color-background-brand-default);
+
+      border-style: solid;
+      border-color: var(--color-background-surface);
+      color: var(--color-text-inverse);
+    }
+  }
+
+  &:focus-visible {
+    outline: none;
+
+    & .c-swatches__swatch {
+      outline-color: var(--color-border-focused);
+      outline-offset: 0.125rem;
+    }
+  }
+}

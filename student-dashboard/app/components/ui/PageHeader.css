@@ -1,0 +1,45 @@
+/* Figma: frame 'Header' (begroeting + datum, knoppen rechts) */
+.c-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-200);
+}
+
+.c-page-header__titles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-050);
+  min-inline-size: 0;
+}
+
+.c-page-header__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-150);
+}
+
+/* Kleiner op smalle schermen, heading/32 vanaf tablet */
+.c-page-header__h1 {
+  font: var(--font-weight-bold) var(--font-size-24) / var(--line-height-32)
+    var(--font-family-base);
+
+  /* De focus komt hier enkel via script: geen ring, want je kan hem niet
+     aanklikken. Een screenreader leest de heading wel voor. */
+  &:focus {
+    outline: none;
+  }
+
+  @media (width >= 48rem) {
+    font-size: var(--font-size-32);
+    line-height: var(--line-height-40);
+  }
+}
+
+.c-page-header__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-100);
+}

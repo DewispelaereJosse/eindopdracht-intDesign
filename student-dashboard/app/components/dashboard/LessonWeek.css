@@ -1,0 +1,183 @@
+/* Figma: component 'Lesweek'.
+   Standaard = Smal (een rij per dag). Vanaf een kaart van 40rem = Breed
+   (5 kolommen met lessen als kaartjes). */
+.c-lesson-week {
+  --c-lesson-week-indicator-size: 0.1875rem;
+
+  display: grid;
+  gap: var(--space-100);
+
+  @container (width >= 40rem) {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+.c-lesson-week__day {
+  --c-lesson-week-background: var(--color-background-sunken);
+  --c-lesson-week-indicator: transparent;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-050);
+  padding: var(--space-150);
+  /* Smal: balk links. De rand staat er altijd, transparant als het geen
+     vandaag is, zodat de inhoud niet verspringt. */
+  border-inline-start: var(--c-lesson-week-indicator-size) solid
+    var(--c-lesson-week-indicator);
+  border-radius: var(--radius-medium);
+  background-color: var(--c-lesson-week-background);
+
+  &[data-vandaag] {
+    --c-lesson-week-background: var(--color-background-brand-subtle);
+    --c-lesson-week-indicator: var(--color-border-brand);
+  }
+
+  /* Breed: de balk staat bovenaan */
+  @container (width >= 40rem) {
+    gap: var(--space-100);
+    padding: var(--space-100);
+    border-inline-start: 0;
+    border-block-start: var(--c-lesson-week-indicator-size) solid
+      var(--c-lesson-week-indicator);
+  }
+}
+
+.c-lesson-week__heading {
+  font: var(--font-weight-medium) var(--font-size-14) / var(--line-height-20)
+    var(--font-family-base);
+
+  [data-vandaag] & {
+    color: var(--color-text-brand);
+  }
+
+  @container (width >= 40rem) {
+    padding-inline: var(--space-050);
+    font-size: var(--font-size-16);
+    line-height: var(--line-height-24);
+  }
+}
+
+.c-lesson-week__meta {
+  color: var(--color-text-subtle);
+  font-size: var(--font-size-12);
+  font-weight: var(--font-weight-regular);
+
+  [data-vandaag] & {
+    color: var(--color-text-brand);
+  }
+
+  /* Smal: "Ma 16 · 3 lessen" op één regel */
+  &::before {
+    content: '· ';
+  }
+
+  /* Breed: het aantal op een eigen regel, zonder puntje */
+  @container (width >= 40rem) {
+    display: block;
+    line-height: var(--line-height-20);
+
+    &::before {
+      content: none;
+    }
+  }
+}
+
+.c-lesson-week__lessons {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+
+  @container (width >= 40rem) {
+    gap: var(--space-100);
+  }
+}
+
+/* Smal: "08:30  Frontend" op één lijn. Breed: een wit kaartje met de tijd
+   boven de naam (flex-wrap + de naam op volle breedte). */
+.c-lesson-week__lesson {
+  --c-lesson-week-lesson-color: var(--color-text-default);
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-150);
+  color: var(--c-lesson-week-lesson-color);
+  font: var(--font-weight-regular) var(--font-size-14) / var(--line-height-24)
+    var(--font-family-base);
+
+  &[data-type='examen'] {
+    --c-lesson-week-lesson-color: var(--color-text-warning);
+  }
+
+  @container (width >= 40rem) {
+    column-gap: 0;
+    padding: var(--space-100) var(--space-150);
+    border: 1px solid transparent;
+    border-radius: var(--radius-small);
+    background-color: var(--color-background-surface);
+    font-size: var(--font-size-14);
+    line-height: var(--line-height-20);
+
+    &[data-type='examen'] {
+      border-color: var(--color-text-warning);
+    }
+  }
+}
+
+.c-lesson-week__time {
+  min-inline-size: 2.75rem;
+  color: var(--color-text-subtle);
+  font-size: var(--font-size-12);
+  font-variant-numeric: tabular-nums;
+
+  [data-type='examen'] > & {
+    color: inherit;
+  }
+
+  @container (width >= 40rem) {
+    min-inline-size: 0;
+    line-height: var(--line-height-20);
+  }
+}
+
+/* Smal: "09:00 (!) Examen Programming". Breed: "(!) 09:00 · Examen" */
+.c-lesson-week__icon {
+  inline-size: 1rem;
+  block-size: 1rem;
+  margin-inline-end: calc(-1 * var(--space-100));
+
+  @container (width >= 40rem) {
+    order: -1;
+    inline-size: 0.875rem;
+    block-size: 0.875rem;
+    margin-inline-end: var(--space-050);
+  }
+}
+
+.c-lesson-week__kind {
+  @container (width >= 40rem) {
+    font-size: var(--font-size-12);
+
+    &::before {
+      content: '·';
+      margin-inline: var(--space-050);
+    }
+  }
+}
+
+.c-lesson-week__course {
+  & abbr {
+    text-decoration: none;
+  }
+
+  @container (width >= 40rem) {
+    flex-basis: 100%;
+  }
+}
+
+.c-lesson-week__empty {
+  color: var(--color-text-subtle);
+  font: var(--font-weight-regular) var(--font-size-12) / var(--line-height-20)
+    var(--font-family-base);
+}

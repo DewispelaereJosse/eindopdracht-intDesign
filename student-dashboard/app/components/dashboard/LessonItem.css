@@ -1,0 +1,49 @@
+.c-lesson-item {
+  --c-lesson-item-background: var(--color-background-sunken);
+  --c-lesson-item-indicator: transparent;
+
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-200);
+  padding: var(--space-150) var(--space-200);
+  border-inline-start: 0.25rem solid var(--c-lesson-item-indicator);
+  border-radius: var(--radius-medium);
+  background-color: var(--c-lesson-item-background);
+
+  /* Nu bezig: achtergrond + balk links + badge, niet enkel kleur */
+  &[data-nu] {
+    --c-lesson-item-background: var(--color-background-brand-subtle);
+    --c-lesson-item-indicator: var(--color-border-brand);
+
+    /* Figma: het pilletje "Nu bezig" is wit (surface) met brand-tekst, anders
+       valt het weg op de brand-subtle achtergrond */
+    & .c-status-badge--brand {
+      --c-status-badge-background: var(--color-background-surface);
+    }
+  }
+
+  &[data-type='examen'] {
+    --c-lesson-item-background: var(--color-background-warning-subtle);
+    --c-lesson-item-indicator: var(--color-text-warning);
+  }
+
+  /* Smalle kaart (container query): de tijd boven het vak */
+  @container (width < 30rem) {
+    grid-template-columns: minmax(0, 1fr) auto;
+
+    & .c-lesson-item__time {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+.c-lesson-item__time {
+  font: var(--font-weight-regular) var(--font-size-14) / var(--line-height-20)
+    var(--font-family-base);
+  font-variant-numeric: tabular-nums;
+}
+
+.c-lesson-item__info {
+  min-inline-size: 0;
+}

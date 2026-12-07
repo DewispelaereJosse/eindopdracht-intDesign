@@ -1,0 +1,47 @@
+/* Tabellen: data van een grafiek en het contract. Lichte lijnen, geen kader. */
+.c-table-wrapper {
+  /* Een brede tabel scrollt op gsm horizontaal, de pagina niet */
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.c-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font: var(--font-weight-regular) var(--font-size-14) / var(--line-height-20)
+    var(--font-family-base);
+
+  & caption {
+    margin-block-end: var(--space-100);
+    color: var(--color-text-subtle);
+    text-align: start;
+  }
+
+  & th,
+  & td {
+    padding: var(--space-150) var(--space-100);
+    border-block-end: 1px solid var(--color-border-default);
+    text-align: start;
+    vertical-align: middle;
+  }
+
+  & thead th {
+    color: var(--color-text-subtle);
+    font-size: var(--font-size-12);
+    font-weight: var(--font-weight-regular);
+  }
+
+  & tbody th {
+    font-weight: var(--font-weight-regular);
+  }
+
+  & tfoot :is(th, td) {
+    border-block-end: 0;
+    font-weight: var(--font-weight-medium);
+  }
+
+  & .c-table__number {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+  }
+}

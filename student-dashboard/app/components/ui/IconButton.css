@@ -1,0 +1,50 @@
+/* Figma: component 'Icoonknop' */
+.c-icon-button {
+  --c-icon-button-background: var(--color-background-surface);
+  --c-icon-button-background-hovered: var(--color-background-sunken);
+  /* Ook gelezen door een bewegend icoon dat zijn lijndikte moet kennen
+     (SoundIcon): parent zet variables, child beslist */
+  --c-icon-button-icon-size: 1.25rem;
+
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  padding: 0;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-medium);
+  background-color: var(--c-icon-button-background);
+  color: var(--color-icon-default);
+  transition:
+    background-color var(--motion-duration-snel) var(--motion-easing-uit),
+    scale var(--motion-duration-snel) var(--motion-easing-uit);
+
+  & svg {
+    inline-size: var(--c-icon-button-icon-size);
+    block-size: var(--c-icon-button-icon-size);
+  }
+
+  &:hover {
+    background-color: var(--c-icon-button-background-hovered);
+  }
+
+  &:active {
+    scale: 0.94;
+  }
+
+  /* Toggle aan (bv. Voorlezen bezig): gevulde achtergrond + brand-rand +
+     brand-icoon, niet enkel een kleurwissel */
+  &[aria-pressed='true'] {
+    --c-icon-button-background: var(--color-background-brand-subtle);
+    --c-icon-button-background-hovered: var(--color-background-brand-subtle);
+
+    border-color: var(--color-border-brand);
+    color: var(--color-text-brand);
+  }
+
+  &:disabled {
+    color: var(--color-text-disabled);
+    cursor: not-allowed;
+  }
+}

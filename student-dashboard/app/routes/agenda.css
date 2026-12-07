@@ -1,0 +1,78 @@
+/* Filters en periode horen samen: minder witruimte dan tussen de blokken */
+.p-agenda__controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-200);
+}
+
+/* Figma: rij 1 = 'Toon:' + checkboxes links, 'Afspraak toevoegen' rechts */
+.p-agenda__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-200);
+}
+
+/* Checkboxes naast elkaar: ze horen samen (gestalt) */
+.p-agenda__layers {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-200);
+}
+
+.p-agenda__legend-label {
+  float: inline-start;
+  margin-inline-end: var(--space-050);
+  color: var(--color-text-subtle);
+  font: var(--font-weight-regular) var(--font-size-14) / var(--line-height-20)
+    var(--font-family-base);
+}
+
+/* Figma: rij 2 = vorige, volgende en de periode */
+.p-agenda__period {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-100);
+
+  & p {
+    margin-inline: var(--space-100);
+  }
+}
+
+.p-agenda__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-100) var(--space-300);
+  color: var(--color-text-subtle);
+  font: var(--font-weight-regular) var(--font-size-12) / var(--line-height-20)
+    var(--font-family-base);
+
+  & li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-100);
+  }
+}
+
+/* Zelfde kleuren als de items in het weekrooster */
+.p-agenda__swatch {
+  inline-size: 1rem;
+  block-size: 0.75rem;
+  border: 1px solid var(--color-border-brand);
+  border-radius: var(--radius-small);
+  background-color: var(--color-background-brand-subtle);
+
+  &[data-soort='examen'] {
+    border-color: var(--color-text-warning);
+    background-color: var(--color-background-warning-subtle);
+  }
+
+  &[data-soort='eigen'] {
+    border-style: dashed;
+    border-color: var(--color-border-input);
+    background-color: var(--color-background-surface);
+  }
+}

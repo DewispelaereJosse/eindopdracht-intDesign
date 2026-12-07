@@ -1,0 +1,6 @@
+/* Versturen: het vliegtuigje schuift schuin naar rechtsboven, in de
+   richting van zijn punt (zie .c-nav-icon__arrow in NavIcon.css) */
+.c-nav-icon--send {
+  --c-nav-icon-arrow-x: 2px;
+  --c-nav-icon-arrow-y: -2px;
+}

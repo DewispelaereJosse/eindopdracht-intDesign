@@ -1,0 +1,453 @@
+/*
+  Tokens, 1-op-1 met de Figma variables (→ les Design Systems + CSS Variables).
+  Figma 'color/text/subtle' = CSS '--color-text-subtle'.
+
+  Niveau 1  Base tokens (collecties Base, Hoofdkleur, Dimensions): het palet.
+            Componenten gebruiken ze NOOIT rechtstreeks.
+  Niveau 2  Design tokens (collectie Tokens, modes Light/Dark): semantisch,
+            verwijzen naar base tokens. Componenten gebruiken alleen deze.
+  Niveau 3  Component variables (--c-…) staan in de CSS van elk component.
+*/
+
+/* ───────────── Niveau 1: base tokens ───────────── */
+:root {
+  /* Grijzen: hue van de hoofdkleur (244°) met lage saturation */
+  --gray-0: #ffffff;
+  --gray-50: #f8f7fc;
+  --gray-100: #f0f0f7;
+  --gray-200: #e0dfeb;
+  --gray-300: #cac9d6;
+  --gray-400: #a2a1ad;
+  --gray-500: #7e7d8a;
+  --gray-600: #62626e;
+  --gray-700: #474652;
+  --gray-800: #2d2c36;
+  --gray-900: #1c1c24;
+  --gray-950: #111117;
+
+  /* Hoofdkleuren (elke schaal heeft per stap dezelfde luminantie) */
+  --paars-100: #eeedff;
+  --paars-200: #d9d6ff;
+  --paars-300: #b6b1fc;
+  --paars-400: #948df7;
+  --paars-500: #736bed;
+  --paars-600: #5047d1;
+  --paars-700: #3931ad;
+  --paars-800: #272085;
+  --paars-900: #19145c;
+
+  --blauw-100: #e4efff;
+  --blauw-200: #c2dcff;
+  --blauw-300: #8dbcf9;
+  --blauw-400: #559bf6;
+  --blauw-500: #1b78f3;
+  --blauw-600: #0a59bf;
+  --blauw-700: #084390;
+  --blauw-800: #063069;
+  --blauw-900: #042044;
+
+  --turquoise-100: #bef9ff;
+  --turquoise-200: #50eeff;
+  --turquoise-300: #0ccbe1;
+  --turquoise-400: #0aaabb;
+  --turquoise-500: #088998;
+  --turquoise-600: #066671;
+  --turquoise-700: #054d56;
+  --turquoise-800: #03383d;
+  --turquoise-900: #022428;
+
+  --roze-100: #ffe8f4;
+  --roze-200: #ffcce7;
+  --roze-300: #fa9cce;
+  --roze-400: #f764b2;
+  --roze-500: #ef0d85;
+  --roze-600: #b30964;
+  --roze-700: #89074d;
+  --roze-800: #650538;
+  --roze-900: #440426;
+
+  /* System colors: enkel voor status, nooit als hoofdkleur */
+  --red-100: #ffeceb;
+  --red-300: #fa9d96;
+  --red-500: #d94136;
+  --red-700: #9e2118;
+  --red-900: #4d130f;
+
+  --green-100: #ebfff3;
+  --green-300: #93f5bc;
+  --green-500: #32c770;
+  --green-700: #0f7a3c;
+  --green-900: #0d4223;
+
+  --orange-100: #fff5eb;
+  --orange-300: #fac896;
+  --orange-500: #e08931;
+  --orange-700: #8f5011;
+  --orange-900: #4d2e0f;
+
+  /* Versiering (zelfde waarde in light en dark) */
+  --decor-paars: #736bed;
+  --decor-blauw: #3f8ce8;
+  --decor-turquoise: #1fa7b0;
+  --decor-roze: #e0559f;
+  --decor-bruin: #a9744f;
+  --decor-grijs: #7e7d8a;
+
+  /* Collectie 'Hoofdkleur': brand verwijst naar de gekozen schaal (standaard paars) */
+  --brand-100: var(--paars-100);
+  --brand-200: var(--paars-200);
+  --brand-300: var(--paars-300);
+  --brand-400: var(--paars-400);
+  --brand-500: var(--paars-500);
+  --brand-600: var(--paars-600);
+  --brand-700: var(--paars-700);
+  --brand-800: var(--paars-800);
+  --brand-900: var(--paars-900);
+
+  /* Collectie 'Dimensions': spacing (Atlassian-namen), radius, motion.
+     rem i.p.v. px, zodat de lettergrootte van de browser meetelt (→ les Accessibility) */
+  --space-000: 0;
+  --space-025: 0.125rem; /* 2px */
+  --space-050: 0.25rem; /* 4px */
+  --space-100: 0.5rem; /* 8px */
+  --space-150: 0.75rem; /* 12px */
+  --space-200: 1rem; /* 16px */
+  --space-250: 1.25rem; /* 20px */
+  --space-300: 1.5rem; /* 24px */
+  --space-400: 2rem; /* 32px */
+  --space-500: 2.5rem; /* 40px */
+  --space-600: 3rem; /* 48px */
+  --space-800: 4rem; /* 64px */
+
+  --radius-small: 0.25rem;
+  --radius-medium: 0.5rem;
+  --radius-large: 1rem;
+  --radius-full: 9999px;
+
+  --motion-duration-snel: 150ms;
+  --motion-duration-normaal: 250ms;
+  --motion-duration-traag: 400ms;
+  --motion-easing-uit: cubic-bezier(0.2, 0, 0, 1);
+  --motion-easing-in: cubic-bezier(0.5, 0, 0.75, 0);
+  --motion-easing-terugveren: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Type scale (Figma text styles heading/32 … label/12) */
+  /* 'sama-latin' = de naam bij Adobe Fonts (root.tsx laadt de kit).
+     'Sama Latin' = als het lettertype op het toestel zelf staat. */
+  --font-family-sama:
+    'sama-latin', 'Sama Latin', ui-sans-serif, system-ui, sans-serif;
+  --font-family-base: var(--font-family-sama);
+  --font-size-12: 0.75rem;
+  --font-size-14: 0.875rem;
+  --font-size-16: 1rem;
+  --font-size-20: 1.25rem;
+  --font-size-24: 1.5rem;
+  --font-size-32: 2rem;
+  --line-height-20: 1.25rem;
+  --line-height-24: 1.5rem;
+  --line-height-28: 1.75rem;
+  --line-height-32: 2rem;
+  --line-height-40: 2.5rem;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+}
+
+/* Hoofdkleur kiezen in Instellingen: alleen de brand-laag wisselt */
+:root[data-hoofdkleur='blauw'] {
+  --brand-100: var(--blauw-100);
+  --brand-200: var(--blauw-200);
+  --brand-300: var(--blauw-300);
+  --brand-400: var(--blauw-400);
+  --brand-500: var(--blauw-500);
+  --brand-600: var(--blauw-600);
+  --brand-700: var(--blauw-700);
+  --brand-800: var(--blauw-800);
+  --brand-900: var(--blauw-900);
+}
+
+:root[data-hoofdkleur='turquoise'] {
+  --brand-100: var(--turquoise-100);
+  --brand-200: var(--turquoise-200);
+  --brand-300: var(--turquoise-300);
+  --brand-400: var(--turquoise-400);
+  --brand-500: var(--turquoise-500);
+  --brand-600: var(--turquoise-600);
+  --brand-700: var(--turquoise-700);
+  --brand-800: var(--turquoise-800);
+  --brand-900: var(--turquoise-900);
+}
+
+:root[data-hoofdkleur='roze'] {
+  --brand-100: var(--roze-100);
+  --brand-200: var(--roze-200);
+  --brand-300: var(--roze-300);
+  --brand-400: var(--roze-400);
+  --brand-500: var(--roze-500);
+  --brand-600: var(--roze-600);
+  --brand-700: var(--roze-700);
+  --brand-800: var(--roze-800);
+  --brand-900: var(--roze-900);
+}
+
+/* Eigen kleur (Figma: 'Kleurenschema'). Relative color syntax: neem de tint (h)
+   en verzadiging (c) van de gekozen kleur en zet er per stap een vaste
+   helderheid (l) op. Zo heeft elke stap dezelfde helderheid als bij de andere
+   schalen, en blijft het contrast AA. --eigen-kleur komt uit root.tsx. */
+:root[data-hoofdkleur='eigen'] {
+  --brand-100: oklch(from var(--eigen-kleur) 0.95 calc(c * 0.2) h);
+  --brand-200: oklch(from var(--eigen-kleur) 0.9 calc(c * 0.4) h);
+  --brand-300: oklch(from var(--eigen-kleur) 0.8 calc(c * 0.7) h);
+  --brand-400: oklch(from var(--eigen-kleur) 0.7 c h);
+  --brand-500: oklch(from var(--eigen-kleur) 0.6 c h);
+  --brand-600: oklch(from var(--eigen-kleur) 0.47 c h);
+  --brand-700: oklch(from var(--eigen-kleur) 0.4 c h);
+  --brand-800: oklch(from var(--eigen-kleur) 0.32 calc(c * 0.8) h);
+  --brand-900: oklch(from var(--eigen-kleur) 0.25 calc(c * 0.6) h);
+}
+
+/* Neutrale grijzen: zonder de tint van de hoofdkleur */
+:root[data-grijzen='neutraal'] {
+  --gray-50: #f8f8f8;
+  --gray-100: #f0f0f0;
+  --gray-200: #e0e0e0;
+  --gray-300: #c9c9c9;
+  --gray-400: #a1a1a1;
+  --gray-500: #7d7d7d;
+  --gray-600: #626262;
+  --gray-700: #474747;
+  --gray-800: #2d2d2d;
+  --gray-900: #1c1c1c;
+  --gray-950: #111111;
+}
+
+/* ───────────── Niveau 2: design tokens ─────────────
+  light-dark(licht, donker) kiest de waarde op basis van color-scheme.
+  - Standaard volgt color-scheme de instelling van het OS (prefers-color-scheme).
+  - Kiest de student in Instellingen 'Licht' of 'Donker', dan zet data-theme
+    color-scheme vast. Zo wisselen alleen de design tokens (→ les CSS Variables).
+*/
+:root {
+  color-scheme: light dark;
+
+  --color-background-page: light-dark(var(--gray-50), var(--gray-950));
+  --color-background-surface: light-dark(var(--gray-0), var(--gray-900));
+  --color-background-sunken: light-dark(var(--gray-100), var(--gray-800));
+  --color-background-brand-default: light-dark(
+    var(--brand-600),
+    var(--brand-400)
+  );
+  --color-background-brand-hovered: light-dark(
+    var(--brand-700),
+    var(--brand-300)
+  );
+  --color-background-brand-pressed: light-dark(
+    var(--brand-800),
+    var(--brand-200)
+  );
+  --color-background-brand-subtle: light-dark(
+    var(--brand-100),
+    var(--brand-900)
+  );
+  --color-background-danger-subtle: light-dark(var(--red-100), var(--red-900));
+  --color-background-danger-default: light-dark(var(--red-700), var(--red-300));
+  --color-background-danger-hovered: light-dark(var(--red-900), var(--red-100));
+  --color-background-success-subtle: light-dark(
+    var(--green-100),
+    var(--green-900)
+  );
+  --color-background-warning-subtle: light-dark(
+    var(--orange-100),
+    var(--orange-900)
+  );
+  --color-background-unread: light-dark(var(--red-700), var(--red-300));
+
+  --color-text-default: light-dark(var(--gray-900), var(--gray-50));
+  --color-text-subtle: light-dark(var(--gray-600), var(--gray-400));
+  --color-text-brand: light-dark(var(--brand-600), var(--brand-300));
+  --color-text-inverse: light-dark(var(--gray-0), var(--gray-950));
+  --color-text-danger: light-dark(var(--red-700), var(--red-300));
+  --color-text-success: light-dark(var(--green-700), var(--green-300));
+  --color-text-warning: light-dark(var(--orange-700), var(--orange-300));
+  --color-text-disabled: light-dark(var(--gray-400), var(--gray-600));
+
+  --color-icon-default: light-dark(var(--gray-700), var(--gray-300));
+  --color-icon-brand: light-dark(var(--brand-500), var(--brand-400));
+
+  --color-border-default: light-dark(var(--gray-200), var(--gray-800));
+  --color-border-input: light-dark(var(--gray-500), var(--gray-500));
+  /* Hover op een klikbare kaart: één stap sterker dan default, zachter dan
+     de rand van een invoerveld */
+  --color-border-hovered: light-dark(var(--gray-300), var(--gray-700));
+  --color-border-focused: light-dark(var(--brand-500), var(--brand-400));
+  --color-border-brand: light-dark(var(--brand-500), var(--brand-400));
+
+  --color-chart-accent: light-dark(var(--brand-600), var(--brand-400));
+  --color-chart-context: light-dark(var(--gray-500), var(--gray-500));
+  --color-chart-comparison: light-dark(var(--brand-300), var(--brand-700));
+  --color-chart-grid: light-dark(var(--gray-200), var(--gray-800));
+
+  --color-decor-paars: var(--decor-paars);
+  --color-decor-blauw: var(--decor-blauw);
+  --color-decor-turquoise: var(--decor-turquoise);
+  --color-decor-roze: var(--decor-roze);
+  --color-decor-bruin: var(--decor-bruin);
+  --color-decor-grijs: var(--decor-grijs);
+
+  /* Stalen in de Hoofdkleurkiezer: elke schaal toont zichzelf, ongeacht de
+     gekozen hoofdkleur */
+  --color-swatch-paars: light-dark(var(--paars-600), var(--paars-400));
+  --color-swatch-blauw: light-dark(var(--blauw-600), var(--blauw-400));
+  --color-swatch-turquoise: light-dark(
+    var(--turquoise-600),
+    var(--turquoise-400)
+  );
+  --color-swatch-roze: light-dark(var(--roze-600), var(--roze-400));
+
+  --color-shadow: light-dark(var(--brand-900), var(--gray-950));
+
+  /* Elevation: schaduw getint met de hue, licht van boven (→ Design checklist) */
+  --elevation-overlay: 0 0.75rem 2rem
+    color-mix(in oklch, var(--color-shadow) 20%, transparent);
+  --elevation-raised: 0 0.125rem 0.5rem
+    color-mix(in oklch, var(--color-shadow) 10%, transparent);
+
+  /* Layout-tokens: de instelling 'Compacte weergave' maakt ze kleiner */
+  --space-layout: var(--space-300);
+  --space-card: var(--space-300);
+
+  /* Witruimte per niveau van groeperen (gestalt, → les Design herhaling):
+     wat samenhoort staat dichter bij elkaar dan wat apart is, telkens
+     minstens het dubbele.
+     field   = een label of legend en zijn veld (horen bij elkaar)
+     stack   = velden of items in één groep, onder elkaar
+     section = groepen met een eigen titel (Weergave, Agenda, Lezen…) */
+  --space-field: var(--space-100);
+  --space-stack: var(--space-300);
+  --space-section: var(--space-600);
+}
+
+:root[data-theme='licht'] {
+  color-scheme: light;
+}
+
+:root[data-theme='donker'] {
+  color-scheme: dark;
+}
+
+:root[data-compact='true'] {
+  --space-layout: var(--space-200);
+  --space-card: var(--space-200);
+  --space-field: var(--space-050);
+  --space-stack: var(--space-200);
+  --space-section: var(--space-400);
+}
+
+/* Compacte weergave aan of uit: de ruimte glijdt naar de nieuwe maat in
+   plaats van te springen. Een gewone variable kan de browser niet
+   animeren (het is tekst). Met @property weet hij dat het een lengte is,
+   en dan kan het wel, met een transition zoals elke andere property.
+   Uitzondering op 'enkel opacity, translate, scale, rotate' (→ les Micro
+   interactions): dit verandert de layout, dus de browser rekent elke frame
+   opnieuw. Mag hier omdat het zelden gebeurt (een voorkeur) en kort is.
+   Een view transition kan niet: de instelling komt uit een store buiten
+   React (geen transition mogelijk), en Instellingen staat open: de pagina
+   zou even over de dialoog heen schuiven.
+   Reduced motion: de transition valt weg (global.css). */
+@property --space-layout {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --space-card {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --space-field {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --space-stack {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --space-section {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+:root {
+  transition-property:
+    --space-layout, --space-card, --space-field, --space-stack, --space-section;
+  transition-duration: var(--motion-duration-normaal);
+  transition-timing-function: var(--motion-easing-uit);
+}
+
+/* Hoog contrast (Kleurenschema): donkerdere tekst en duidelijkere randen */
+:root[data-contrast='hoog'] {
+  --color-text-subtle: light-dark(var(--gray-800), var(--gray-200));
+  --color-icon-default: light-dark(var(--gray-900), var(--gray-100));
+  --color-border-default: light-dark(var(--gray-500), var(--gray-500));
+  --color-border-input: light-dark(var(--gray-800), var(--gray-200));
+  --color-border-hovered: light-dark(var(--gray-700), var(--gray-300));
+  --color-chart-grid: light-dark(var(--gray-500), var(--gray-500));
+}
+
+/* Lettertype (Instellingen > Lezen). Op <html> voor de hele app, en op
+   het veld 'Lettertype' zelf: dat toont je keuze meteen in haar eigen
+   lettertype (SettingsDialog). Daarom [data-lettertype] en niet enkel
+   :root. Namen zoals Adobe Fonts ze geeft (dezelfde kit als Sama, root.tsx). */
+[data-lettertype='sama'] {
+  --font-family-base: var(--font-family-sama);
+}
+
+/* Makkelijker bij dyslexie */
+[data-lettertype='atkinson'] {
+  --font-family-base:
+    'atkinson-hyperlegible-next', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Extra lettertypen (Instellingen > Lezen > Extra) */
+[data-lettertype='seismic'] {
+  --font-family-base:
+    'seismic-latin-variable', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Seismic heeft een eigen as 'SEIS' (0 = rustig, 100 = het maximum: de
+   letters trillen het hardst). font-weight blijft de as 'wght' sturen,
+   dus de weights van de type scale werken nog.
+   Waarom op elk element en met !important: de font-shorthand in de
+   componenten (font: 400 1rem / 1.5rem …) zet font-variation-settings
+   telkens terug op normal. Overerven vanaf <html> werkt dus niet, en een
+   selector met hogere specificity kan een component altijd verslaan. */
+[data-lettertype='seismic'],
+[data-lettertype='seismic'] *,
+[data-lettertype='seismic'] *::before,
+[data-lettertype='seismic'] *::after {
+  font-variation-settings: 'SEIS' 100 !important;
+}
+
+[data-lettertype='digibop'] {
+  --font-family-base: 'digibop', ui-sans-serif, system-ui, sans-serif;
+}
+
+[data-lettertype='coral-pixels'] {
+  --font-family-base: 'coral-pixels', ui-monospace, monospace;
+}
+
+/* Tekstgrootte: alles staat in rem, dus één waarde schaalt de hele interface */
+:root[data-tekstgrootte='groot'] {
+  font-size: 112.5%;
+}
+
+:root[data-tekstgrootte='extra-groot'] {
+  font-size: 125%;
+}

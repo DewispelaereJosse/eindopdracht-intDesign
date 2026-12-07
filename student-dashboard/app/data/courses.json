@@ -1,0 +1,8 @@
+[
+  { "id": "idv", "name": "Interaction Design & Data Visualisation", "short": "IDV", "year": 2, "credits": 6, "teacher": "Lotte Vanhoutte", "icon": "pen-tool" },
+  { "id": "fe", "name": "Frontend Development", "short": "Frontend", "year": 2, "credits": 6, "teacher": "Pieter Declercq", "icon": "code-xml" },
+  { "id": "be", "name": "Backend Development", "short": "Backend", "year": 2, "credits": 6, "teacher": "Sofie Lambrecht", "icon": "server" },
+  { "id": "db", "name": "Database Design", "short": "Database", "year": 2, "credits": 4, "teacher": "Wout Verhaeghe", "icon": "database" },
+  { "id": "proj", "name": "Team Project", "short": "Team Project", "year": 2, "credits": 6, "teacher": "Elien Coppens", "icon": "kanban" },
+  { "id": "prog", "name": "Programming Fundamentals", "short": "Programming", "year": 1, "credits": 6, "teacher": "Bram Vanneste", "note": "Vak uit het 1e jaar (opnieuw opgenomen)", "icon": "terminal" }
+]

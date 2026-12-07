@@ -1,0 +1,6 @@
+[
+  { "id": "e01", "title": "Groepswerk Team Project", "start": "2026-11-19T18:00:00+01:00", "end": "2026-11-19T20:00:00+01:00", "location": "Bibliotheek campus", "createdBy": "student" },
+  { "id": "e02", "title": "Studentenjob", "start": "2026-11-21T10:00:00+01:00", "end": "2026-11-21T15:00:00+01:00", "location": "Centrum", "createdBy": "student" },
+  { "id": "e03", "title": "Studeren: ERD bibliotheek", "start": "2026-11-22T14:00:00+01:00", "end": "2026-11-22T16:00:00+01:00", "location": "Thuis", "createdBy": "student" },
+  { "id": "e04", "title": "Sporten", "start": "2026-11-23T19:00:00+01:00", "end": "2026-11-23T20:30:00+01:00", "location": "Sporthal", "createdBy": "student" }
+]

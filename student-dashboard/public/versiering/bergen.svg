@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="lucht" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7a6fe0"/>
+      <stop offset="1" stop-color="#e6c6e8"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="220" fill="url(#lucht)"/>
+  <circle cx="310" cy="58" r="22" fill="#fbf3dc"/>
+  <path d="M0 120 50 90 95 112 150 78 205 110 260 84 320 116 365 92 400 104V220H0Z" fill="#a8a2ee"/>
+  <path d="M0 150 60 118 110 140 170 108 230 142 290 116 350 146 400 124V220H0Z" fill="#8d84e8"/>
+  <path d="M0 182 70 152 130 176 200 146 270 178 335 154 400 172V220H0Z" fill="#6c62d9"/>
+  <path d="M0 220V200L80 184 160 204 240 186 320 206 400 190V220Z" fill="#5048c4"/>
+</svg>

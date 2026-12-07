@@ -1,0 +1,25 @@
+/* Kaarten aanpassen: het potlood spiegelt rond het midden (x = 12), van
+   scale 1 via 0 naar -1. De punt (2.2, 21.8) schuift daardoor in een
+   rechte lijn naar (21.8, 21.8), en precies die lijn wordt getekend.
+   Potlood en lijn gebruiken dezelfde progress, duur en easing: de lijn
+   groeit dus altijd tot onder de punt.
+   Bij het weggaan gaat alles terug en veegt de punt de lijn weer uit
+   (de transition staat op de begintoestand, → les Micro interactions). */
+.c-nav-icon__pencil {
+  transform-origin: 12px 0;
+  scale: calc(1 - 2 * var(--c-nav-icon-progress)) 1;
+}
+
+/* Lijn tekenen (→ les SVG): een streep van lengte 1 met een gat van 1.
+   offset 1 = je ziet het gat, offset 0 = de hele streep. */
+.c-nav-icon__drawing {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--c-nav-icon-progress));
+  /* In rust ook geen rond puntje van de lijn: onzichtbaar. Aan = meteen
+     zichtbaar, uit = pas als de lijn helemaal is uitgeveegd (delay) */
+  opacity: var(--c-nav-icon-progress);
+  transition-property: stroke-dashoffset, opacity;
+  transition-duration: var(--c-nav-icon-duration), 0ms;
+  transition-delay:
+    0ms, calc(var(--c-nav-icon-duration) * (1 - var(--c-nav-icon-progress)));
+}

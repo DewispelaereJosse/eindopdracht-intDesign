@@ -1,0 +1,328 @@
+/* Op gsm scrol je horizontaal door de dagen. Scroll snapping laat elke dag
+   netjes tegen de urenkolom stoppen. */
+.c-week-scroller {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline-start: var(--c-week-times, 3.5rem);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-large);
+  background-color: var(--color-background-surface);
+}
+
+.c-week {
+  --c-week-times: 3.5rem;
+  --c-week-hour: 3.5rem;
+
+  display: grid;
+  grid-template-columns: var(--c-week-times) repeat(
+      var(--dagen),
+      minmax(10rem, 1fr)
+    );
+  /* rij 1: dag, rij 2: deadlines, daarna 48 kwartieren (08:00–20:00) */
+  grid-template-rows: auto auto repeat(48, calc(var(--c-week-hour) / 4));
+  min-inline-size: min-content;
+}
+
+/* Urenkolom: blijft links staan tijdens het scrollen */
+.c-week__times {
+  position: sticky;
+  z-index: 2;
+  inset-inline-start: 0;
+  grid-column: 1;
+  grid-row: 1 / -1;
+  display: grid;
+  grid-template-rows: subgrid;
+  border-inline-end: 1px solid var(--color-border-default);
+  background-color: var(--color-background-surface);
+}
+
+.c-week__deadline-label {
+  grid-row: 2;
+  display: grid;
+  place-items: center;
+  /* Enkel een lijn bovenaan: de lijn eronder hoort bij de uren (zie
+     .c-week__hours). Zo schuift die lijn mee met het raster wanneer de
+     deadlines-rij hoger of lager wordt (LayerTransition). */
+  border-block-start: 1px solid var(--color-border-default);
+  color: var(--color-icon-default);
+
+  & svg {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+  }
+}
+
+.c-week__hours {
+  grid-row: 3 / -1;
+  display: grid;
+  grid-template-rows: subgrid;
+  border-block-start: 1px solid var(--color-border-default);
+}
+
+.c-week__hour {
+  padding: var(--space-050) var(--space-100) 0;
+  color: var(--color-text-subtle);
+  font: var(--font-weight-regular) var(--font-size-12) / var(--line-height-20)
+    var(--font-family-base);
+  font-variant-numeric: tabular-nums;
+}
+
+.c-week__days {
+  grid-column: 2 / -1;
+  grid-row: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-template-rows: subgrid;
+}
+
+.c-week__day {
+  grid-row: 1 / -1;
+  display: grid;
+  grid-template-rows: subgrid;
+  min-inline-size: 0;
+  border-inline-start: 1px solid var(--color-border-default);
+  scroll-snap-align: start;
+
+  &:first-child {
+    border-inline-start: 0;
+  }
+}
+
+.c-week__day-head {
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-100);
+  padding: var(--space-150) var(--space-150);
+  font: var(--font-weight-regular) var(--font-size-14) / var(--line-height-20)
+    var(--font-family-base);
+}
+
+.c-week__date {
+  display: grid;
+  place-items: center;
+  min-inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: var(--radius-full);
+  font-weight: var(--font-weight-medium);
+
+  /* Vandaag: gevulde cirkel + het woord 'Vandaag' (niet enkel kleur) */
+  [data-vandaag] & {
+    background-color: var(--color-background-brand-default);
+    color: var(--color-text-inverse);
+  }
+}
+
+.c-week__today {
+  color: var(--color-text-brand);
+  font-size: var(--font-size-12);
+  font-weight: var(--font-weight-medium);
+}
+
+.c-week__deadlines {
+  grid-row: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-050);
+  min-block-size: 3.5rem;
+  padding: var(--space-100);
+  border-block-start: 1px solid var(--color-border-default);
+}
+
+.c-week__deadline {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-050) var(--space-100);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-medium);
+  color: var(--color-text-default);
+  text-decoration: none;
+  transition: background-color var(--motion-duration-snel)
+    var(--motion-easing-uit);
+
+  &:hover {
+    background-color: var(--color-background-sunken);
+  }
+}
+
+.c-week__deadline-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-050);
+}
+
+/* De lessen van één dag: zelfde 48 rijen als het grid (subgrid).
+   Lichte lijn per uur als achtergrond. */
+.c-week__items {
+  position: relative;
+  grid-row: 3 / -1;
+  display: grid;
+  grid-template-rows: subgrid;
+  padding-inline: var(--space-050);
+  /* De lijn onder de deadlines-rij (zie .c-week__deadline-label) */
+  border-block-start: 1px solid var(--color-border-default);
+  /* Uurlijnen vanaf de rand van het vak, zodat de eerste lijn onder de
+     border valt en de lijnen op de uren van het grid blijven */
+  background-origin: border-box;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--color-chart-grid) 0 1px,
+    transparent 1px var(--c-week-hour)
+  );
+}
+
+.c-week__item {
+  --c-week-item-background: var(--color-background-brand-subtle);
+  --c-week-item-border: var(--color-border-brand);
+  --c-week-item-color: var(--color-text-default);
+  --c-week-item-meta: var(--color-text-subtle);
+
+  /* Naast elkaar bij overlap: --kolom en --kolommen komen uit
+     lib/overlap.ts. Breedte = (vak - tussenruimtes) / kolommen;
+     de marge schuift het item k kolommen op (% = van de breedte van het vak). */
+  --c-week-item-gap: var(--space-025);
+
+  position: relative;
+  grid-column: 1;
+  justify-self: start;
+  display: flex;
+  flex-direction: column;
+  inline-size: calc(
+    (100% - (var(--kolommen) - 1) * var(--c-week-item-gap)) / var(--kolommen)
+  );
+  min-block-size: 0;
+  margin-block: var(--space-025);
+  margin-inline-start: calc(
+    var(--kolom) * (100% + var(--c-week-item-gap)) / var(--kolommen)
+  );
+  padding: var(--space-050) var(--space-100);
+  overflow: hidden;
+  border-inline-start: 0.25rem solid var(--c-week-item-border);
+  border-radius: var(--radius-small);
+  background-color: var(--c-week-item-background);
+  color: var(--c-week-item-color);
+
+  /* Hover: het blok komt los (schaduw), de kleur van de soort blijft.
+     Geen transition: dit gebeurt tientallen keren (→ les Micro interactions) */
+  &:hover {
+    z-index: 1;
+    box-shadow: var(--elevation-raised);
+  }
+
+  /* Naast een ander item: minder binnenruimte, en elke regel op één lijn
+     met '…' als hij niet past (zoals in een agenda-app). Nooit een woord
+     midden in breken. De volle tekst blijft er voor een screenreader. */
+  &[data-naast] {
+    padding-inline: var(--space-050);
+
+    & > * {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  &[data-nu] {
+    --c-week-item-background: var(--color-background-brand-default);
+    --c-week-item-color: var(--color-text-inverse);
+    --c-week-item-meta: var(--color-text-inverse);
+  }
+
+  &[data-soort='examen'] {
+    --c-week-item-background: var(--color-background-warning-subtle);
+    --c-week-item-border: var(--color-text-warning);
+    --c-week-item-meta: var(--color-text-warning);
+  }
+
+  /* Eigen afspraak: stippellijn, zoals in de legende */
+  &[data-soort='eigen'] {
+    --c-week-item-background: var(--color-background-surface);
+
+    border: 1px dashed var(--color-border-input);
+  }
+}
+
+.c-week__meta {
+  color: var(--c-week-item-meta);
+  font: var(--font-weight-regular) var(--font-size-12) / var(--line-height-20)
+    var(--font-family-base);
+}
+
+/* Examen: icoon + het woord 'Examen' + de kleur (niet enkel kleur) */
+.c-week__icon {
+  flex-shrink: 0;
+  inline-size: 1rem;
+  block-size: 1rem;
+  margin-block-start: var(--space-050);
+  color: var(--c-week-item-meta);
+}
+
+/* Hele dag: bovenaan bij de deadlines, als een eigen afspraak (stippellijn).
+   Zo zie je meteen dat het geen uur heeft (zoals in de agenda van een gsm). */
+.c-week__allday {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-050) var(--space-100);
+  border: 1px dashed var(--color-border-input);
+  border-radius: var(--radius-medium);
+  transition: background-color var(--motion-duration-snel)
+    var(--motion-easing-uit);
+
+  &:hover {
+    background-color: var(--color-background-sunken);
+  }
+}
+
+/* De knop in een item. Zijn ::after bedekt het hele item: overal klikken
+   werkt, maar in de HTML blijft het één knop met de titel als naam.
+   De focus ring komt op het hele item (via :has), niet rond de titel. */
+.c-week__open {
+  display: block;
+  min-inline-size: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+.c-week__item:has(.c-week__open:focus-visible),
+.c-week__allday:has(.c-week__open:focus-visible) {
+  outline: 0.125rem solid var(--color-border-focused);
+  outline-offset: 0.125rem;
+}
+
+/* Rode lijn = nu */
+.c-week__now {
+  position: absolute;
+  z-index: 1;
+  inset-inline: 0;
+  inset-block-start: calc(var(--nu) * 100%);
+  border-block-start: 0.125rem solid var(--color-text-danger);
+  pointer-events: none;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset-block-start: -0.3125rem;
+    inset-inline-start: -0.25rem;
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    border-radius: var(--radius-full);
+    background-color: var(--color-text-danger);
+  }
+}

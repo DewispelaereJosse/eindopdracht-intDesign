@@ -1,0 +1,96 @@
+/* Figma: 'Agenda delen', 'Delen met iemand', 'Delen aanpassen' */
+.c-share-dialog__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-100);
+}
+
+.c-share-dialog__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-100);
+}
+
+.c-share-dialog__hint {
+  margin-block-start: var(--space-200);
+}
+
+/* Zoekveld met een vergrootglas links */
+.c-share-dialog__search {
+  position: relative;
+
+  & svg {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: var(--space-150);
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    translate: 0 -50%;
+    color: var(--color-icon-default);
+    pointer-events: none;
+  }
+
+  & .c-input {
+    padding-inline-start: calc(var(--space-150) + 1.25rem + var(--space-100));
+  }
+}
+
+.c-share-dialog__form {
+  margin-block-start: var(--space-200);
+}
+
+.c-share-dialog__switches {
+  gap: var(--space-200);
+}
+
+/* Persoon kiezen: de hele kaart is het label van de radio */
+.c-person-option {
+  --c-person-option-border: var(--color-border-default);
+  --c-person-option-background: var(--color-background-surface);
+
+  display: flex;
+  align-items: center;
+  gap: var(--space-150);
+  padding: var(--space-150);
+  border: 1px solid var(--c-person-option-border);
+  border-radius: var(--radius-medium);
+  background-color: var(--c-person-option-background);
+  cursor: pointer;
+  transition:
+    background-color var(--motion-duration-snel) var(--motion-easing-uit),
+    border-color var(--motion-duration-snel) var(--motion-easing-uit);
+
+  &:hover {
+    --c-person-option-background: var(--color-background-sunken);
+  }
+
+  /* Gekozen: rand + achtergrond + het gevulde rondje (niet enkel kleur) */
+  &:has(:checked) {
+    --c-person-option-border: var(--color-border-brand);
+    --c-person-option-background: var(--color-background-brand-subtle);
+  }
+
+  &:has(:focus-visible) {
+    outline: 0.125rem solid var(--color-border-focused);
+    outline-offset: 0.125rem;
+  }
+
+  & input {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    margin: 0;
+    accent-color: var(--color-background-brand-default);
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: none;
+    }
+  }
+}
+
+.c-person-option__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-inline-size: 0;
+}

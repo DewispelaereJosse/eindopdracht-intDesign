@@ -1,0 +1,43 @@
+.c-upload {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-200);
+}
+
+/* Sleepzone: gestippelde rand. Tijdens het slepen een volle brand-rand. */
+.c-upload__zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-150);
+  padding: var(--space-300);
+  border: 0.125rem dashed var(--color-border-input);
+  border-radius: var(--radius-large);
+  background-color: var(--color-background-sunken);
+  text-align: center;
+  transition:
+    border-color var(--motion-duration-snel) var(--motion-easing-uit),
+    background-color var(--motion-duration-snel) var(--motion-easing-uit);
+
+  &[data-slepen] {
+    border-style: solid;
+    border-color: var(--color-border-brand);
+    background-color: var(--color-background-brand-subtle);
+  }
+}
+
+.c-upload__icon {
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  color: var(--color-text-brand);
+}
+
+/* De focus ring van de verborgen input komt op de knop */
+.c-upload__choose {
+  cursor: pointer;
+
+  &:has(:focus-visible) {
+    outline: 0.125rem solid var(--color-border-focused);
+    outline-offset: 0.125rem;
+  }
+}

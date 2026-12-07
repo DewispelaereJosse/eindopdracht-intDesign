@@ -1,0 +1,72 @@
+.c-settings {
+  display: grid;
+  gap: var(--space-section);
+
+  @media (width >= 48rem) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.c-settings__column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-section);
+}
+
+/* Een groep: de titel (WEERGAVE) en de instellingen eronder */
+.c-settings__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack);
+}
+
+.c-settings__section {
+  color: var(--color-text-subtle);
+  font: var(--font-weight-medium) var(--font-size-12) / var(--line-height-20)
+    var(--font-family-base);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Kleurenschema: kleurcode + staal naast elkaar */
+.c-color-code {
+  display: flex;
+  gap: var(--space-150);
+
+  & .c-input {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Native kleurkiezer als staal (opent de kiezer van het systeem) */
+.c-color-code__picker {
+  flex-shrink: 0;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--color-border-input);
+  border-radius: var(--radius-medium);
+  background: none;
+  cursor: pointer;
+
+  &::-webkit-color-swatch-wrapper {
+    padding: var(--space-050);
+  }
+
+  /* Apart: een onbekend vendor-pseudo-element maakt een hele selectorlijst
+     ongeldig, dus Chrome en Firefox krijgen elk een eigen regel */
+  &::-webkit-color-swatch {
+    border: 0;
+    border-radius: var(--radius-small);
+  }
+
+  &::-moz-color-swatch {
+    border: 0;
+    border-radius: var(--radius-small);
+  }
+
+  &:focus-visible {
+    outline: 0.125rem solid var(--color-border-focused);
+    outline-offset: 0.125rem;
+  }
+}

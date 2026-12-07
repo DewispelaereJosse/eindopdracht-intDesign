@@ -1,0 +1,63 @@
+/* Figma: component 'Tabbalk' (actief = Start, Agenda, Vakken, Berichten, Meer) */
+.c-tab-bar {
+  position: fixed;
+  z-index: 5;
+  inset-inline: 0;
+  inset-block-end: 0;
+  padding: var(--space-100) var(--space-100)
+    max(var(--space-100), env(safe-area-inset-bottom));
+  border-block-start: 1px solid var(--color-border-default);
+  background-color: var(--color-background-surface);
+}
+
+.c-tab-bar__list {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.c-tab-bar__item {
+  --c-tab-bar-item-color: var(--color-text-subtle);
+  --c-tab-bar-item-pill: transparent;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-050);
+  padding-block: var(--space-050);
+  border-radius: var(--radius-medium);
+  color: var(--c-tab-bar-item-color);
+  font: var(--font-weight-regular) var(--font-size-12) / var(--line-height-20)
+    var(--font-family-base);
+  text-decoration: none;
+
+  &[aria-current] {
+    --c-tab-bar-item-color: var(--color-text-brand);
+    --c-tab-bar-item-pill: var(--color-background-brand-subtle);
+    font-weight: var(--font-weight-medium);
+  }
+}
+
+/* Pil achter het icoon van de actieve tab */
+.c-tab-bar__icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 3.5rem;
+  block-size: 2rem;
+  border-radius: var(--radius-full);
+  background-color: var(--c-tab-bar-item-pill);
+  color: var(--c-tab-bar-item-color);
+  transition: background-color var(--motion-duration-snel)
+    var(--motion-easing-uit);
+
+  & svg {
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+  }
+
+  & .c-unread-badge {
+    position: absolute;
+    inset-block-start: calc(-1 * var(--space-050));
+    inset-inline-end: var(--space-050);
+  }
+}

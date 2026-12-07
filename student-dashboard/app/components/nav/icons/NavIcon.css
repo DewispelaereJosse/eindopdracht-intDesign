@@ -1,0 +1,81 @@
+/* Geanimeerde nav-iconen: de basis. Elk icoon heeft een eigen .css met
+   wat er beweegt.
+
+   Hoe het werkt: de link of knop rond het icoon ("parent zet variables,
+   child beslist", → les CSS Variables) zet --c-nav-icon-progress op 1 bij
+   hover, focus of indrukken. Elk bewegend stuk rekent daarmee zijn
+   eindpositie uit, bv. rotate: calc(var(--c-nav-icon-progress) * 60deg).
+   Verandert de waarde, dan verandert de rotate van het stuk, en de
+   transition maakt daar een beweging van (in beide richtingen, want ze
+   staat op de begintoestand, → les Micro interactions). */
+
+/* Geregistreerd als getal met startwaarde 0: zo is de variabele altijd
+   geldig, ook voor een icoon dat niet in een link of knop staat. */
+@property --c-nav-icon-progress {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+/* label: een knop rond een verborgen file input (bv. Foto kiezen). De
+   focus zit dan op de input in het label, vandaar :has(input:focus-visible).
+   .lucide: ook de gewone Lucide-iconen bewegen mee (styles/lucide-icons.css).
+   :not(:disabled): een knop die niets doet, beweegt ook niet (negative
+   affordance, → les Affordances). */
+:is(a, button, label):has(.c-nav-icon, .lucide):not(:disabled) {
+  /* Toetsenbord en vinger: ook zonder muis te zien (→ les Affordances) */
+  &:is(:focus-visible, :active),
+  &:has(input:focus-visible) {
+    --c-nav-icon-progress: 1;
+  }
+
+  /* Enkel met een echte muis: op een gsm blijft :hover na een tik
+     'plakken', en dan zou de deur open blijven staan */
+  @media (hover: hover) {
+    &:hover {
+      --c-nav-icon-progress: 1;
+    }
+  }
+}
+
+.c-nav-icon {
+  --c-nav-icon-duration: var(--motion-duration-normaal);
+  --c-nav-icon-easing: var(--motion-easing-uit);
+
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  /* Een kalenderblad dat valt of een kwastje dat omslaat mag even buiten
+     het vak van 24 × 24 komen */
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  /* Reduced motion: het icoon blijft stil staan. De link toont hover en
+     focus al met zijn achtergrond en focusring. */
+  @media (prefers-reduced-motion: reduce) {
+    --c-nav-icon-progress: 0;
+  }
+}
+
+/* Alle stukken krijgen dezelfde transition. Enkel translate, rotate, scale
+   en opacity (→ les Micro interactions). transform-origin in px = in de
+   eenheden van de viewBox (24 × 24): view-box als referentie.
+   :where() = specificity 0, zodat de css van elk icoon altijd wint. */
+/* Iconen met een pijl (Uitloggen, Uploaden, Versturen …) doen allemaal
+   hetzelfde: de pijl schuift 2 eenheden verder in haar richting. Elk
+   icoon zet enkel die richting (--c-nav-icon-arrow-x en -y), bv.
+   Uploaden: 0 en -2px (naar boven). */
+.c-nav-icon__arrow {
+  translate: calc(var(--c-nav-icon-arrow-x, 0px) * var(--c-nav-icon-progress))
+    calc(var(--c-nav-icon-arrow-y, 0px) * var(--c-nav-icon-progress));
+}
+
+:where(.c-nav-icon) :where(path, rect, circle, g) {
+  transform-box: view-box;
+  transition-property: translate, rotate, scale, opacity;
+  transition-duration: var(--c-nav-icon-duration);
+  transition-timing-function: var(--c-nav-icon-easing);
+}

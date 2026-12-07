@@ -1,0 +1,5 @@
+/* Uitloggen: de pijl schuift naar rechts, naar buiten (zie
+   .c-nav-icon__arrow in NavIcon.css) */
+.c-nav-icon--logout {
+  --c-nav-icon-arrow-x: 2px;
+}

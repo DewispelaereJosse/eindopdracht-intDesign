@@ -1,0 +1,9 @@
+/* Vakken: de bladzijde slaat om rond de rug van het boek (x = 12).
+   scale -1 op de x-as = spiegelen: van 1 via 0 (de bladzijde staat
+   rechtop, je ziet enkel de rand) naar -1 (ze ligt links). */
+.c-nav-icon__leaf {
+  transform-origin: 12px 0;
+  scale: calc(1 - 2 * var(--c-nav-icon-progress)) 1;
+  /* De lijnen niet dunner maken terwijl ze smal wordt */
+  vector-effect: non-scaling-stroke;
+}

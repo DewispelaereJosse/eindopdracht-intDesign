@@ -1,0 +1,138 @@
+/* Figma 'Aanpasbalk': vast onderaan in het midden, vrij te verslepen.
+   De buitenste laag is even breed als de inhoud van de pagina; de balk zelf
+   verschuift met translate (geen left/top animeren, → les Micro interactions). */
+.c-edit-bar {
+  position: fixed;
+  z-index: 10;
+  inset-inline: 0;
+  inset-block-end: var(--space-200);
+  display: flex;
+  justify-content: center;
+  padding-inline: var(--space-200);
+  pointer-events: none;
+
+  @media (width >= 64rem) {
+    /* Naast de zijbalk, niet eronder */
+    inset-inline-start: 15.5rem;
+    padding-inline: var(--space-400);
+  }
+}
+
+.c-edit-bar__panel {
+  /* De verschuiving komt uit React (data: waar de student de balk zette) */
+  --c-edit-bar-x: 0px;
+  --c-edit-bar-y: 0px;
+
+  display: flex;
+  gap: var(--space-100);
+  padding: var(--space-150) var(--space-200) var(--space-150) var(--space-100);
+  border: 0.125rem solid var(--color-border-brand);
+  border-radius: var(--radius-large);
+  background-color: var(--color-background-surface);
+  box-shadow: var(--elevation-overlay);
+  /* Nooit breder dan het scherm (min. 16px van de rand, → les Design checklist) */
+  max-inline-size: 100%;
+  pointer-events: auto;
+  translate: var(--c-edit-bar-x) var(--c-edit-bar-y);
+  /* Pijltjestoetsen: kort glijden. Op de initiële state, dus beide richtingen. */
+  transition:
+    translate var(--motion-duration-snel) var(--motion-easing-uit),
+    box-shadow var(--motion-duration-snel) var(--motion-easing-uit);
+
+  /* Tijdens het slepen volgt de balk de pointer 1-op-1: geen transition,
+     anders loopt hij achter (en lijkt hij te 'verspringen') */
+  &[data-slepen] {
+    box-shadow:
+      var(--elevation-overlay),
+      0 0 0 0.25rem
+        color-mix(in oklch, var(--color-border-brand) 25%, transparent);
+    transition: none;
+  }
+}
+
+/* De greep: een volle strook links in de balk (44px hoog, makkelijk te
+   raken), met een scheidingslijn naar de knoppen */
+.c-edit-bar__grip {
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-inline-end: 1px solid var(--color-border-default);
+  border-radius: var(--radius-medium) 0 0 var(--radius-medium);
+  background: none;
+  color: var(--color-icon-default);
+  cursor: grab;
+  /* Touch: de vinger sleept de balk, niet de pagina */
+  touch-action: none;
+  transition:
+    background-color var(--motion-duration-snel) var(--motion-easing-uit),
+    color var(--motion-duration-snel) var(--motion-easing-uit);
+
+  & svg {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+  }
+
+  &:hover {
+    background-color: var(--color-background-sunken);
+    color: var(--color-text-brand);
+  }
+
+  [data-slepen] > & {
+    background-color: var(--color-background-brand-subtle);
+    color: var(--color-text-brand);
+    cursor: grabbing;
+  }
+}
+
+.c-edit-bar__action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-050);
+  min-inline-size: 5.5rem;
+  padding: var(--space-100) var(--space-150);
+  border: 1px solid transparent;
+  border-radius: var(--radius-medium);
+  background: none;
+  color: var(--color-text-default);
+  font: var(--font-weight-medium) var(--font-size-12) / var(--line-height-20)
+    var(--font-family-base);
+  transition:
+    background-color var(--motion-duration-snel) var(--motion-easing-uit),
+    scale var(--motion-duration-snel) var(--motion-easing-uit);
+
+  & svg {
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+  }
+
+  &:hover:not(:disabled) {
+    background-color: var(--color-background-sunken);
+  }
+
+  &:active:not(:disabled) {
+    scale: 0.96;
+  }
+
+  /* Figma: uitgeschakeld = gestippelde rand + gedempt, niet enkel kleur */
+  &:disabled {
+    border-style: dashed;
+    border-color: var(--color-border-default);
+    color: var(--color-text-disabled);
+    cursor: not-allowed;
+  }
+
+  /* Gsm: smaller, zodat de balk met vier knoppen op het scherm past */
+  @media (width < 30rem) {
+    flex: 1;
+    min-inline-size: 0;
+    padding-inline: var(--space-050);
+  }
+}
+
+/* De balk vervangt de tabbalk (Figma). :has() kijkt of hij op de pagina staat. */
+.c-app:has(.c-edit-bar) > .c-tab-bar {
+  display: none;
+}

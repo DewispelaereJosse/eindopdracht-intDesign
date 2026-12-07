@@ -1,0 +1,243 @@
+/*
+  Hover-animaties voor de gewone Lucide-iconen in knoppen en links.
+
+  De grote nav-iconen hebben een eigen component met eigen stukken
+  (nav/icons). De andere iconen komen rechtstreeks uit Lucide. Lucide geeft
+  elk icoon zelf een class: 'lucide lucide-plus', 'lucide lucide-x' …
+  Daarop zetten we hier één kleine beweging per icoon, zonder elk
+  component aan te passen.
+
+  Hoe het werkt: zoals bij de nav-iconen (zie NavIcon.css). De knop of
+  link zet --c-nav-icon-progress op 1 bij hover, focus of indrukken
+  ("parent zet variables, child beslist", → les CSS Variables). Het icoon
+  rekent daarmee zijn eindpositie uit, de transition maakt er een beweging
+  van, heen én terug (→ les Micro interactions).
+
+  Bewust klein en kort: deze knoppen gebruik je vaak (sluiten, toevoegen,
+  vorige/volgende). Wat vaak gebeurt = 100–200ms, geen bounce. Enkel
+  translate, rotate en scale.
+
+  Alles in :where() = specificity 0: een component dat zijn icoon zelf al
+  beweegt (de pijl van een vakkaart, het vinkje van een kleurstaal) wint
+  altijd.
+
+  Iconen die enkel een status tonen (badges, foutmeldingen, het icoon van
+  een vak) krijgen niets: ze zijn niet klikbaar, dus beweging zou een
+  false affordance zijn (→ les Affordances).
+*/
+
+/* ───── Basis ───── */
+:where(.lucide) {
+  /* Een deksel dat opengaat of stippen die uiteen gaan mogen even buiten
+     het vak van 24 × 24 komen */
+  overflow: visible;
+
+  /* Reduced motion: het icoon blijft stil. De knop toont hover en focus al
+     met zijn achtergrond en focusring. */
+  @media (prefers-reduced-motion: reduce) {
+    --c-nav-icon-progress: 0;
+  }
+}
+
+/* Altijd de lijnen ín de SVG bewegen, nooit het <svg>-element zelf.
+   Schaal of verschuif je het <svg>-element, dan vergroot de browser een
+   foto van het icoon (een gerasterde laag): dat wordt wazig. Beweeg je de
+   paden erin, dan tekent hij ze opnieuw als vectoren: altijd scherp.
+   transform-box: view-box = px rekenen in de eenheden van het icoon
+   (24 × 24), net als in de paden van Lucide (→ les SVG). Een
+   transform-origin van 12px 12px is dus het midden van het icoon. */
+:where(.lucide) > * {
+  transform-box: view-box;
+  transition-property: translate, rotate, scale;
+  transition-duration: var(--motion-duration-snel);
+  transition-timing-function: var(--motion-easing-uit);
+}
+
+/* ───── Alle lijnen samen (rond het midden) ───── */
+
+/* Toevoegen: het plusje wordt een beetje groter */
+:where(.lucide-plus) > * {
+  transform-origin: 12px 12px;
+  scale: calc(1 + 0.2 * var(--c-nav-icon-progress));
+}
+
+/* Bevestigen (Opslaan, Klaar): het vinkje wordt groter */
+:where(.lucide-check) > * {
+  transform-origin: 12px 12px;
+  scale: calc(1 + 0.15 * var(--c-nav-icon-progress));
+}
+
+/* Sluiten en annuleren: het kruisje draait een kwartslag */
+:where(.lucide-x) > * {
+  transform-origin: 12px 12px;
+  rotate: calc(90deg * var(--c-nav-icon-progress));
+}
+
+/* Vorige / volgende: het pijltje schuift 2 eenheden in zijn richting,
+   zoals de pijlen met een eigen component (Uitloggen, Opdracht indienen) */
+:where(.lucide-chevron-right) > * {
+  translate: calc(2px * var(--c-nav-icon-progress)) 0;
+}
+
+:where(.lucide-chevron-left) > * {
+  translate: calc(-2px * var(--c-nav-icon-progress)) 0;
+}
+
+/* Tab Contracten: het document gaat omhoog, alsof je het oppakt.
+   (De envelop bij Klas heeft een eigen icoon: nav/icons/MailIcon.) */
+:where(.lucide-file-text) > * {
+  translate: 0 calc(-2px * var(--c-nav-icon-progress));
+}
+
+/* Verplaatsen: iets groter, 'dit kan bewegen' */
+:where(.lucide-move) > * {
+  transform-origin: 12px 12px;
+  scale: calc(1 + 0.15 * var(--c-nav-icon-progress));
+}
+
+/* Formaat: enkel de pijl wordt langer, het kader blijft staan, en de lijn
+   blijft even dik (gewoon schalen maakt ze ook dikker).
+   - de 2 punten (2de en 3de pad) schuiven 1.5 eenheden naar buiten, langs
+     de diagonaal: linksonder naar linksonder, rechtsboven naar rechtsboven
+   - de diagonaal (4de pad) rekt enkel in haar eigen richting uit, rond
+     haar midden (15, 9): draai haar plat (rotate 45°), rek in de breedte
+     (scaleX), en draai terug. In de dwarsrichting verandert er niets, dus
+     de lijn wordt niet dikker. 1.25 × de lengte = net tot bij de punten. */
+:where(.lucide-scaling) > :nth-child(2) {
+  translate: calc(-1.5px * var(--c-nav-icon-progress))
+    calc(1.5px * var(--c-nav-icon-progress));
+}
+
+:where(.lucide-scaling) > :nth-child(3) {
+  translate: calc(1.5px * var(--c-nav-icon-progress))
+    calc(-1.5px * var(--c-nav-icon-progress));
+}
+
+:where(.lucide-scaling) > :nth-child(4) {
+  transform-origin: 15px 9px;
+  transform: rotate(-45deg) scaleX(calc(1 + 0.25 * var(--c-nav-icon-progress)))
+    rotate(45deg);
+  transition-property: transform;
+}
+
+/* Indeling (bewerkbalk): een golfje dat rondgaat. Elk vakje wipt kort
+   naar buiten, in de richting van zijn eigen hoek (1.5 eenheden schuin),
+   en meteen terug, het ene na het andere. Lucide tekent ze met de klok
+   mee: linksboven, rechtsboven, rechtsonder, linksonder. --i is hun plaats
+   in die rij (0–3).
+
+   Hoe: --c-lucide-grid-wave loopt in één transition van 0 naar 1. Elk
+   vakje heeft zijn eigen stuk van die tijd: vakje i begint bij i × 0.2 en
+   is klaar 0.4 later (de stukken overlappen een beetje, zo vloeit het).
+   Binnen zijn stuk maakt sin() er heen-en-terug van: sin(0°) = 0,
+   sin(90°) = 1 (helemaal buiten), sin(180°) = 0 (terug). clamp() houdt
+   het vakje stil buiten zijn stuk.
+   Weggaan: het getal loopt terug naar 0, dus het golfje gaat nog één keer
+   rond, in omgekeerde volgorde. Zo springt er nooit een vakje terug, ook
+   niet als je de muis wegtrekt terwijl het golfje bezig is.
+   Duur: 2.5 × snel = 375ms in totaal, elk vakje ±150ms: kort, want je
+   gebruikt de balk vaak (→ les Micro interactions). */
+@property --c-lucide-grid-wave {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+:where(.lucide-layout-grid) {
+  --c-lucide-grid-wave: var(--c-nav-icon-progress);
+
+  transition: --c-lucide-grid-wave calc(var(--motion-duration-snel) * 2.5)
+    linear;
+}
+
+:where(.lucide-layout-grid) > rect {
+  /* Hoe ver in zijn eigen stuk (0–1), en hoe ver buiten (0–1) */
+  --c-lucide-grid-phase: clamp(
+    0,
+    (var(--c-lucide-grid-wave) - var(--i) * 0.2) / 0.4,
+    1
+  );
+  --c-lucide-grid-out: sin(var(--c-lucide-grid-phase) * 180deg);
+
+  translate: calc(var(--c-lucide-grid-x) * 1.5px * var(--c-lucide-grid-out))
+    calc(var(--c-lucide-grid-y) * 1.5px * var(--c-lucide-grid-out));
+  /* Volgt het getal rechtstreeks: een eigen transition zou achterlopen */
+  transition: none;
+}
+
+/* Richting per vakje: -1 = naar links/boven, 1 = naar rechts/onder */
+:where(.lucide-layout-grid) > rect:nth-child(1) {
+  --i: 0;
+  --c-lucide-grid-x: -1;
+  --c-lucide-grid-y: -1;
+}
+
+:where(.lucide-layout-grid) > rect:nth-child(2) {
+  --i: 1;
+  --c-lucide-grid-x: 1;
+  --c-lucide-grid-y: -1;
+}
+
+:where(.lucide-layout-grid) > rect:nth-child(3) {
+  --i: 2;
+  --c-lucide-grid-x: 1;
+  --c-lucide-grid-y: 1;
+}
+
+:where(.lucide-layout-grid) > rect:nth-child(4) {
+  --i: 3;
+  --c-lucide-grid-x: -1;
+  --c-lucide-grid-y: 1;
+}
+
+/* Kleur en decoratie: het palet kantelt, zoals je het oppakt */
+:where(.lucide-palette) > * {
+  transform-origin: 12px 12px;
+  rotate: calc(-20deg * var(--c-nav-icon-progress));
+}
+
+/* ───── Een deel van het icoon beweegt ───── */
+
+/* Iemand toevoegen of verwijderen: het plus- of minteken (de lijnen)
+   wordt groter, de persoon blijft staan */
+:where(.lucide-user-plus) > line {
+  transform-origin: 19px 11px;
+  scale: calc(1 + 0.3 * var(--c-nav-icon-progress));
+}
+
+:where(.lucide-user-minus) > line {
+  transform-origin: 19px 11px;
+  scale: calc(1 + 0.3 * var(--c-nav-icon-progress)) 1;
+}
+
+/* Ondertekenen: de pen (1ste pad) kantelt rond zijn punt, alsof hij
+   schrijft */
+:where(.lucide-file-pen-line) > :first-child {
+  transform-origin: 13.5px 17.5px;
+  rotate: calc(-15deg * var(--c-nav-icon-progress));
+}
+
+/* Inbox (map Ontvangen): het bakje zakt even, er komt iets binnen */
+:where(.lucide-inbox) > polyline {
+  translate: 0 calc(1.5px * var(--c-nav-icon-progress));
+}
+
+/* Eigen foto kiezen: het plusje (de 2 eerste paden) wordt groter */
+:where(.lucide-image-plus) > :is(:nth-child(1), :nth-child(2)) {
+  transform-origin: 19px 5px;
+  scale: calc(1 + 0.3 * var(--c-nav-icon-progress));
+}
+
+/* Meer (tabbalk op gsm): de 2 buitenste stippen gaan uiteen */
+:where(.lucide-ellipsis) > :nth-child(2) {
+  translate: calc(2px * var(--c-nav-icon-progress)) 0;
+}
+
+:where(.lucide-ellipsis) > :nth-child(3) {
+  translate: calc(-2px * var(--c-nav-icon-progress)) 0;
+}
+
+/* Mijn profiel: het hoofd knikt even omhoog */
+:where(.lucide-user-round) > circle {
+  translate: 0 calc(-1px * var(--c-nav-icon-progress));
+}

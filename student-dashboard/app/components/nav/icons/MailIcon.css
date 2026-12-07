@@ -1,0 +1,28 @@
+/* Bericht sturen: de klep klapt open en de brief schuift omhoog, allebei
+   op hetzelfde moment (geen delay). De brief vertrekt van dieper in de
+   envelop dan de punt van de klep, dus je ziet de klep toch eerst opengaan
+   en de brief erna boven komen. Bij weggaan hetzelfde, omgekeerd.
+   De klep legt een kortere weg af dan de brief, dus ze is ook sneller
+   klaar: grotere afstand = langere duur (→ les Micro interactions). */
+
+/* Klep: gespiegeld rond y = 5.5. Dicht wijst de punt naar onder (in de
+   envelop), open naar boven, met de hoeken op de bovenrand.
+   De lijn blijft even dik terwijl de klep platter wordt (anders is ze
+   halfweg even weg). Die dikte is dan in px van het scherm: 2 van 24 =
+   1/12 van de icoongrootte. */
+.c-nav-icon__flap {
+  transform-origin: 12px 5.5px;
+  scale: 1 calc(1 - 2 * var(--c-nav-icon-progress));
+  vector-effect: non-scaling-stroke;
+  stroke-width: calc(var(--c-icon-button-icon-size, 1.25rem) / 12);
+  transition-duration: var(--motion-duration-snel);
+}
+
+/* Brief: 17 eenheden omhoog, tot boven de punt van de open klep (y -3
+   tegenover -1.7). Gevuld met de kleur van een kaart: zo bedekt hij de
+   klep en de bovenrand van de envelop, want hij zit ervóór. Op de grijze
+   hover-achtergrond van de knop lijkt hij zo ook echt een wit blaadje. */
+.c-nav-icon__letter {
+  fill: var(--color-background-surface);
+  translate: 0 calc(-17px * var(--c-nav-icon-progress));
+}

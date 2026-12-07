@@ -1,0 +1,24 @@
+/* Start: de deur zwaait naar buiten open. Van voren gezien wordt een deur
+   die opendraait smaller, met het scharnier (links, x = 9) als vast punt:
+   scale op de x-as. Voorbij 0 (de deur staat haaks) wordt de scale
+   negatief en komt de deur links van het scharnier, naast de opening.
+   Ondertussen wordt de opening donker. */
+.c-nav-icon__door {
+  transform-origin: 9px 0;
+  scale: calc(1 - 1.5 * var(--c-nav-icon-progress)) 1;
+  /* In rust ligt de deur precies op de deuropening (onzichtbaar extra) */
+  opacity: var(--c-nav-icon-progress);
+  /* Smaller maken zou ook de verticale lijnen dunner maken: de lijndikte
+     niet mee schalen */
+  vector-effect: non-scaling-stroke;
+}
+
+.c-nav-icon__inside {
+  /* Vlak, geen lijn: het donker binnen, in de kleur van het icoon */
+  fill: currentColor;
+  stroke: none;
+  opacity: 0.35;
+  /* Groeit van de rechterkant van de opening mee met de deur */
+  transform-origin: 15px 0;
+  scale: var(--c-nav-icon-progress) 1;
+}

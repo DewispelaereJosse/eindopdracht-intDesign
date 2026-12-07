@@ -1,0 +1,102 @@
+.c-message-row {
+  --c-message-row-background: transparent;
+  --c-message-row-indicator: transparent;
+
+  display: flex;
+  gap: var(--space-150);
+  padding: var(--space-150);
+  /* De balk staat er altijd (transparant): openen verschuift niets */
+  border-inline-start: 0.1875rem solid var(--c-message-row-indicator);
+  border-radius: var(--radius-medium);
+  background-color: var(--c-message-row-background);
+  color: var(--color-text-default);
+  text-decoration: none;
+  transition: background-color var(--motion-duration-snel)
+    var(--motion-easing-uit);
+
+  &:hover {
+    --c-message-row-background: var(--color-background-sunken);
+  }
+
+  /* Geopend in de lijst op de pagina Berichten (Figma 'Berichtrij', Open):
+     achtergrond + balk links, niet enkel kleur */
+  &[aria-current='page'] {
+    --c-message-row-background: var(--color-background-brand-subtle);
+    --c-message-row-indicator: var(--color-border-brand);
+  }
+}
+
+.c-message-row__icon {
+  position: relative;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-background-sunken);
+  color: var(--color-icon-default);
+
+  & svg {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+  }
+}
+
+/* Het bolletje staat altijd in de DOM. Wordt het bericht gelezen, dan
+   animeert het weg (transition op de initiële state = beide richtingen). */
+.c-message-row__dot {
+  position: absolute;
+  inset-block-start: calc(-1 * var(--space-025));
+  inset-inline-end: calc(-1 * var(--space-025));
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+  border: 0.125rem solid var(--color-background-surface);
+  border-radius: var(--radius-full);
+  background-color: var(--color-background-unread);
+  scale: 0;
+  opacity: 0;
+  transition:
+    scale var(--motion-duration-normaal) var(--motion-easing-in),
+    opacity var(--motion-duration-normaal) var(--motion-easing-in);
+
+  [data-ongelezen='true'] & {
+    scale: 1;
+    opacity: 1;
+  }
+}
+
+.c-message-row__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.c-message-row__top {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-100);
+}
+
+.c-message-row__time {
+  flex-shrink: 0;
+  color: var(--color-text-subtle);
+  font: var(--font-weight-regular) var(--font-size-12) / var(--line-height-20)
+    var(--font-family-base);
+}
+
+.c-message-row__title {
+  font: var(--font-weight-regular) var(--font-size-16) / var(--line-height-24)
+    var(--font-family-base);
+
+  [data-ongelezen='true'] & {
+    font-weight: var(--font-weight-bold);
+  }
+}
+
+.c-message-row__meta {
+  color: var(--color-text-subtle);
+  font: var(--font-weight-regular) var(--font-size-12) / var(--line-height-20)
+    var(--font-family-base);
+}

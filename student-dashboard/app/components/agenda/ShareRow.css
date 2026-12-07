@@ -1,0 +1,117 @@
+/* Figma: 'Deelrij' */
+.c-share-row {
+  --c-share-row-border: var(--color-border-default);
+  --c-share-row-background: var(--color-background-surface);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-150);
+  padding: var(--space-150);
+  border: 1px solid var(--c-share-row-border);
+  border-radius: var(--radius-medium);
+  background-color: var(--c-share-row-background);
+  transition: background-color var(--motion-duration-snel)
+    var(--motion-easing-uit);
+
+  /* Hover over de hele rij, focus-ring rond de hele rij */
+  &:hover {
+    --c-share-row-background: var(--color-background-sunken);
+  }
+
+  &:has(.c-share-row__edit:focus-visible) {
+    outline: 0.125rem solid var(--color-border-focused);
+    outline-offset: 0.125rem;
+  }
+}
+
+.c-share-row__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-150);
+}
+
+.c-share-row__person {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.c-share-row__edit {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-050);
+  padding: var(--space-050);
+  border: 0;
+  background: none;
+  color: var(--color-text-brand);
+  font: var(--font-weight-medium) var(--font-size-14) / var(--line-height-20)
+    var(--font-family-base);
+  cursor: pointer;
+
+  /* Stretched button: de klikzone is de hele rij */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  /* De ring staat al rond de rij (zie :has hierboven) */
+  &:focus-visible {
+    outline: none;
+  }
+
+  & svg {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    transition: translate var(--motion-duration-snel) var(--motion-easing-uit);
+  }
+
+  /* Het pijltje schuift een beetje op: deze rij gaat verder */
+  .c-share-row:hover & svg {
+    translate: 0.125rem 0;
+  }
+}
+
+.c-share-row__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-100);
+}
+
+.c-share-row__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-050);
+  padding: var(--space-025) var(--space-100);
+  border-radius: var(--radius-full);
+  background-color: var(--color-background-brand-subtle);
+  color: var(--color-text-brand);
+  font: var(--font-weight-regular) var(--font-size-12) / var(--line-height-20)
+    var(--font-family-base);
+
+  & svg {
+    inline-size: 1rem;
+    block-size: 1rem;
+  }
+}
+
+.c-share-row__detail {
+  display: flex;
+  align-items: center;
+  gap: var(--space-050);
+  color: var(--color-text-subtle);
+  font: var(--font-weight-regular) var(--font-size-14) / var(--line-height-20)
+    var(--font-family-base);
+
+  & svg {
+    inline-size: 1rem;
+    block-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-share-row:hover .c-share-row__edit svg {
+    translate: none;
+  }
+}

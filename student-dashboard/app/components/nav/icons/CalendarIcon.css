@@ -1,0 +1,41 @@
+/* Agenda: het blad scheurt los en valt. Het draait rond de linkerbovenhoek
+   (de rechterkant scheurt eerst los) en zakt, uit de kalender. Daaronder
+   zit het volgende blad: de kalender blijft heel.
+
+   Het blad mag nooit over een ander nav-item hangen. In de zijbalk is er
+   onder het icoon maar 12px tot de rand van de link (gemeten). Daarom een
+   korte val: 20° draaien + 6 eenheden zakken. De laagste hoek komt zo
+   ±11px lager dan in rust: net binnen de link. (Draaien rond (3, 9): de
+   hoek rechtsonder zakt 18 × sin 20° + 12 × cos 20° − 12 = 5.4, plus 6.)
+
+   - Vallen (progress 1): 250ms ease-in, vallen versnelt. Het vervaagt
+     tegelijk, ook ease-in: je ziet het losscheuren en vallen, en het is
+     weg op het moment dat het neerkomt.
+   - Terug (progress 0): snel. Het blad gaat in 150ms terug omhoog en
+     vervaagt meteen weer in, maar ease-in begint traag: zolang het
+     onderweg is, is het bijna onzichtbaar (±10%). Na 250ms ligt het klaar
+     voor de volgende keer. Geen wachttijd: anders lag het blad een halve
+     seconde onzichtbaar en speelde de animatie niet als je snel opnieuw
+     hovert.
+     De duur hangt af van de richting: snel + (normaal − snel) × progress
+     = 250ms bij het vallen, 150ms terug. */
+.c-nav-icon__sheet {
+  transform-origin: 3px 9px;
+  translate: calc(2px * var(--c-nav-icon-progress))
+    calc(6px * var(--c-nav-icon-progress));
+  rotate: calc(20deg * var(--c-nav-icon-progress));
+  opacity: calc(1 - var(--c-nav-icon-progress));
+  /* De volgorde van transition-property in NavIcon.css: translate, rotate,
+     scale, opacity */
+  --c-nav-icon-sheet-move: calc(
+    var(--motion-duration-snel) +
+      (var(--motion-duration-normaal) - var(--motion-duration-snel)) *
+      var(--c-nav-icon-progress)
+  );
+
+  transition-duration:
+    var(--c-nav-icon-sheet-move), var(--c-nav-icon-sheet-move),
+    var(--motion-duration-normaal), var(--motion-duration-normaal);
+  transition-timing-function: var(--motion-easing-in);
+  transition-delay: 0ms;
+}

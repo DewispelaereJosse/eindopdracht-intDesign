@@ -1,0 +1,6 @@
+/* Instellingen: het tandwiel heeft 6 tanden, dus één tand = 360° / 6 =
+   60°. Na de draai ziet het er weer net hetzelfde uit. */
+.c-nav-icon__gear {
+  transform-origin: 12px 12px;
+  rotate: calc(60deg * var(--c-nav-icon-progress));
+}

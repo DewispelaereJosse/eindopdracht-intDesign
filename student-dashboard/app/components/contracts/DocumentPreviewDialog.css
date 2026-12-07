@@ -1,0 +1,52 @@
+/* Schets van een pagina: donkere titel, grijze regels (Figma 'Documentvoorbeeld') */
+.c-document-preview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-100);
+  padding: var(--space-300);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-small);
+  background-color: var(--color-background-surface);
+  box-shadow: var(--elevation-raised);
+}
+
+.c-document-preview__title,
+.c-document-preview__subtitle,
+.c-document-preview__line {
+  display: block;
+  block-size: 0.5rem;
+  border-radius: var(--radius-small);
+}
+
+.c-document-preview__title {
+  inline-size: 50%;
+  block-size: 0.875rem;
+  background-color: var(--color-text-default);
+}
+
+.c-document-preview__subtitle {
+  inline-size: 30%;
+  margin-block-end: var(--space-100);
+  background-color: var(--color-text-subtle);
+}
+
+.c-document-preview__line {
+  inline-size: 100%;
+  background-color: var(--color-background-sunken);
+
+  &[data-breedte='90'] {
+    inline-size: 90%;
+  }
+
+  &[data-breedte='80'] {
+    inline-size: 80%;
+  }
+
+  &[data-breedte='70'] {
+    inline-size: 70%;
+  }
+
+  &[data-breedte='40'] {
+    inline-size: 40%;
+  }
+}

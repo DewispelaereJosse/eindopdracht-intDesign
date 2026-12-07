@@ -1,0 +1,244 @@
+/*
+  Formulieren (→ les Focus on Forms). Figma: 'Invoerveld', 'Zoekveld', 'Select',
+  'Tekstvak', 'Checkbox', 'Radiogroep (Thema)', 'Switch'.
+  Altijd een zichtbaar label, fout inline onder het veld.
+*/
+/* Formulier in 1 kolom */
+.c-form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack);
+}
+
+/* Label → veld: dicht bij elkaar (ze horen samen), maar niet tegen elkaar */
+.c-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-field);
+}
+
+.c-field__label,
+.c-fieldset__legend {
+  font: var(--font-weight-medium) var(--font-size-14) / var(--line-height-20)
+    var(--font-family-base);
+}
+
+.c-field__hint {
+  color: var(--color-text-subtle);
+  font: var(--font-weight-regular) var(--font-size-14) / var(--line-height-20)
+    var(--font-family-base);
+}
+
+/* De fout staat er al (leeg) en verschijnt pas na interactie */
+.c-field__error {
+  display: flex;
+  align-items: center;
+  gap: var(--space-050);
+  color: var(--color-text-danger);
+  font: var(--font-weight-medium) var(--font-size-14) / var(--line-height-20)
+    var(--font-family-base);
+
+  &:empty {
+    display: none;
+  }
+
+  & svg {
+    inline-size: 1rem;
+    block-size: 1rem;
+  }
+}
+
+.c-input,
+.c-select,
+.c-textarea {
+  --c-input-border: var(--color-border-input);
+
+  inline-size: 100%;
+  min-block-size: 2.5rem;
+  padding: var(--space-100) var(--space-150);
+  border: 1px solid var(--c-input-border);
+  border-radius: var(--radius-medium);
+  background-color: var(--color-background-surface);
+  color: var(--color-text-default);
+  font: var(--font-weight-regular) var(--font-size-16) / var(--line-height-24)
+    var(--font-family-base);
+  transition: border-color var(--motion-duration-snel) var(--motion-easing-uit);
+
+  &::placeholder {
+    color: var(--color-text-subtle);
+  }
+
+  &:hover {
+    --c-input-border: var(--color-text-subtle);
+  }
+
+  &:focus-visible {
+    --c-input-border: var(--color-border-focused);
+    outline-offset: 0;
+  }
+
+  /* Uitgeschakeld (negative affordance, → les Affordances): gedempt én een
+     gestippelde rand, niet enkel een andere kleur. Wordt niet verzonden. */
+  &:disabled {
+    --c-input-border: var(--color-border-default);
+
+    border-style: dashed;
+    background-color: var(--color-background-sunken);
+    color: var(--color-text-disabled);
+    cursor: not-allowed;
+  }
+
+  /* :user-invalid kleurt pas rood nadat de student iets deed, niet bij het openen */
+  &:user-invalid,
+  &[aria-invalid='true'] {
+    --c-input-border: var(--color-text-danger);
+  }
+}
+
+/* Veldbreedte = de lengte van de verwachte invoer (→ les Focus on Forms):
+   een datum of uur in een veld over de volle breedte voelt als 'hier moet
+   veel tekst'. max-inline-size: op een smal scherm mag het nog krimpen. */
+.c-input--datum {
+  max-inline-size: 9.5rem; /* dd/mm/jjjj + kalendericoon */
+}
+
+.c-input--uur {
+  max-inline-size: 6.5rem; /* uu:mm + klokicoon */
+}
+
+.c-input--code {
+  max-inline-size: 8rem; /* #RRGGBB */
+}
+
+.c-input--zoek,
+.c-select--middel {
+  max-inline-size: 20rem; /* een naam, een vak, een keuze uit een lijst */
+}
+
+.c-textarea {
+  min-block-size: 6rem;
+  resize: vertical;
+  /* Groeit mee met de tekst */
+  field-sizing: content;
+}
+
+/* Native select behouden (beter op gsm), met een eigen pijltje */
+.c-select {
+  appearance: none;
+  padding-inline-end: var(--space-500);
+  background-image: linear-gradient(
+      45deg,
+      transparent 50%,
+      var(--color-icon-default) 50%
+    ),
+    linear-gradient(135deg, var(--color-icon-default) 50%, transparent 50%);
+  background-position:
+    right 1.1rem center,
+    right 0.8rem center;
+  background-size: 0.3rem 0.3rem;
+  background-repeat: no-repeat;
+}
+
+.c-fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-field);
+  min-inline-size: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* Een <legend> is geen flex-item (de browser tekent ze als deel van de rand
+   van de fieldset): de gap geldt er niet voor. Zonder deze padding plakte
+   de legend tegen de keuzes eronder. */
+.c-fieldset__legend {
+  padding: 0 0 var(--space-field);
+}
+
+/* Checkbox en radio: native element, enkel de accentkleur aangepast */
+.c-choice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-100);
+  min-block-size: 2rem;
+  cursor: pointer;
+
+  & input {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    margin: 0;
+    accent-color: var(--color-background-brand-default);
+    cursor: pointer;
+  }
+}
+
+/* Checkbox met een hint eronder: het vakje lijnt uit met de eerste regel */
+.c-choice:has(.c-choice__text) {
+  align-items: flex-start;
+
+  & input {
+    margin-block-start: var(--space-025);
+  }
+}
+
+.c-choice__text {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Switch = checkbox met role="switch": instant effect, aan/uit */
+.c-switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-200);
+  cursor: pointer;
+}
+
+/* Label boven, hint eronder (zoals in Figma) */
+.c-switch__text {
+  display: flex;
+  flex-direction: column;
+}
+
+.c-switch__input {
+  --c-switch-background: var(--color-border-input);
+
+  position: relative;
+  flex-shrink: 0;
+  inline-size: 2.75rem;
+  block-size: 1.5rem;
+  margin: 0;
+  border-radius: var(--radius-full);
+  background-color: var(--c-switch-background);
+  appearance: none;
+  cursor: pointer;
+  transition: background-color var(--motion-duration-snel)
+    var(--motion-easing-uit);
+
+  /* Het bolletje */
+  &::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 0.1875rem;
+    inset-inline-start: 0.1875rem;
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    border-radius: var(--radius-full);
+    background-color: var(--color-background-surface);
+    transition: translate var(--motion-duration-snel) var(--motion-easing-uit);
+  }
+
+  &:checked {
+    --c-switch-background: var(--color-background-brand-default);
+
+    &::before {
+      translate: 1.25rem 0;
+    }
+  }
+}
+
+/* Het label van een uitgeschakeld veld dimt mee */
+.c-field:has(> .c-input:disabled) > .c-field__label {
+  color: var(--color-text-disabled);
+}

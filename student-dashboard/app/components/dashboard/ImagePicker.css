@@ -1,0 +1,101 @@
+.c-image-picker {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-150);
+}
+
+.c-image-picker__option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-050);
+  color: var(--color-text-subtle);
+  font: var(--font-weight-regular) var(--font-size-12) / var(--line-height-20)
+    var(--font-family-base);
+  cursor: pointer;
+
+  &:has(:checked) {
+    color: var(--color-text-default);
+    font-weight: var(--font-weight-medium);
+  }
+}
+
+.c-image-picker__thumb {
+  --c-image-picker-image: none;
+  --c-image-picker-border: var(--color-border-default);
+
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  aspect-ratio: 4 / 3;
+  border: 0.125rem solid var(--c-image-picker-border);
+  border-radius: var(--radius-medium);
+  background: var(--color-background-sunken) var(--c-image-picker-image)
+    center / cover;
+  color: var(--color-icon-default);
+  transition: border-color var(--motion-duration-snel) var(--motion-easing-uit);
+
+  & > svg {
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+  }
+
+  &[data-afbeelding='bergen'] {
+    --c-image-picker-image: url('/versiering/bergen.svg');
+  }
+
+  &[data-afbeelding='golven'] {
+    --c-image-picker-image: url('/versiering/golven.svg');
+  }
+
+  &[data-afbeelding='stippen'] {
+    --c-image-picker-image: url('/versiering/stippen.svg');
+
+    background-size: 1.5rem;
+  }
+
+  /* Eigen foto zonder foto: gestippeld met een icoon */
+  &[data-afbeelding='eigen'] {
+    border-style: dashed;
+  }
+
+  .c-image-picker__option:hover & {
+    --c-image-picker-border: var(--color-border-input);
+  }
+
+  :checked + & {
+    --c-image-picker-border: var(--color-border-brand);
+
+    border-style: solid;
+  }
+
+  :focus-visible + & {
+    outline: 0.125rem solid var(--color-border-focused);
+    outline-offset: 0.125rem;
+  }
+}
+
+.c-image-picker__check {
+  position: absolute;
+  inset-block-start: var(--space-050);
+  inset-inline-end: var(--space-050);
+  display: grid;
+  place-items: center;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-background-brand-default);
+  color: var(--color-text-inverse);
+  scale: 0;
+  transition: scale var(--motion-duration-snel) var(--motion-easing-uit);
+
+  & svg {
+    inline-size: 0.875rem;
+    block-size: 0.875rem;
+  }
+
+  :checked + .c-image-picker__thumb & {
+    scale: 1;
+  }
+}

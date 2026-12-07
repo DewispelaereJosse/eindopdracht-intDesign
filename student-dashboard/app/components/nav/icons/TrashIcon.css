@@ -1,0 +1,8 @@
+/* Verwijderen: het deksel (met handvat) kantelt open, scharnierend aan de
+   rechterkant, en komt 1 eenheid los van de bak. De rand van de bak blijft
+   staan. transform-origin in eenheden van de viewBox (zie NavIcon.css). */
+.c-nav-icon__lid {
+  transform-origin: 21px 6px;
+  translate: 0 calc(-1px * var(--c-nav-icon-progress));
+  rotate: calc(12deg * var(--c-nav-icon-progress));
+}

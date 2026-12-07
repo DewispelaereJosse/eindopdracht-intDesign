@@ -1,0 +1,27 @@
+/* Avatar: initialen in een cirkel. De maat is
+   een component variable, zodat een parent ze kan aanpassen
+   (→ les CSS Variables). */
+.c-avatar {
+  --c-avatar-size: 2.5rem;
+
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  inline-size: var(--c-avatar-size);
+  block-size: var(--c-avatar-size);
+  border-radius: var(--radius-full);
+  background-color: var(--color-background-brand-subtle);
+  color: var(--color-text-brand);
+  font: var(--font-weight-medium) var(--font-size-12) / 1
+    var(--font-family-base);
+}
+
+.c-avatar--small {
+  --c-avatar-size: 2rem;
+}
+
+.c-avatar--large {
+  --c-avatar-size: 6rem;
+
+  font: var(--font-weight-bold) var(--font-size-32) / 1 var(--font-family-base);
+}

@@ -1,0 +1,173 @@
+/* Figma: component 'Melding' en frame 'Meldingen gestapeld'.
+   De stapel is een popover (top layer, zie Toast.tsx). Een popover krijgt
+   van de browser een rand, achtergrond, padding en staat in het midden:
+   dat zetten we hier allemaal terug. */
+.c-toast-region {
+  --c-toast-region-gap: var(--space-100);
+  --c-toast-region-offset: var(--space-300);
+
+  /* Gsm en tablet: onderaan in het midden, boven de tabbalk. Je duim en je
+     blik zitten daar, en de melding is even breed als het scherm. */
+  position: fixed;
+  inset: auto 0
+    calc(var(--c-toast-region-offset) + var(--tab-bar-block-size, 0rem));
+  inline-size: auto;
+  block-size: auto;
+  margin: 0;
+  padding: 0 var(--space-200);
+  overflow: visible;
+  border: 0;
+  background: none;
+  color: inherit;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--c-toast-region-gap);
+  /* Klikken gaat door de lege ruimte heen, de meldingen zelf zijn klikbaar */
+  pointer-events: none;
+
+  /* Enkel als hij open is: anders blijft de 'display: none' van de browser */
+  &:popover-open {
+    display: flex;
+  }
+
+  /* Groot scherm: rechtsonder. Daar ligt geen inhoud en ook geen dialoog
+     (die staan in het midden), en een stapel leest er als de meldingen van
+     je computer. */
+  @media (width >= 64rem) {
+    inset-inline: auto var(--c-toast-region-offset);
+    padding: 0;
+    align-items: flex-end;
+  }
+}
+
+/* Zoals in Figma: een kaart (surface) met rand, getinte schaduw en de
+   gewone tekstkleur. Zo volgt ze light en dark mode zoals elke kaart; de
+   schaduw en de positie boven de pagina maken haar al zichtbaar. */
+.c-toast {
+  display: flex;
+  align-items: center;
+  gap: var(--space-150);
+  max-inline-size: 28rem;
+  padding: var(--space-150) var(--space-150) var(--space-150) var(--space-200);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-large);
+  background-color: var(--color-background-surface);
+  color: var(--color-text-default);
+  box-shadow: var(--elevation-overlay);
+  pointer-events: auto;
+  /* Alle meldingen 'positioned': dan tekent de browser ze in DOM-volgorde
+     en ligt een nieuwere boven een oudere. Zonder dit kwam de vervaagde
+     (opacity < 1 = eigen stapellaag) net bovenop te liggen. */
+  position: relative;
+  /* Transition op de begintoestand: werkt in beide richtingen
+     (→ les Micro interactions) */
+  transition:
+    opacity var(--motion-duration-normaal) var(--motion-easing-uit),
+    translate var(--motion-duration-normaal) var(--motion-easing-uit);
+
+  /* Hoe ouder, hoe vager: de 2 nieuwste volledig, de 3e half, de 4e bijna
+     weg (een 5e duwt ze weg, ToastContext). Het nieuwste valt het meest
+     op, en de stapel vult het scherm niet. Enkel opacity, geen scale: een
+     melding blijft even groot, ook als er nieuwe bijkomen (anders krimpt
+     ze telkens een stapje en lijkt de stapel te bewegen). */
+  &:nth-last-child(3) {
+    opacity: 0.5;
+  }
+
+  &:nth-last-child(4) {
+    opacity: 0.25;
+  }
+
+  /* Gsm en tablet: daar is weinig plaats. De oudere schuiven achter de
+     tweede, er steekt nog een randje uit (zoals een stapel kaarten). Ze
+     liggen eronder omdat ze eerder in de DOM staan.
+     translate in %: van de eigen hoogte. De 3e zakt bijna haar hoogte, de
+     4e bijna twee keer (haar plek + die van de 3e). */
+  @media (width < 64rem) {
+    &:nth-last-child(3) {
+      translate: 0 calc(100% - var(--space-150));
+    }
+
+    &:nth-last-child(4) {
+      translate: 0 calc(200% - var(--space-200));
+    }
+  }
+
+  /* Muis of focus op een melding: enkel díe wordt weer volledig zichtbaar
+     en leesbaar (contrast!), en schuift op gsm terug op haar plek. De
+     andere blijven zoals ze zijn. Ook enkel háár timer wacht
+     (ToastItem.tsx); de rest verdwijnt op haar eigen moment.
+     Deze regel staat als laatste: bij gelijke specificiteit wint ze van
+     :nth-last-child hierboven. */
+  &:is(:hover, :focus-within) {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* Het vinkje 'popt' één keer (en opnieuw bij een nieuwe tekst): een licht
+   overshoot (ease-out-back) mag hier, want het is beweging, geen kleur.
+   Groen = succes (system color), en niet enkel kleur: ook het vinkje en
+   de tekst zeggen dat het gelukt is (→ les Accessibility). */
+.c-toast__icon {
+  flex-shrink: 0;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  color: var(--color-text-success);
+  animation: c-toast-pop var(--motion-duration-traag)
+    var(--motion-easing-terugveren) 100ms both;
+}
+
+@keyframes c-toast-pop {
+  from {
+    scale: 0;
+  }
+}
+
+/* ───── View transitions (ToastItem.tsx) ─────
+   Reduced motion zet ze uit (global.css): dan verschijnt en verdwijnt
+   een melding meteen. */
+
+/* Binnenkomen: van onderen en vervagend in. ease-out: wat binnenkomt. */
+@keyframes c-toast-in {
+  from {
+    opacity: 0;
+    translate: 0 1rem;
+  }
+}
+
+::view-transition-new(.toast-in) {
+  animation: c-toast-in var(--motion-duration-normaal) var(--motion-easing-uit)
+    both;
+}
+
+/* Weg (timer, 'Sluiten' of plaats maken): terug naar onder en vervagen,
+   het omgekeerde van binnenkomen. Korter en ease-in: wat vertrekt, gaat
+   sneller (→ les Micro interactions). */
+@keyframes c-toast-uit {
+  to {
+    opacity: 0;
+    translate: 0 1rem;
+  }
+}
+
+::view-transition-old(.toast-uit) {
+  animation: c-toast-uit var(--motion-duration-snel) var(--motion-easing-in)
+    both;
+}
+
+/* Meeschuiven: de andere meldingen schuiven naar hun nieuwe plek, even
+   snel als de nieuwe binnenkomt. Wisselt de tekst (zelfde groep), dan
+   wordt de foto niet uitgerekt: oud en nieuw op ware grootte, ze
+   vervagen in elkaar terwijl de groep van breedte verandert. */
+::view-transition-group(.toast-schuif) {
+  animation-duration: var(--motion-duration-normaal);
+  animation-timing-function: var(--motion-easing-uit);
+}
+
+::view-transition-old(.toast-schuif),
+::view-transition-new(.toast-schuif) {
+  inline-size: auto;
+  block-size: auto;
+  animation-duration: var(--motion-duration-normaal);
+}

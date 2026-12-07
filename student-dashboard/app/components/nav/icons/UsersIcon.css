@@ -1,0 +1,30 @@
+/* Klas: de personen stappen uit elkaar en staan naast elkaar. Elk wordt
+   wat kleiner (80%) rond zijn eigen voeten, zodat ze samen in het icoon
+   passen. De persoon achteraan is dan helemaal te zien. */
+.c-nav-icon--users {
+  --c-nav-icon-users-scale: calc(1 - 0.2 * var(--c-nav-icon-progress));
+}
+
+.c-nav-icon__person-front,
+.c-nav-icon__person-back {
+  scale: var(--c-nav-icon-users-scale);
+  /* Kleiner maken maakt ook de lijnen dunner: dat compenseren, zodat de
+     lijndikte gelijk blijft aan de andere iconen */
+  stroke-width: calc(2 / var(--c-nav-icon-users-scale));
+  /* Enkel hier: de lijnen erin erven de dikte van de groep */
+  transition-property: translate, scale, stroke-width;
+}
+
+.c-nav-icon__person-front {
+  transform-origin: 9px 21px;
+  translate: calc(-4px * var(--c-nav-icon-progress)) 0;
+}
+
+.c-nav-icon__person-back {
+  transform-origin: 15px 21px;
+  translate: calc(4px * var(--c-nav-icon-progress)) 0;
+}
+
+.c-nav-icon__person-hidden {
+  opacity: var(--c-nav-icon-progress);
+}

@@ -1,0 +1,92 @@
+/* Figma: 'Segment / Dag-Week', 'Segment / Filter' en 'Maptab' */
+.c-toggle-group {
+  display: inline-flex;
+  gap: var(--space-050);
+}
+
+.c-toggle-group__option {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-100);
+  padding: var(--space-050) var(--space-150);
+  border: 1px solid transparent;
+  background-color: transparent;
+  color: var(--color-text-subtle);
+  font: var(--font-weight-regular) var(--font-size-14) / var(--line-height-20)
+    var(--font-family-base);
+  white-space: nowrap;
+  transition:
+    background-color var(--motion-duration-snel) var(--motion-easing-uit),
+    border-color var(--motion-duration-snel) var(--motion-easing-uit),
+    color var(--motion-duration-snel) var(--motion-easing-uit);
+
+  & svg {
+    inline-size: 1rem;
+    block-size: 1rem;
+  }
+
+  &:hover {
+    color: var(--color-text-default);
+  }
+}
+
+/* ── Segment: grijze bak, gekozen = wit vakje ── */
+.c-toggle-group--segment {
+  padding: var(--space-050);
+  border-radius: var(--radius-medium);
+  background-color: var(--color-background-sunken);
+
+  & .c-toggle-group__option {
+    border-radius: var(--radius-small);
+
+    /* Geselecteerd: achtergrond + rand + kleur + weight, niet enkel kleur */
+    &[aria-pressed='true'] {
+      border-color: var(--color-border-default);
+      background-color: var(--color-background-surface);
+      color: var(--color-text-brand);
+      font-weight: var(--font-weight-medium);
+    }
+  }
+}
+
+/* ── Tabs (Figma 'Maptab'): een lijn onder de rij, gekozen = dikke brand-lijn
+   + brand-kleur + icoon in brand. De lijn staat er altijd (transparant),
+   zodat kiezen niets laat verspringen. ── */
+.c-toggle-group--tabs {
+  display: flex;
+  gap: 0;
+  border-block-end: 1px solid var(--color-border-default);
+
+  & .c-toggle-group__option {
+    flex: 1;
+    justify-content: center;
+    margin-block-end: -1px;
+    padding: var(--space-100) var(--space-150);
+    border-block-end: 0.125rem solid transparent;
+
+    &[aria-pressed='true'] {
+      border-block-end-color: var(--color-border-brand);
+      color: var(--color-text-brand);
+      font-weight: var(--font-weight-medium);
+    }
+  }
+}
+
+/* Teller: brand = vraagt aandacht (ongelezen), neutral = enkel info */
+.c-toggle-group__count {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 1.25rem;
+  block-size: 1.25rem;
+  padding-inline: var(--space-050);
+  border-radius: var(--radius-full);
+  background-color: var(--color-background-sunken);
+  color: var(--color-text-subtle);
+  font: var(--font-weight-medium) var(--font-size-12) / 1
+    var(--font-family-base);
+
+  &[data-toon='brand'] {
+    background-color: var(--color-background-brand-default);
+    color: var(--color-text-inverse);
+  }
+}

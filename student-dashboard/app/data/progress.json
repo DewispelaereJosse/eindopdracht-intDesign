@@ -1,0 +1,36 @@
+{
+  "student": {
+    "firstName": "Noor",
+    "lastName": "Maes",
+    "group": "2TI-B",
+    "trajectory": "Combinatietraject: vakken uit het 1e en 2e jaar",
+    "program": "Toegepaste Informatica",
+    "coach": "Elien Coppens",
+    "academicYear": "2026–2027",
+    "today": "2026-11-19"
+  },
+  "credits": {
+    "earned": 54,
+    "programTotal": 180,
+    "modelPathAtThisPoint": 60,
+    "enrolledThisYear": 34,
+    "note": "Programming Fundamentals (6 SP, 1e jaar) nog niet behaald, opnieuw opgenomen"
+  },
+  "perYear": [
+    {
+      "year": 1,
+      "earned": 54,
+      "total": 60
+    },
+    {
+      "year": 2,
+      "earned": 0,
+      "total": 60
+    },
+    {
+      "year": 3,
+      "earned": 0,
+      "total": 60
+    }
+  ]
+}

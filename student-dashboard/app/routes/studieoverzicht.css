@@ -1,0 +1,85 @@
+.p-studieoverzicht__tabs {
+  display: flex;
+  gap: var(--space-100);
+  border-block-end: 1px solid var(--color-border-default);
+}
+
+.p-studieoverzicht__tab {
+  --p-studieoverzicht-tab-indicator: transparent;
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-100);
+  margin-block-end: -1px;
+  padding: var(--space-100) var(--space-150);
+  border-block-end: 0.125rem solid var(--p-studieoverzicht-tab-indicator);
+  color: var(--color-text-subtle);
+  font: var(--font-weight-regular) var(--font-size-14) / var(--line-height-24)
+    var(--font-family-base);
+  text-decoration: none;
+  transition: color var(--motion-duration-snel) var(--motion-easing-uit);
+
+  & > svg {
+    inline-size: 1rem;
+    block-size: 1rem;
+  }
+
+  &:hover {
+    color: var(--color-text-default);
+  }
+
+  /* Actief = indicator + weight + kleur, niet enkel kleur (→ les Accessibility) */
+  &[aria-current='page'] {
+    --p-studieoverzicht-tab-indicator: var(--color-border-brand);
+
+    color: var(--color-text-brand);
+    font-weight: var(--font-weight-medium);
+  }
+}
+
+/* Figma 'Studietabs': aantal documenten dat je nog moet ondertekenen */
+.p-studieoverzicht__badge {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 1.25rem;
+  block-size: 1.25rem;
+  padding-inline: var(--space-050);
+  border-radius: var(--radius-full);
+  background-color: var(--color-background-sunken);
+  color: var(--color-text-subtle);
+  font: var(--font-weight-medium) var(--font-size-12) / 1
+    var(--font-family-base);
+}
+
+/* Wrapper rond de <Outlet> (eigen view transition boundary) */
+.p-studieoverzicht__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-layout);
+  min-inline-size: 0;
+}
+
+/* Gedeelde layout voor beide subpagina's */
+.p-studieoverzicht__grid {
+  display: grid;
+  gap: var(--space-layout);
+
+  @media (width >= 64rem) {
+    grid-template-columns: minmax(18rem, 1fr) 2fr;
+    align-items: start;
+  }
+}
+
+.p-studieoverzicht__wide {
+  grid-column: 1 / -1;
+}
+
+.p-studieoverzicht__donut {
+  display: flex;
+  align-items: center;
+  gap: var(--space-300);
+}
+
+.p-studieoverzicht__total {
+  margin-block-start: var(--space-200);
+}

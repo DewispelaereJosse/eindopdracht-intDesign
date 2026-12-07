@@ -1,0 +1,10 @@
+.DS_Store
+.env
+/node_modules/
+
+# React Router
+/.react-router/
+/build/
+
+# Backup van de repo die create-react-router maakte (hernoemd, niet verwijderd)
+/.git-template-backup/

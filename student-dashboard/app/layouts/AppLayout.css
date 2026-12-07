@@ -1,0 +1,96 @@
+/* Gsm eerst, vanaf 64rem (1024px) de zijbalk. Media query ranges: (width >= …) */
+:root {
+  --tab-bar-block-size: 4.5rem;
+
+  @media (width >= 64rem) {
+    --tab-bar-block-size: 0rem;
+  }
+}
+
+/* Skip link: onzichtbaar tot hij focus krijgt (eerste Tab op de pagina) */
+.c-skip-link {
+  position: fixed;
+  z-index: 20;
+  inset-inline-start: var(--space-200);
+  inset-block-start: var(--space-200);
+  padding: var(--space-100) var(--space-200);
+  border-radius: var(--radius-medium);
+  background-color: var(--color-background-brand-default);
+  color: var(--color-text-inverse);
+  font: var(--font-weight-medium) var(--font-size-14) / var(--line-height-20)
+    var(--font-family-base);
+  translate: 0 -200%;
+  transition: translate var(--motion-duration-snel) var(--motion-easing-uit);
+
+  &:focus-visible {
+    translate: 0 0;
+  }
+}
+
+.c-app {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  min-block-size: 100dvh;
+
+  @media (width >= 64rem) {
+    grid-template-columns: 15.5rem minmax(0, 1fr);
+  }
+
+  /* Op gsm zijn de zijbalk weg en de tabbalk + kop zichtbaar, op desktop omgekeerd */
+  & > .c-side-nav {
+    display: none;
+
+    @media (width >= 64rem) {
+      display: flex;
+    }
+  }
+
+  & > .c-tab-bar,
+  & > .c-app__mobile-header {
+    @media (width >= 64rem) {
+      display: none;
+    }
+  }
+}
+
+.c-app__mobile-header {
+  padding: var(--space-150) var(--space-200);
+  border-block-end: 1px solid var(--color-border-default);
+  background-color: var(--color-background-surface);
+}
+
+.c-app__mobile-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-150);
+  color: var(--color-text-default);
+  text-decoration: none;
+
+  & .c-logo {
+    inline-size: 2rem;
+  }
+}
+
+/* Alles even ver van de schermrand (→ Design checklist: Layout) */
+.c-app__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-layout);
+  min-inline-size: 0;
+  padding: var(--space-300) var(--space-200)
+    calc(var(--tab-bar-block-size) + var(--space-400));
+
+  /* De focus komt hier enkel via de skip link: geen ring rond de hele pagina */
+  &:focus {
+    outline: none;
+  }
+
+  @media (width >= 48rem) {
+    padding-inline: var(--space-400);
+  }
+
+  @media (width >= 64rem) {
+    padding-block: var(--space-300) var(--space-400);
+  }
+}

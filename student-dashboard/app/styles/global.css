@@ -1,0 +1,570 @@
+/*
+  Globale stijlen.
+  Cascade layers: reset en base zitten in een layer. CSS zonder layer (de
+  componenten) wint altijd van een layer, wat de specificity ook is. Zo vecht
+  een component nooit met de reset.
+*/
+@layer reset, base;
+
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  * {
+    margin: 0;
+  }
+
+  img,
+  svg {
+    display: block;
+    max-inline-size: 100%;
+  }
+
+  input,
+  button,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  ul,
+  ol {
+    padding: 0;
+    list-style: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  p {
+    overflow-wrap: break-word;
+  }
+}
+
+@layer base {
+  html {
+    /* Altijd plaats voor de scrollbalk: wordt een pagina korter (bv. een
+       filter in Berichten), dan springt de lay-out niet opzij */
+    scrollbar-gutter: stable;
+    /* height: auto animeren (accordion van de cursus) */
+    interpolate-size: allow-keywords;
+    -webkit-text-size-adjust: none;
+    text-size-adjust: none;
+  }
+
+  body {
+    min-block-size: 100dvh;
+    font: var(--font-weight-regular) var(--font-size-16) / var(--line-height-24)
+      var(--font-family-base);
+    color: var(--color-text-default);
+    background-color: var(--color-background-page);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a {
+    color: var(--color-text-brand);
+    text-underline-offset: 0.2em;
+  }
+
+  /* Focus ring op alles wat klikbaar is (≥ 3:1, → les Affordances) */
+  :focus-visible {
+    outline: 0.125rem solid var(--color-border-focused);
+    outline-offset: 0.125rem;
+  }
+
+  ::selection {
+    background-color: var(--color-background-brand-subtle);
+    color: var(--color-text-default);
+  }
+}
+
+/* Voorlezen: wat er gelezen wordt (lib/speech.ts zet de highlights).
+   De zin licht (zoals ::selection), het woord vol, met dezelfde kleuren
+   als een primary button: daarvan is het contrast al gecontroleerd.
+   Niet enkel kleur: ook een vlak achter de tekst (→ les Accessibility). */
+::highlight(voorlezen-zin) {
+  background-color: var(--color-background-brand-subtle);
+  color: var(--color-text-default);
+}
+
+::highlight(voorlezen-woord) {
+  background-color: var(--color-background-brand-default);
+  color: var(--color-text-inverse);
+}
+
+/* ───── Text styles (Figma: heading/32 … label/12) ───── */
+.text-heading-32 {
+  font: var(--font-weight-bold) var(--font-size-32) / var(--line-height-40)
+    var(--font-family-base);
+}
+
+.text-heading-24 {
+  font: var(--font-weight-bold) var(--font-size-24) / var(--line-height-32)
+    var(--font-family-base);
+}
+
+.text-heading-20 {
+  font: var(--font-weight-bold) var(--font-size-20) / var(--line-height-28)
+    var(--font-family-base);
+}
+
+.text-heading-16 {
+  font: var(--font-weight-medium) var(--font-size-16) / var(--line-height-24)
+    var(--font-family-base);
+}
+
+.text-body-16 {
+  font: var(--font-weight-regular) var(--font-size-16) / var(--line-height-24)
+    var(--font-family-base);
+}
+
+.text-body-14 {
+  font: var(--font-weight-regular) var(--font-size-14) / var(--line-height-20)
+    var(--font-family-base);
+}
+
+.text-label-14 {
+  font: var(--font-weight-medium) var(--font-size-14) / var(--line-height-20)
+    var(--font-family-base);
+}
+
+.text-label-12 {
+  font: var(--font-weight-medium) var(--font-size-12) / var(--line-height-20)
+    var(--font-family-base);
+}
+
+.text-subtle {
+  color: var(--color-text-subtle);
+}
+
+/* ───── Hulpklassen ───── */
+/* Altijd verborgen, ook bij focus of klik: radio's en file inputs met deze
+   class tonen hun state op een ander element (staal, kaart, knop). Wat bij
+   focus wél moet verschijnen (de skip link) heeft een eigen class. */
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Foutpagina (ErrorBoundary in root.tsx) */
+.c-error {
+  display: grid;
+  gap: var(--space-200);
+  max-inline-size: 40rem;
+  margin: var(--space-800) auto;
+  padding-inline: var(--space-300);
+}
+
+/* ───── View transitions (→ les View transitions) ─────
+  React zet de classes via <ViewTransition default="…" enter="…" exit="…">.
+  In CSS schrijven we enkel de animatie op die class. */
+@keyframes vt-vervaag-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-vervaag-uit {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-pagina-in {
+  from {
+    opacity: 0;
+    translate: 0 0.75rem;
+  }
+}
+
+@keyframes vt-schuif-in-rechts {
+  from {
+    opacity: 0;
+    translate: 1.5rem 0;
+  }
+}
+
+@keyframes vt-schuif-in-links {
+  from {
+    opacity: 0;
+    translate: -1.5rem 0;
+  }
+}
+
+@keyframes vt-schuif-uit-links {
+  to {
+    opacity: 0;
+    translate: -1.5rem 0;
+  }
+}
+
+@keyframes vt-schuif-uit-rechts {
+  to {
+    opacity: 0;
+    translate: 1.5rem 0;
+  }
+}
+
+/* Paginawissel: oude pagina vervaagt snel, daarna schuift de nieuwe zacht
+   omhoog ('fade through'). De nieuwe wacht tot de oude weg is (delay = de
+   duur van vervaag-uit): anders staan twee pagina's even door elkaar en
+   overlappen hun titels. */
+::view-transition-old(.pagina) {
+  animation: vt-vervaag-uit var(--motion-duration-snel) var(--motion-easing-in)
+    both;
+}
+
+::view-transition-new(.pagina) {
+  animation: vt-pagina-in var(--motion-duration-normaal)
+    var(--motion-easing-uit) var(--motion-duration-snel) both;
+}
+
+/* Container transform: opdrachtrij ↔ opdrachtpaneel (shared element) */
+::view-transition-group(.uitklappen) {
+  animation-duration: var(--motion-duration-normaal);
+  animation-timing-function: var(--motion-easing-uit);
+  overflow: clip;
+  border-radius: var(--radius-large);
+}
+
+::view-transition-old(.uitklappen),
+::view-transition-new(.uitklappen) {
+  block-size: 100%;
+  object-fit: none;
+  object-position: left top;
+}
+
+::view-transition-old(.uitklappen) {
+  animation: vt-vervaag-uit var(--motion-duration-snel) var(--motion-easing-in)
+    both;
+}
+
+::view-transition-new(.uitklappen) {
+  animation: vt-vervaag-in var(--motion-duration-normaal)
+    var(--motion-easing-uit) both;
+}
+
+/* Kaarten wisselen op Start: elke kaart schuift naar haar nieuwe plek.
+   Kort en zonder bounce, want je doet het een paar keer na elkaar. */
+::view-transition-group(.kaart-wissel) {
+  animation-duration: var(--motion-duration-normaal);
+  animation-timing-function: var(--motion-easing-uit);
+}
+
+/* Formaat wisselen: geen overvloeiing van twee kaarten door elkaar (dan
+   zie je twee randen) en niets uitrekken. Beide foto's op hun ware grootte
+   (width/height auto), linksboven; de groep (= de kaart die van maat
+   verandert) knipt ze af. Zo schuift de onderrand vloeiend mee, groter én
+   kleiner. De marge van 1rem laat het kader en de hoekpunten (buiten de
+   kaart) zichtbaar. */
+::view-transition-group(.kaart-wissel) {
+  overflow: clip;
+  overflow-clip-margin: var(--space-200);
+}
+
+::view-transition-old(.kaart-wissel),
+::view-transition-new(.kaart-wissel) {
+  inline-size: auto;
+  block-size: auto;
+  animation: none;
+}
+
+/* Berichten (type 'lijst-wissel'): een andere map of filter maakt de kaart
+   op gsm hoger of lager. Zoals bij Formaat wisselen hierboven: beide
+   foto's op ware grootte, de groep knipt af in de vorm van de kaart. Zo
+   schuift de onderrand vloeiend mee. De lijst zelf vervaagt apart (eigen
+   <ViewTransition>, vervaag-in/-uit). */
+::view-transition-group(.kaart-groei) {
+  animation-duration: var(--motion-duration-normaal);
+  animation-timing-function: var(--motion-easing-uit);
+  overflow: clip;
+  border-radius: var(--radius-large);
+}
+
+::view-transition-old(.kaart-groei),
+::view-transition-new(.kaart-groei) {
+  inline-size: auto;
+  block-size: auto;
+  animation: none;
+}
+
+/* Berichten, een ander filter (type 'filter-wissel'): elk bericht apart,
+   in drie stappen, zodat er nooit twee berichten over elkaar liggen:
+   1. wat wegvalt, vervaagt (150ms, ease-in: het vertrekt)
+   2. daarna schuift wat blijft naar zijn nieuwe plek (250ms)
+   3. wat erbij komt, vervaagt in (250ms) als er plaats is: halfweg het
+      schuiven. Door ease-out is het schuiven dan al voor ±90% klaar, en
+      een vervagend bericht is in het begin nog bijna doorzichtig. Zo
+      voelt het niet als wachten en ligt er toch niets over elkaar.
+   Drie gevallen slaan een stap over, anders wacht je op niets:
+   - valt er niets weg (type 'filter-niets-weg', bv. Gesprekken → Alles):
+     geen stap 1, het schuiven begint meteen
+   - blijft er niets staan (type 'filter-niets-blijft', bv. Aankondigingen
+     → Gesprekken): niets schuift, dus geen stap 2. De nieuwe berichten
+     komen meteen na het vervagen (fade through).
+   - schuift er niets op (type 'filter-niets-schuift', bv. wat erbij komt,
+     komt onderaan): de plaats is al vrij, dus geen wachttijd voor stap 3.
+   De wachttijden staan in variabelen op :root: de view-transition-
+   lagen erven van <html>, dus elke stap rekent ermee. */
+:root:active-view-transition-type(filter-wissel) {
+  --vt-filter-schuif-delay: var(--motion-duration-snel);
+  --vt-filter-in-delay: calc(
+    var(--vt-filter-schuif-delay) + var(--motion-duration-normaal) / 2
+  );
+}
+
+:root:active-view-transition-type(filter-niets-schuift) {
+  --vt-filter-in-delay: var(--vt-filter-schuif-delay);
+}
+
+:root:active-view-transition-type(filter-niets-weg) {
+  --vt-filter-schuif-delay: 0s;
+}
+
+:root:active-view-transition-type(filter-niets-blijft) {
+  --vt-filter-in-delay: var(--motion-duration-snel);
+}
+
+::view-transition-old(.filter-uit) {
+  animation: vt-vervaag-uit var(--motion-duration-snel) var(--motion-easing-in)
+    both;
+}
+
+::view-transition-group(.filter-schuif) {
+  animation-duration: var(--motion-duration-normaal);
+  animation-timing-function: var(--motion-easing-uit);
+  animation-delay: var(--vt-filter-schuif-delay);
+}
+
+::view-transition-new(.filter-in) {
+  animation: vt-vervaag-in var(--motion-duration-normaal)
+    var(--motion-easing-uit) var(--vt-filter-in-delay) both;
+}
+
+/* Het venster: de lijst (het scrollvak) is zelf een groep en de berichten
+   hangen eronder (view-transition-group: nearest, in berichten.css).
+   overflow: clip knipt ze af op de rand van het vak, zoals buiten de
+   animatie. Zoals 'rooster-venster' in het lesrooster: het vak zelf
+   (leeg, zonder berichten) vervaagt niet. Op gsm wordt het vak hoger of
+   lager: dat gebeurt samen met het schuiven. */
+::view-transition-group(.lijst-venster) {
+  overflow: clip;
+  animation-duration: var(--motion-duration-normaal);
+  animation-timing-function: var(--motion-easing-uit);
+  animation-delay: var(--vt-filter-schuif-delay);
+}
+
+/* De laag die de berichten afknipt, verandert van maat samen met het
+   venster (anders loopt het afknippen voor op het schuiven) */
+::view-transition-group-children(.lijst-venster) {
+  animation-duration: var(--motion-duration-normaal);
+  animation-timing-function: var(--motion-easing-uit);
+  animation-delay: var(--vt-filter-schuif-delay);
+}
+
+::view-transition-old(.lijst-venster) {
+  display: none;
+}
+
+::view-transition-new(.lijst-venster) {
+  animation: none;
+}
+
+/* De kaart (gsm) groeit of krimpt samen met het schuiven */
+:root:active-view-transition-type(filter-wissel)::view-transition-group(
+    .kaart-groei
+  ) {
+  animation-delay: var(--vt-filter-schuif-delay);
+}
+
+/* Inhoud die wisselt binnen een kaart (Dag/Week, vorige/volgende dag).
+   'Fade through': het nieuwe wacht tot het oude weg is (delay = de duur
+   van vervaag-uit), anders liggen twee lijsten even door elkaar. */
+::view-transition-new(.vervaag-in) {
+  animation: vt-vervaag-in var(--motion-duration-normaal)
+    var(--motion-easing-uit) var(--motion-duration-snel) both;
+}
+
+::view-transition-old(.vervaag-uit) {
+  animation: vt-vervaag-uit var(--motion-duration-snel) var(--motion-easing-in)
+    both;
+}
+
+::view-transition-new(.schuif-in-rechts) {
+  animation: vt-schuif-in-rechts var(--motion-duration-normaal)
+    var(--motion-easing-uit) both;
+}
+
+::view-transition-new(.schuif-in-links) {
+  animation: vt-schuif-in-links var(--motion-duration-normaal)
+    var(--motion-easing-uit) both;
+}
+
+::view-transition-old(.schuif-uit-links) {
+  animation: vt-schuif-uit-links var(--motion-duration-snel)
+    var(--motion-easing-in) both;
+}
+
+::view-transition-old(.schuif-uit-rechts) {
+  animation: vt-schuif-uit-rechts var(--motion-duration-snel)
+    var(--motion-easing-in) both;
+}
+
+/* Agenda, 'Toon:' aan- of uitvinken (LayerTransition): wat erbij komt
+   vervaagt in, wat weggaat vervaagt snel uit (ease-in: het vertrekt), en
+   wat blijft glijdt naar zijn nieuwe plek of breedte (de groep). Geen
+   delay zoals bij 'vervaag-in': er staat niets in de weg. */
+::view-transition-new(.laag-in) {
+  animation: vt-vervaag-in var(--motion-duration-normaal)
+    var(--motion-easing-uit) both;
+}
+
+::view-transition-old(.laag-uit) {
+  animation: vt-vervaag-uit var(--motion-duration-snel) var(--motion-easing-in)
+    both;
+}
+
+::view-transition-group(.laag-schuif) {
+  animation-duration: var(--motion-duration-normaal);
+  animation-timing-function: var(--motion-easing-uit);
+}
+
+/* ───── Start: aanpasmodus aan of uit (type 'aanpas-modus') ───── */
+
+/* De kaarten: oud (zonder kader) en nieuw (met kader, iets gedempt)
+   vloeien in elkaar over. De inhoud is dezelfde, dus je ziet enkel het
+   kader in- of uitvervagen. */
+::view-transition-group(.kaart-vervaag),
+::view-transition-old(.kaart-vervaag),
+::view-transition-new(.kaart-vervaag) {
+  animation-duration: var(--motion-duration-normaal);
+  animation-timing-function: var(--motion-easing-uit);
+}
+
+/* De uitleg boven de titel en de knop 'Kaarten aanpassen' ↔ 'Klaar'
+   gebruiken 'vervaag-in' en 'vervaag-uit' (fade through, hierboven).
+   Voorlezen schuift mee naar zijn nieuwe plek, want de knop ernaast is
+   smaller of breder. Hij mag nooit over een knop schuiven die te zien is:
+   - Openen: hij schuift naar rechts, waar 'Kaarten aanpassen' nog
+     uitvervaagt. Dus wacht hij tot die weg is (delay = de duur van
+     vervaag-uit) en schuift hij samen met het invervagen van 'Klaar'.
+   - Sluiten: hij schuift naar links, weg van 'Klaar'. Dus vertrekt hij
+     meteen en is hij bijna op zijn plaats als 'Kaarten aanpassen'
+     invervaagt. React geeft de richting mee als type (start.tsx);
+     :active-view-transition-type() leest dat type in CSS. */
+::view-transition-group(.knop-schuif) {
+  animation-duration: var(--motion-duration-normaal);
+  animation-timing-function: var(--motion-easing-uit);
+  animation-delay: var(--motion-duration-snel);
+}
+
+:root:active-view-transition-type(aanpas-stop)::view-transition-group(
+    .knop-schuif
+  ) {
+  animation-delay: 0s;
+}
+
+/* De bewerkbalk komt van onderen binnen en zakt weer weg, zoals de
+   melding. Weg = korter en ease-in (→ les Micro interactions). */
+@keyframes vt-balk-in {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}
+
+@keyframes vt-balk-uit {
+  to {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}
+
+::view-transition-new(.balk-in) {
+  animation: vt-balk-in var(--motion-duration-normaal) var(--motion-easing-uit)
+    both;
+}
+
+::view-transition-old(.balk-uit) {
+  animation: vt-balk-uit var(--motion-duration-snel) var(--motion-easing-in)
+    both;
+}
+
+/* Ander lettertype, in 2 stappen (→ les Micro interactions: één keer
+   per sessie, dus wat meer karakter mag).
+
+   1. Plaats maken (type 'lettertype-wissel', SettingsDialog): de dialoog
+      Instellingen vervaagt naar zijn nieuwe vorm, en wordt hij hoger of
+      lager, dan groeit of krimpt hij mee (de group). Tekst staat er dan
+      nog niet in (stap 2 begint pas daarna). Even lang en dezelfde
+      easing voor oud en nieuw: zo tellen ze samen op tot een volle
+      dialoog en schijnt de achtergrond er nooit door.
+      De pagina achter de dialoog doet niet mee aan de view transition:
+      die zou dan boven de donkere ::backdrop getekend worden. */
+::view-transition-group(.lettertype-wissel),
+::view-transition-old(.lettertype-wissel),
+::view-transition-new(.lettertype-wissel) {
+  animation-duration: var(--motion-duration-normaal);
+  animation-timing-function: var(--motion-easing-uit);
+}
+
+/* 2. Typen (lib/typeText.ts): alle tekst verschijnt letter per letter.
+      Elke letter vervaagt in 5 stapjes van onzichtbaar naar haar eigen
+      kleur. Een ::highlight kleurt enkel de letters, niet het element:
+      kaders, kleurstalen en iconen blijven gewoon staan.
+      currentColor = de kleur van de tekst zelf (gewone tekst, subtle,
+      een link …), color-mix maakt er een doorschijnende versie van. Zo
+      volgt het elk design token, in light en dark mode.
+      Reduced motion: typeText.ts start niet, de tekst staat er meteen. */
+::highlight(typen-0) {
+  color: transparent;
+}
+
+::highlight(typen-1) {
+  color: color-mix(in oklab, currentColor 20%, transparent);
+}
+
+::highlight(typen-2) {
+  color: color-mix(in oklab, currentColor 40%, transparent);
+}
+
+::highlight(typen-3) {
+  color: color-mix(in oklab, currentColor 60%, transparent);
+}
+
+::highlight(typen-4) {
+  color: color-mix(in oklab, currentColor 80%, transparent);
+}
+
+/* ───── Reduced motion ─────
+  React zet animaties niet zelf uit: deze media query is verplicht.
+  Elke animatie springt meteen naar de eindtoestand. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

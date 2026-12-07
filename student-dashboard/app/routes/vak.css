@@ -1,0 +1,68 @@
+.p-vak__icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: var(--radius-medium);
+  background-color: var(--color-background-sunken);
+  color: var(--color-icon-default);
+
+  & svg {
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+  }
+}
+
+.p-vak__intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-050);
+}
+
+.p-vak__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-050) var(--space-300);
+  color: var(--color-text-subtle);
+  font: var(--font-weight-regular) var(--font-size-14) / var(--line-height-20)
+    var(--font-family-base);
+
+  & li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-100);
+  }
+
+  & svg {
+    inline-size: 1rem;
+    block-size: 1rem;
+  }
+}
+
+/* Wrapper rond de <Outlet> (eigen view transition boundary): dezelfde
+   tussenruimte als in <main> */
+.p-vak__outlet {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-layout);
+  min-inline-size: 0;
+}
+
+/* Overzicht: twee kolommen, elk met eigen hoogte */
+.p-vak__overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-layout);
+
+  @media (width >= 80rem) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.p-vak__column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-layout);
+}

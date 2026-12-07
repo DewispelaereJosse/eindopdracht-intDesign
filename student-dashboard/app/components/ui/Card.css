@@ -1,0 +1,111 @@
+/* Figma: kaarten op elke pagina (surface, border default, radius large, padding 24) */
+.c-card {
+  --c-card-padding: var(--space-card);
+  --c-card-background: var(--color-background-surface);
+
+  /* Container query: wat in de kaart staat past zich aan de breedte van de
+     kaart aan, niet aan de breedte van het scherm. */
+  container-type: inline-size;
+  position: relative;
+  /* Eigen stapel: de versiering (z-index -1) blijft binnen de kaart */
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-200);
+  min-inline-size: 0;
+  padding: var(--c-card-padding);
+  /* clip (niet hidden): knipt de versiering af aan de afgeronde hoeken,
+     maar maakt geen scroll container, dus sticky blijft werken */
+  overflow: clip;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-large);
+  background-color: var(--c-card-background);
+  transition: border-color var(--motion-duration-snel) var(--motion-easing-uit);
+
+  /* Klikbare kaart: de rand wordt iets sterker, zo zie je dat de hele kaart
+     een link is (hidden affordance, → les Affordances).
+     Op de kaart zelf (:hover), niet op de link-laag: knoppen en items in de
+     kaart liggen boven die laag, en dan flikkerde de hover bij elke beweging. */
+  &[data-link]:hover {
+    border-color: var(--color-border-hovered);
+  }
+
+  /* Focus op de titel-link: de ring komt rond de hele kaart */
+  &[data-link]:has(.c-card__link:focus-visible) {
+    outline: 0.125rem solid var(--color-border-focused);
+    outline-offset: 0.125rem;
+  }
+}
+
+/* Een scrollvak in een kaart (bv. de berichtenlijst). Twee eisen:
+   1. de inhoud mag niet smaller worden als de scrollbalk verschijnt
+   2. links en rechts evenveel ruimte, net als de rest van de kaart
+   Hoe:
+   - het vak loopt door tot in de padding van de kaart (negatieve marge),
+     dus de scrollbalk staat in die padding, niet op de inhoud
+   - scrollbar-gutter: stable both-edges houdt altijd plaats vrij voor de
+     scrollbalk, links én rechts evenveel (ook zonder scrollbalk)
+   - de inhoud krijgt de breedte van de kaartinhoud (100cqi: de kaart is
+     een container) en staat in het midden: zo begint ze links en eindigt
+     ze rechts op precies de padding van de kaart, net als de titel
+   Dat werkt hoe breed de scrollbalk ook is (Windows 15px, gsm en macOS 0).
+   Verborgen tekst (.visually-hidden, 1px breed) blijft ongemoeid. */
+.c-card__scroll {
+  margin-inline: calc(-1 * var(--c-card-padding));
+  padding-inline: 0;
+  scrollbar-gutter: stable both-edges;
+
+  & > :not(.visually-hidden) {
+    inline-size: 100cqi;
+    margin-inline: auto;
+  }
+}
+
+.c-card__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-200);
+}
+
+.c-card__titles {
+  min-inline-size: 0;
+}
+
+/* Stretched link: ::after bedekt de hele kaart (de kaart is position: relative) */
+.c-card__link {
+  color: inherit;
+  text-decoration: none;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  /* Geen onderlijning bij hover: de rand van de kaart toont al dat je kan
+     klikken. Items in de kaart (bv. een opdracht) zijn eigen links met een
+     eigen hover; twee onderlijningen tegelijk zou verwarren. */
+
+  /* De ring staat al rond de kaart */
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+/* Wat zelf interactief is, ligt boven de link-laag en blijft apart klikbaar:
+   de knoppen in de kop, links en knoppen in de inhoud, en scrollbare zones
+   ([tabindex]) zodat het muiswiel blijft werken. */
+.c-card[data-link]
+  :is(.c-card__actions, a, button, [tabindex]):not(.c-card__link) {
+  position: relative;
+  z-index: 1;
+}
+
+.c-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-100);
+}

@@ -1,0 +1,91 @@
+/* Figma 'Formaatpaneel': boven de knop 'Formaat' in de bewerkbalk (de knop
+   die het opende = het impliciete anker van de popover). Past het er niet,
+   dan flipt het naar de andere kant. Binnenkomen met @starting-style, vertrekken met
+   allow-discrete, zoals het Indelingspaneel. */
+.c-size-panel {
+  /* De standaard van een popover (midden van het scherm) uitzetten */
+  inset: auto;
+  margin: var(--space-100);
+  position-area: block-start;
+  position-try-fallbacks: flip-block, flip-inline;
+  flex-direction: column;
+  gap: var(--space-stack);
+  inline-size: max-content;
+  max-inline-size: calc(100vw - 2 * var(--space-200));
+  padding: var(--space-200);
+  border: 0.125rem solid var(--color-border-brand);
+  border-radius: var(--radius-large);
+  background-color: var(--color-background-surface);
+  color: var(--color-text-default);
+  box-shadow: var(--elevation-overlay);
+  opacity: 0;
+  translate: 0 0.5rem;
+  transition:
+    opacity var(--motion-duration-snel) var(--motion-easing-in),
+    translate var(--motion-duration-snel) var(--motion-easing-in),
+    display var(--motion-duration-snel) allow-discrete,
+    overlay var(--motion-duration-snel) allow-discrete;
+
+  &:popover-open {
+    display: flex;
+    opacity: 1;
+    translate: 0 0;
+    transition-timing-function: var(--motion-easing-uit);
+
+    @starting-style {
+      opacity: 0;
+      translate: 0 0.5rem;
+    }
+  }
+
+  /* Zonder anchor positioning: onderaan in het midden van het scherm */
+  @supports not (position-area: block-start) {
+    inset: auto 0 var(--space-300);
+    margin-inline: auto;
+  }
+}
+
+.c-size-panel__title {
+  font: var(--font-weight-medium) var(--font-size-16) / var(--line-height-24)
+    var(--font-family-base);
+}
+
+/* Groot scherm: breedte en hoogte. Gsm en tablet: enkel de hoogte.
+   display: none haalt de verborgen groep ook uit de toegankelijkheidsboom. */
+.c-size-panel__desktop {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack);
+
+  @media (width < 80rem) {
+    display: none;
+  }
+}
+
+.c-size-panel__mobile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-100);
+
+  @media (width >= 80rem) {
+    display: none;
+  }
+}
+
+.c-size-panel__hint {
+  max-inline-size: 20rem;
+  color: var(--color-text-subtle);
+  font: var(--font-weight-regular) var(--font-size-12) / var(--line-height-20)
+    var(--font-family-base);
+}
+
+/* Plaats: het label en de twee knoppen, zoals een veld */
+.c-size-panel__order {
+  display: flex;
+  flex-direction: column;
+}
+
+.c-size-panel__buttons {
+  display: flex;
+  gap: var(--space-100);
+}

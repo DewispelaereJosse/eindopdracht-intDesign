@@ -1,0 +1,73 @@
+{
+  "$description": "Contracten op Studieoverzicht (tab Contracten). Twee categorieën. 'source' = wie het document opliet: 'school' (kan je enkel bekijken of ondertekenen) of 'student' (je kan het verwijderen zolang het niet goedgekeurd is). Status = icoon + tekst + kleur in de interface.",
+  "today": "2026-11-19",
+  "categories": [
+    { "id": "schooltraject", "label": "Schooltraject" },
+    { "id": "attest", "label": "Ontwikkelingsattesten" }
+  ],
+  "statuses": ["Goedgekeurd", "In behandeling", "Te ondertekenen", "Afgekeurd"],
+  "upload": {
+    "accept": ["application/pdf", "image/jpeg", "image/png"],
+    "maxSizeMB": 10,
+    "reviewDays": 5
+  },
+  "documents": [
+    {
+      "id": "curriculum",
+      "category": "schooltraject",
+      "name": "Curriculumcontract 2026–2027",
+      "file": "curriculumcontract-2026-2027.pdf",
+      "credits": 34,
+      "status": "Goedgekeurd",
+      "date": "2026-10-12",
+      "source": "school"
+    },
+    {
+      "id": "wijziging",
+      "category": "schooltraject",
+      "name": "Contractwijziging: Database Design (4 SP)",
+      "file": "contractwijziging-database-design.pdf",
+      "credits": 4,
+      "status": "Te ondertekenen",
+      "date": "2026-11-18",
+      "source": "school"
+    },
+    {
+      "id": "combinatie",
+      "category": "schooltraject",
+      "name": "Aanvraag combinatietraject (1e + 2e jaar)",
+      "file": "aanvraag-combinatietraject.pdf",
+      "status": "Goedgekeurd",
+      "date": "2026-09-28",
+      "source": "school"
+    },
+    {
+      "id": "ehbo",
+      "category": "attest",
+      "name": "Attest EHBO-opleiding",
+      "file": "attest-ehbo.pdf",
+      "status": "In behandeling",
+      "date": "2026-10-02",
+      "source": "student"
+    },
+    {
+      "id": "vertegenwoordiger",
+      "category": "attest",
+      "name": "Attest studentenvertegenwoordiger 2025–2026",
+      "file": "attest-studentenvertegenwoordiger.pdf",
+      "status": "Goedgekeurd",
+      "date": "2026-09-14",
+      "source": "student"
+    },
+    {
+      "id": "vrijwilligerswerk",
+      "category": "attest",
+      "name": "Attest vrijwilligerswerk jeugdbeweging",
+      "file": "attest-vrijwilligerswerk.pdf",
+      "status": "Afgekeurd",
+      "reason": "Handtekening van de verantwoordelijke ontbreekt. Laad een nieuwe versie op.",
+      "date": "2026-10-21",
+      "source": "student"
+    }
+  ]
+}

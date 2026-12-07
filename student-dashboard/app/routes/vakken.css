@@ -1,0 +1,89 @@
+.p-vakken__filters {
+  display: flex;
+  flex-wrap: wrap;
+  /* Bovenaan uitlijnen: de labels 'Zoek een vak' en 'Jaar' op één lijn */
+  align-items: flex-start;
+  gap: var(--space-200);
+}
+
+/* Veldbreedte = verwachte invoer (→ les Focus on Forms) */
+.p-vakken__search {
+  flex: 1 1 16rem;
+  max-inline-size: 24rem;
+}
+
+.p-vakken__search-input {
+  position: relative;
+
+  & svg {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: var(--space-150);
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    color: var(--color-icon-default);
+    translate: 0 -50%;
+    pointer-events: none;
+  }
+
+  & .c-input {
+    padding-inline-start: var(--space-500);
+  }
+}
+
+/* Radio's als segment: 1 keuze uit een groep. De native radio blijft
+   bestaan (toetsenbord: pijltjes), enkel de cirkel is verborgen. */
+.p-vakken__years {
+  display: inline-flex;
+  gap: var(--space-050);
+  padding: var(--space-050);
+  border-radius: var(--radius-medium);
+  background-color: var(--color-background-sunken);
+}
+
+.p-vakken__year {
+  padding: var(--space-050) var(--space-150);
+  border: 1px solid transparent;
+  border-radius: var(--radius-small);
+  color: var(--color-text-subtle);
+  font: var(--font-weight-regular) var(--font-size-14) / var(--line-height-20)
+    var(--font-family-base);
+  cursor: pointer;
+
+  & input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  &:hover {
+    color: var(--color-text-default);
+  }
+
+  &:has(:checked) {
+    border-color: var(--color-border-default);
+    background-color: var(--color-background-surface);
+    color: var(--color-text-brand);
+    font-weight: var(--font-weight-medium);
+  }
+
+  &:has(:focus-visible) {
+    outline: 0.125rem solid var(--color-border-focused);
+    outline-offset: 0.125rem;
+  }
+}
+
+/* Auto-fill: zoveel kolommen als er passen, elke kaart min. 20rem */
+.p-vakken__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr));
+  gap: var(--space-layout);
+}
+
+.p-vakken__empty {
+  padding: var(--space-400);
+  border-radius: var(--radius-large);
+  background-color: var(--color-background-sunken);
+  color: var(--color-text-subtle);
+  text-align: center;
+}

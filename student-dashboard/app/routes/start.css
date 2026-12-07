@@ -1,0 +1,148 @@
+/* Grid met verschillende soorten inhoud: lijst, week, grafiek, berichten.
+   Smal scherm (gsm, tablet): 1 kolom, per kaart Klein of Groot.
+   Groot scherm: 6 kolommen en rijen van een vaste hoogte. Elke kaart neemt
+   er een aantal van (Figma 'Formaten', zoals widgets op een gsm):
+   breedte ⅓ ½ ⅔ of alles = 2, 3, 4 of 6 kolommen; hoogte = 1, 2 of 3 rijen.
+   De attributen komen uit CardSlot (data-breedte, data-hoogte). */
+.p-start {
+  /* Hoogte van één rij. Op een hoog scherm vullen twee rijen kaarten van
+     'Middel' (= 4 rijen) samen precies het scherm (Figma 1920×1080):
+     schermhoogte - de ruimte erboven en eronder (kop + padding, gemeten:
+     9.25rem) - 3 tussenruimtes, gedeeld door 4. Nooit lager dan 10rem. */
+  --p-start-chrome: 9.25rem;
+  --p-start-row: max(
+    10rem,
+    (100dvh - var(--p-start-chrome) - 3 * var(--space-layout)) / 4
+  );
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-layout);
+
+  @media (width >= 80rem) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    /* Vaste rijen: een kaart rekt niet meer mee met een hogere buur in een
+       andere rij. 'auto' als maximum: enkel als vangnet, want lijsten en de
+       grafiek passen zich aan hun kaart aan (zie onder). */
+    grid-auto-rows: minmax(var(--p-start-row), auto);
+    /* Open plekken vullen met een kaart die erin past (geen gaten) */
+    grid-auto-flow: row dense;
+    align-content: start;
+    /* 'dense' kan de volgorde op het scherm veranderen: de Tab-volgorde
+       volgt dan de rijen op het scherm, niet de DOM (→ les Accessibility,
+       leesvolgorde = focusvolgorde) */
+    reading-flow: grid-rows;
+  }
+}
+
+.p-start > .c-card-slot {
+  @media (width >= 80rem) {
+    --p-start-columns: 3;
+    --p-start-rows: 2;
+
+    grid-column: span var(--p-start-columns);
+    grid-row: span var(--p-start-rows);
+
+    &[data-breedte='smal'] {
+      --p-start-columns: 2;
+    }
+    &[data-breedte='breed'] {
+      --p-start-columns: 4;
+    }
+    &[data-breedte='vol'] {
+      --p-start-columns: 6;
+    }
+    &[data-hoogte='klein'] {
+      --p-start-rows: 1;
+    }
+    &[data-hoogte='groot'] {
+      --p-start-rows: 3;
+    }
+  }
+
+  /* Gsm en tablet, Klein: een vaste hoogte, de inhoud scrolt in de kaart.
+     Behalve Resultaten: die grafiek scrolt nooit (zie onder). */
+  @media (width < 80rem) {
+    &[data-gsm-hoogte='klein']:not(:has(.c-results-card)) {
+      block-size: 20rem;
+    }
+  }
+}
+
+@media (width >= 80rem) {
+  /* De inhoud telt niet mee voor de hoogte van een rij (size containment =
+     intrinsieke hoogte 0): ze vult haar kaart. Lijsten scrollen, de grafiek
+     toont wat past (useFitCount). Zo bepaalt het gekozen formaat de hoogte,
+     niet de lengte van de lijst of de grafiek. */
+  .p-start .c-card > :last-child {
+    contain: size;
+  }
+
+  /* De grafiek scrolt nooit: ze laat vakken weg tot ze past */
+  .p-start .c-results-chart {
+    overflow: hidden;
+  }
+}
+
+/* De kaart vult haar vak; het laatste deel (de inhoud) neemt de rest van de
+   hoogte en scrollt als het niet past. Boven en onder geeft wat padding +
+   negatieve marge de focus ring plaats. Links en rechts: .c-card__scroll
+   (Card.css) zet de scrollbalk in de padding van de kaart, dus de inhoud
+   wordt niet smaller als je een kaart kleiner maakt, en blijft links en
+   rechts even ver van de rand. */
+.p-start .c-card {
+  min-block-size: 0;
+
+  & > :last-child {
+    flex: 1 1 auto;
+    min-block-size: 0;
+    margin-block: calc(-1 * var(--space-050));
+    padding-block: var(--space-050);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+/* Tijdens het aanpassen kan je niet in een kaart scrollen (ze is inert en
+   het kader ligt erop): dan ook geen scrollbalk, anders belooft die iets wat
+   niet werkt (false affordance, → les Affordances) */
+.p-start .c-card-slot[data-bewerken] .c-card > :last-child {
+  overflow: hidden;
+}
+
+/* Gsm en tablet: Resultaten toont altijd de hele grafiek (de kaart groeit
+   mee). Een grafiek die je half ziet en apart moet scrollen, leest niet in
+   één oogopslag. */
+@media (width < 80rem) {
+  .p-start .c-results-card > :last-child {
+    flex: none;
+    overflow: visible;
+  }
+}
+
+/* Op Start bepaalt de kaart de hoogte, niet de lijst zelf */
+.p-start .c-assignments-card__scroller {
+  max-block-size: none;
+}
+
+/* Uitleg in de aanpasmodus (in plaats van de begroeting). Groot scherm:
+   klikken, slepen, trekken. Gsm en tablet: de breedte is vast en slepen
+   botst met scrollen, dus daar wijst ze naar de balk onderaan.
+   display: none haalt de andere tekst ook uit de toegankelijkheidsboom. */
+/* De regel boven de titel (begroeting of uitleg). Block: een view
+   transition maakt er dan één nette 'foto' van (geen losse regels). */
+.p-start__eyebrow {
+  display: block;
+}
+
+.p-start__hint--gsm {
+  @media (width >= 80rem) {
+    display: none;
+  }
+}
+
+.p-start__hint--groot {
+  @media (width < 80rem) {
+    display: none;
+  }
+}

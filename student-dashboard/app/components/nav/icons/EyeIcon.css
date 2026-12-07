@@ -1,0 +1,65 @@
+/* Bekijken: een knipoog bij het hoveren én bij het weggaan, en
+   ondertussen een grotere (en dikkere) pupil.
+
+   Knipperen = dicht en weer open: 2 richtingen, en een transition kent er
+   maar één. Daarom loopt --c-nav-icon-blink (een getal) mee met de
+   progress, en maakt sin() er een heen-en-terug van: sin(0°) = 0,
+   sin(90°) = 1, sin(180°) = 0. Van 0 naar 1 (hover) én van 1 naar 0
+   (weggaan) is dus telkens één knipoog.
+
+   De pupil verandert terwijl het oog dicht is: een korte transition met
+   een delay van een kwart, zodat hij rond het midden van de knipoog
+   (oog dicht) van grootte wisselt. */
+@property --c-nav-icon-blink {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --c-nav-icon-pupil {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+.c-nav-icon--eye {
+  --c-nav-icon-blink: var(--c-nav-icon-progress);
+  --c-nav-icon-pupil: var(--c-nav-icon-progress);
+  /* Hoe ver het oog dicht is: 0 = open, 1 = dicht (midden van de knipoog).
+     linear: de sinus zorgt zelf voor het vertragen bij dicht en open. */
+  --c-nav-icon-closed: sin(var(--c-nav-icon-blink) * 180deg);
+
+  transition-property: --c-nav-icon-blink, --c-nav-icon-pupil;
+  transition-duration:
+    var(--motion-duration-normaal), calc(var(--motion-duration-normaal) / 2);
+  transition-delay: 0s, calc(var(--motion-duration-normaal) / 4);
+  transition-timing-function: linear, var(--motion-easing-uit);
+}
+
+/* Het lid en de pupil volgen de getallen hierboven rechtstreeks: geen
+   eigen transition, anders lopen ze achter op de knipoog */
+.c-nav-icon__eyelid,
+.c-nav-icon__pupil {
+  transition: none;
+  transform-origin: 12px 12px;
+}
+
+/* Bovenste ooglid: gespiegeld rond de ooghoeken (y = 12). Scale-y 1 =
+   open, -1 = dicht: dan ligt het precies op het onderste lid.
+   De lijn blijft even dik terwijl het lid platter wordt (anders is ze
+   halfweg even onzichtbaar). Die dikte is dan in px van het scherm: 2 van
+   24 = 1/12 van de icoongrootte (1.25rem in Button en IconButton). */
+.c-nav-icon__eyelid {
+  scale: 1 calc(1 - 2 * var(--c-nav-icon-closed));
+  vector-effect: non-scaling-stroke;
+  stroke-width: calc(var(--c-icon-button-icon-size, 1.25rem) / 12);
+}
+
+/* Pupil: groter bij hover (1.3, ook de lijn wordt dikker), en verborgen
+   achter het lid zolang het oog dicht is (hoogte × hoe ver open) */
+.c-nav-icon__pupil {
+  --c-nav-icon-pupil-size: calc(1 + 0.3 * var(--c-nav-icon-pupil));
+
+  scale: var(--c-nav-icon-pupil-size)
+    calc(var(--c-nav-icon-pupil-size) * (1 - var(--c-nav-icon-closed)));
+}

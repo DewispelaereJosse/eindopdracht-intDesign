@@ -1,0 +1,52 @@
+.p-klas {
+  display: grid;
+  gap: var(--space-layout);
+  align-items: start;
+
+  @media (width >= 64rem) {
+    grid-template-columns: 1fr 2fr;
+
+    /* Docenten rechts over de volle hoogte, coach en andere klassen links */
+    & > :nth-child(2) {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+    }
+  }
+}
+
+.p-klas__coach {
+  display: flex;
+  align-items: center;
+  gap: var(--space-200);
+  margin-block-end: var(--space-200);
+}
+
+.p-klas__person {
+  display: flex;
+  align-items: center;
+  gap: var(--space-150);
+  padding-block: var(--space-150);
+  border-block-end: 1px solid var(--color-border-default);
+
+  &:last-child {
+    border-block-end: 0;
+  }
+}
+
+.p-klas__person-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+/* Onderlijnd = link (geen false affordance) */
+.p-klas__course {
+  color: var(--color-text-brand);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+
+  &:hover {
+    text-decoration-thickness: 0.125em;
+  }
+}

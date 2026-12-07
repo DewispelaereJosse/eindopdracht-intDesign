@@ -1,0 +1,116 @@
+/* Hoekpunten om te schalen (Figma 'Aanpaskader', gekozen): links, rechts,
+   onder en de twee hoeken onderaan. Het kader (CardSlot) ligt 4px buiten
+   de kaart; elk hoekpunt staat op die lijn.
+   De zone om te grijpen loopt langs de hele rand en is 16px dik: makkelijk
+   te raken, en ze blijft binnen de ruimte tussen twee kaarten (24px).
+   Enkel op een groot scherm: op gsm en tablet is de breedte vast. */
+.c-resize-edges {
+  --c-resize-edges-line: calc(-1 * var(--space-050));
+  --c-resize-edges-zone: var(--space-200);
+  --c-resize-edges-offset: calc(
+    var(--c-resize-edges-line) - var(--c-resize-edges-zone) / 2
+  );
+
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+
+  @media (width < 80rem) {
+    display: none;
+  }
+}
+
+.c-resize-edges__edge {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+  /* Trekken met een vinger of pen: de browser mag niet scrollen */
+  touch-action: none;
+
+  /* Linker- en rechterrand: bijna de hele hoogte, hoekpunt in het midden */
+  &[data-rand='links'],
+  &[data-rand='rechts'] {
+    inset-block: var(--space-200);
+    inline-size: var(--c-resize-edges-zone);
+    cursor: ew-resize;
+  }
+
+  &[data-rand='links'] {
+    inset-inline-start: var(--c-resize-edges-offset);
+  }
+
+  &[data-rand='rechts'] {
+    inset-inline-end: var(--c-resize-edges-offset);
+  }
+
+  /* Onderrand: bijna de hele breedte, hoekpunt in het midden */
+  &[data-rand='onder'] {
+    inset-inline: var(--space-200);
+    inset-block-end: var(--c-resize-edges-offset);
+    block-size: var(--c-resize-edges-zone);
+    cursor: ns-resize;
+  }
+
+  /* De hoeken onderaan: breedte en hoogte samen */
+  &[data-rand^='hoek'] {
+    inset-block-end: var(--c-resize-edges-offset);
+    inline-size: var(--c-resize-edges-zone);
+    block-size: var(--c-resize-edges-zone);
+  }
+
+  &[data-rand='hoek-links'] {
+    inset-inline-start: var(--c-resize-edges-offset);
+    cursor: nesw-resize;
+  }
+
+  &[data-rand='hoek-rechts'] {
+    inset-inline-end: var(--c-resize-edges-offset);
+    cursor: nwse-resize;
+  }
+}
+
+/* Het hoekpunt: een klein vierkant, wit (surface) met de rand van het
+   kader. Hover of trekken = groter en vol (feedback, 150ms ease-out).
+   Verschijnt met een korte scale bij het kiezen (@starting-style); bij
+   reduced motion zet global.css de transitions uit. */
+.c-resize-edges__handle {
+  inline-size: var(--space-150);
+  block-size: var(--space-150);
+  border: 0.125rem solid var(--color-border-brand);
+  border-radius: var(--radius-small);
+  background-color: var(--color-background-surface);
+  box-shadow: var(--elevation-raised);
+  transition:
+    scale var(--motion-duration-snel) var(--motion-easing-uit),
+    background-color var(--motion-duration-snel) var(--motion-easing-uit);
+
+  @starting-style {
+    scale: 0;
+  }
+
+  .c-resize-edges__edge:hover > &,
+  .c-resize-edges__edge:active > & {
+    scale: 1.35;
+    background-color: var(--color-background-brand-default);
+  }
+}
+
+/* Tijdens het trekken: het formaat staat midden op de kaart */
+.c-resize-edges__preview {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+/* Het formaat dat de kaart krijgt als je loslaat */
+.c-resize-edges__label {
+  padding: var(--space-050) var(--space-150);
+  border-radius: var(--radius-full);
+  background-color: var(--color-background-brand-default);
+  color: var(--color-text-inverse);
+  font: var(--font-weight-medium) var(--font-size-14) / var(--line-height-20)
+    var(--font-family-base);
+}

@@ -1,0 +1,28 @@
+/* Figma 'Kaart aanpassen': één kolom, de knop over de volle breedte */
+.c-decor-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-200);
+
+  & > .c-button {
+    justify-content: center;
+    margin-block-start: var(--space-100);
+  }
+}
+
+.c-decor-form__preview {
+  gap: var(--space-025);
+  padding: var(--space-200) var(--space-300);
+}
+
+/* Een label dat eruitziet als een knop: de focus ring komt van de input */
+.c-decor-form__photo {
+  align-self: flex-start;
+  margin-block-start: var(--space-100);
+  cursor: pointer;
+
+  &:has(:focus-visible) {
+    outline: 0.125rem solid var(--color-border-focused);
+    outline-offset: 0.125rem;
+  }
+}

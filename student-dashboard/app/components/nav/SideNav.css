@@ -1,0 +1,127 @@
+/* Figma: frame 'Navigatie' + component 'Nav item' (Default, Hover, Focus, Active, Gevaar) */
+.c-side-nav {
+  position: sticky;
+  inset-block-start: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-200);
+  block-size: 100dvh;
+  padding: var(--space-300);
+  border-inline-end: 1px solid var(--color-border-default);
+  background-color: var(--color-background-surface);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.c-side-nav__logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-150);
+  margin-block-end: var(--space-200);
+  border-radius: var(--radius-medium);
+  color: var(--color-text-default);
+  text-decoration: none;
+}
+
+.c-side-nav__menu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-050);
+}
+
+.c-side-nav__footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-050);
+  margin-block-start: auto;
+  padding-block-start: var(--space-200);
+  border-block-start: 1px solid var(--color-border-default);
+}
+
+.c-nav-item {
+  --c-nav-item-color: var(--color-text-default);
+  --c-nav-item-icon: var(--color-icon-default);
+  --c-nav-item-background: transparent;
+  --c-nav-item-indicator: transparent;
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-150);
+  inline-size: 100%;
+  min-block-size: 3rem;
+  padding: var(--space-150);
+  padding-inline-start: var(--space-300);
+  border: 0;
+  border-radius: var(--radius-medium);
+  background-color: var(--c-nav-item-background);
+  color: var(--c-nav-item-color);
+  font: var(--font-weight-regular) var(--font-size-14) / var(--line-height-20)
+    var(--font-family-base);
+  text-align: start;
+  text-decoration: none;
+  transition: background-color var(--motion-duration-snel)
+    var(--motion-easing-uit);
+
+  & > svg {
+    flex-shrink: 0;
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    color: var(--c-nav-item-icon);
+  }
+
+  /* Indicator links: actief = balk + weight + kleur, niet enkel kleur */
+  &::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: var(--space-100);
+    inline-size: 0.25rem;
+    block-size: 1.5rem;
+    border-radius: var(--radius-full);
+    background-color: var(--c-nav-item-indicator);
+    scale: 1 0;
+    transition: scale var(--motion-duration-normaal) var(--motion-easing-uit);
+  }
+
+  &:hover {
+    --c-nav-item-background: var(--color-background-sunken);
+  }
+
+  &[aria-current='page'] {
+    --c-nav-item-color: var(--color-text-brand);
+    --c-nav-item-icon: var(--color-icon-brand);
+    --c-nav-item-background: var(--color-background-brand-subtle);
+    --c-nav-item-indicator: var(--color-border-brand);
+    font-weight: var(--font-weight-medium);
+
+    &::before {
+      scale: 1 1;
+    }
+  }
+}
+
+.c-nav-item__label {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.c-nav-item__meta {
+  color: var(--color-text-subtle);
+  font-size: var(--font-size-12);
+  font-weight: var(--font-weight-regular);
+}
+
+.c-nav-item--profiel {
+  min-block-size: 3.5rem;
+  padding-block: var(--space-100);
+}
+
+.c-nav-item--gevaar {
+  --c-nav-item-color: var(--color-text-danger);
+  --c-nav-item-icon: var(--color-text-danger);
+
+  &:hover {
+    --c-nav-item-background: var(--color-background-danger-subtle);
+  }
+}

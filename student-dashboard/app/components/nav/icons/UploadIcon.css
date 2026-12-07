@@ -1,0 +1,5 @@
+/* Uploaden: de pijl schuift naar boven (zie .c-nav-icon__arrow in
+   NavIcon.css) */
+.c-nav-icon--upload {
+  --c-nav-icon-arrow-y: -2px;
+}

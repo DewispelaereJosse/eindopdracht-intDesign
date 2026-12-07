@@ -1,0 +1,5 @@
+/* Foto kiezen: de pijl schuift naar boven (zie .c-nav-icon__arrow in
+   NavIcon.css) */
+.c-nav-icon--image-up {
+  --c-nav-icon-arrow-y: -2px;
+}

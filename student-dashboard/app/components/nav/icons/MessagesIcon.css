@@ -1,0 +1,21 @@
+/* Berichten: alles schuift 7 eenheden omhoog, zoals een chat die scrolt.
+   Het bovenste bericht gaat weg, het nieuwe komt van onder binnen. */
+.c-nav-icon__message-old {
+  translate: 0 calc(-6px * var(--c-nav-icon-progress));
+  opacity: calc(1 - var(--c-nav-icon-progress));
+}
+
+.c-nav-icon__message-moving {
+  translate: 0 calc(-7px * var(--c-nav-icon-progress));
+}
+
+/* Staat het bovenste bericht er niet meer, dan is dit bericht helemaal
+   te zien */
+.c-nav-icon__message-corner {
+  opacity: var(--c-nav-icon-progress);
+}
+
+.c-nav-icon__message-new {
+  translate: 0 calc(7px * (1 - var(--c-nav-icon-progress)));
+  opacity: var(--c-nav-icon-progress);
+}

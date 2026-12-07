@@ -1,0 +1,12 @@
+/* De knop rechts boven de kaarten */
+.p-contracten__toolbar {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Twee gelijke kolommen in plaats van de 1fr/2fr van Voortgang */
+.p-contracten {
+  @media (width >= 64rem) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
