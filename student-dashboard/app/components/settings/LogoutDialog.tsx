@@ -14,6 +14,7 @@ export function LogoutDialog() {
 
   return (
     <Dialog
+      closeButton={false}
       id="uitloggen"
       title="Uitloggen?"
       description="Je wordt afgemeld op dit toestel. Je kaarten, je thema en je gedeelde agenda blijven bewaard."

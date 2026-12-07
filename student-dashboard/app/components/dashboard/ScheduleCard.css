@@ -11,6 +11,16 @@
   }
 }
 
+/* Gsm: de acties krijgen een eigen regel over de volle breedte, de
+   dagnavigatie staat in het midden (zoals een datumkiezer op gsm). Zelfde
+   grens als useIsPhone (48rem). */
+@media (width < 48rem) {
+  .c-card__actions:has(> .c-schedule-card__nav) {
+    flex-basis: 100%;
+    justify-content: center;
+  }
+}
+
 .c-schedule-card__list {
   display: flex;
   flex-direction: column;

@@ -10,7 +10,13 @@
 //   externe store (useSyncExternalStore) kan React niet in een transition
 //   doen: die gebeurt altijd meteen (bron: react.dev).
 // - In localStorage, zodat ze een herlaadbeurt overleven (createStore).
-import { createContext, useContext, useLayoutEffect, useState } from 'react'
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useState,
+} from 'react'
 import { createStore } from './store'
 import { typeText } from './typeText'
 
@@ -35,8 +41,13 @@ export interface Settings {
   neutralGrays: boolean
   highContrast: boolean
   compact: boolean
-  /** Figma-variabele agenda/dagen: 1 tot 7 dagen in de agenda */
-  agendaDays: number
+  /**
+   * Figma-variabele agenda/dagen: 1 tot 7 dagen in de agenda, zelf gekozen.
+   * null = niet gekozen: 1 dag op gsm, 5 op een groter scherm (zie
+   * useAgendaDays). Een nieuwe naam (vroeger agendaDays): die bewaarde
+   * waarde was altijd 5 en zei niet of je dat zelf koos.
+   */
+  agendaDayChoice: number | null
   font: FontChoice
   textSize: TextSize
   /** Voorleesmodus: bij elke kaart een knop om voor te lezen */
@@ -51,7 +62,7 @@ export const DEFAULT_SETTINGS: Settings = {
   neutralGrays: false,
   highContrast: false,
   compact: false,
-  agendaDays: 5,
+  agendaDayChoice: null,
   font: 'sama',
   textSize: 'normaal',
   readAloud: false,
@@ -71,9 +82,20 @@ function readSettings(): Settings {
   return fontExists ? saved : { ...saved, font: DEFAULT_SETTINGS.font }
 }
 
+/** Deze instellingen veranderen de kleuren van de hele pagina */
+const COLOR_SETTINGS: (keyof Settings)[] = [
+  'theme',
+  'brand',
+  'customColor',
+  'neutralGrays',
+  'highContrast',
+]
+
 interface SettingsValue {
   settings: Settings
   updateSettings: (change: Partial<Settings>) => void
+  /** Net een andere kleur gekozen (enkel voor root.tsx, zie hieronder) */
+  isColorChanging: boolean
 }
 
 export const SettingsContext = createContext<SettingsValue | null>(null)
@@ -108,6 +130,21 @@ export function useSettingsState(): SettingsValue {
     return typeText()
   }, [typingRun])
 
+  // Wisselen de kleuren (thema, hoofdkleur, grijzen, contrast)? Dan krijgt
+  // <html> heel even een eigen view-transition-name (root.tsx). Waarom:
+  // React schrapt de overvloeiing van de hele pagina (root) als er buiten
+  // een <ViewTransition> niets aan de pagina verandert, en een attribuut op
+  // <html> telt daar niet voor mee. Dan flitst het scherm in één keer om.
+  // Staat er een eigen naam op <html>, dan laat React die overvloeiing
+  // staan (gelezen in de broncode van react-dom). Meteen na die render
+  // mag de naam weer weg (effect hieronder): de browser gebruikt dan
+  // zijn standaardnaam 'root', dat is hetzelfde.
+  const [isColorChanging, setIsColorChanging] = useState(false)
+
+  useEffect(() => {
+    if (isColorChanging) setIsColorChanging(false)
+  }, [isColorChanging])
+
   // Bewaren en tonen. Roep je dit in startTransition op, dan is de nieuwe
   // state deel van die transition (en van de view transition).
   function updateSettings(change: Partial<Settings>) {
@@ -116,9 +153,12 @@ export function useSettingsState(): SettingsValue {
     if (change.font && change.font !== settings.font) {
       setTypingRun(run => run + 1)
     }
+    if (COLOR_SETTINGS.some(key => key in change)) {
+      setIsColorChanging(true)
+    }
   }
 
-  return { settings, updateSettings }
+  return { settings, updateSettings, isColorChanging }
 }
 
 function useSettingsContext() {

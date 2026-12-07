@@ -15,6 +15,8 @@ interface RadioSegmentProps<T extends string | number> {
   onChange: (value: T) => void
   /** Alle segmenten even breed over de volle breedte (Figma: Stijlkiezers) */
   stretch?: boolean
+  /** Id van een uitleg onder de groep (aria-describedby) */
+  hintId?: string
 }
 
 /**
@@ -30,9 +32,10 @@ export function RadioSegment<T extends string | number>({
   value,
   onChange,
   stretch = false,
+  hintId,
 }: RadioSegmentProps<T>) {
   return (
-    <fieldset className="c-fieldset">
+    <fieldset className="c-fieldset" aria-describedby={hintId}>
       <legend className="c-fieldset__legend">{legend}</legend>
       <div className="c-segment" data-stretch={stretch || undefined}>
         {options.map(option => (

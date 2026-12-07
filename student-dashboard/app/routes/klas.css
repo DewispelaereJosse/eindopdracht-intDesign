@@ -40,8 +40,11 @@
   min-inline-size: 0;
 }
 
-/* Onderlijnd = link (geen false affordance) */
+/* Onderlijnd = link (geen false affordance). align-self: de kolom rekt haar
+   kinderen anders uit over de volle breedte, en dan was de lege ruimte
+   rechts van de vaknaam ook klikbaar (en de focusring een brede balk). */
 .p-klas__course {
+  align-self: flex-start;
   color: var(--color-text-brand);
   text-decoration: underline;
   text-underline-offset: 0.2em;

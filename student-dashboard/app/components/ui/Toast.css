@@ -30,6 +30,10 @@
     display: flex;
   }
 
+  /* Een eigen laag tijdens elke view transition (zie onderaan): de
+     meldingen blijven staan als je van pagina wisselt */
+  view-transition-name: meldingen;
+
   /* Groot scherm: rechtsonder. Daar ligt geen inhoud en ook geen dialoog
      (die staan in het midden), en een stapel leest er als de meldingen van
      je computer. */
@@ -114,8 +118,13 @@
   inline-size: 1.25rem;
   block-size: 1.25rem;
   color: var(--color-text-success);
-  animation: c-toast-pop var(--motion-duration-traag)
-    var(--motion-easing-terugveren) 100ms both;
+
+  /* Enkel zolang hij nog niet popte (ToastItem): verhuist de stapel naar
+     een dialoog, dan speelt hij niet opnieuw */
+  &[data-pop] {
+    animation: c-toast-pop var(--motion-duration-traag)
+      var(--motion-easing-terugveren) 100ms both;
+  }
 }
 
 @keyframes c-toast-pop {
@@ -127,6 +136,37 @@
 /* ───── View transitions (ToastItem.tsx) ─────
    Reduced motion zet ze uit (global.css): dan verschijnt en verdwijnt
    een melding meteen. */
+
+/* Van pagina wisselen terwijl er een melding staat: de nieuwe pagina is
+   een eigen laag ('pagina', AppLayout) en die lag bovenop de foto met de
+   meldingen. De melding verdween dan even en kwam half doorzichtig terug
+   (getest, vertraagd). Net als de tabbalk: de stapel is een eigen laag,
+   bovenaan, zonder animatie. Hij blijft gewoon staan, zoals wanneer je
+   op de pagina blijft. Een melding die binnenkomt, weggaat of schuift,
+   krijgt van React haar eigen laag (toast-in …): die liggen erboven. */
+::view-transition-old(meldingen) {
+  display: none;
+}
+
+::view-transition-new(meldingen) {
+  animation: none;
+}
+
+::view-transition-group(meldingen) {
+  z-index: 5;
+}
+
+::view-transition-group(.toast-in),
+::view-transition-group(.toast-uit),
+::view-transition-group(.toast-schuif) {
+  z-index: 6;
+}
+
+/* Ander thema of hoofdkleur: dan vloeit het hele scherm over (root,
+   global.css). Zonder eigen laag vloeien de meldingen gewoon mee. */
+:root:active-view-transition-type(kleur-wissel) .c-toast-region {
+  view-transition-name: none;
+}
 
 /* Binnenkomen: van onderen en vervagend in. ease-out: wat binnenkomt. */
 @keyframes c-toast-in {

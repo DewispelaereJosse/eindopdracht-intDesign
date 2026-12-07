@@ -1,0 +1,30 @@
+/* Standaard verborgen (ook voor een screen reader): enkel op gsm (en
+   tablet) bij een kaart op 'Klein' heeft hij zin. Dat beslist start.css.
+   .c-button.c-show-all: wint van display: inline-flex in Button.css,
+   wat de volgorde van de CSS-bestanden ook is.
+   Breedte: zoals de lijst erboven (100cqi via .c-card__scroll in Card.css),
+   dus op dezelfde lijn links en rechts, niet tot tegen de rand van de
+   kaart. Tekst links, pijltje rechts, zoals een accordeon. */
+.c-button.c-show-all {
+  display: none;
+  justify-content: space-between;
+  margin-block-start: var(--space-150);
+
+  /* Het pijltje wijst naar wat er gebeurt: omlaag = openklappen, omhoog =
+     dichtklappen. De transition staat op de begintoestand, dan werkt ze in
+     beide richtingen. Vaak gebruikt, dus kort en zonder bounce (→ les
+     Micro interactions). */
+  & svg {
+    transition: rotate var(--motion-duration-snel) var(--motion-easing-uit);
+  }
+
+  &[aria-expanded='true'] svg {
+    rotate: 180deg;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    & svg {
+      transition: none;
+    }
+  }
+}

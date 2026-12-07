@@ -25,13 +25,15 @@ import {
   dayOf,
   dayOfMonth,
   formatMonth,
+  formatMonthShort,
   formatWeekdayShort,
   isoWeek,
   mondayOf,
   TODAY,
 } from '~/lib/dates'
-import { useSettings } from '~/lib/settings'
+import { useAgendaDays } from '~/lib/agendaDays'
 import { lessonsOn } from '~/lib/study'
+import { useIsPhone } from '~/lib/useIsPhone'
 import '~/components/ui/form.css'
 import './agenda.css'
 
@@ -57,24 +59,29 @@ function formatRange(first: string, last: string) {
 }
 
 /** Figma: "Ma 16 – Vr 20 november" (of "Do 19 november" bij één dag) */
-function formatDayRange(first: string, last: string) {
-  const end = `${formatWeekdayShort(last)} ${dayOfMonth(last)} ${formatMonth(last)}`
+function formatDayRange(first: string, last: string, shortMonth = false) {
+  // Gsm: 'nov' in plaats van 'november', zodat de datum naast de pijlen,
+  // 'Vandaag' en 'Afspraak toevoegen' past
+  const month = shortMonth ? formatMonthShort : formatMonth
+  const end = `${formatWeekdayShort(last)} ${dayOfMonth(last)} ${month(last)}`
   if (first === last) return end
-  const sameMonth = formatMonth(first) === formatMonth(last)
+  const sameMonth = month(first) === month(last)
   const start = `${formatWeekdayShort(first)} ${dayOfMonth(first)}`
-  return `${sameMonth ? start : `${start} ${formatMonth(first)}`} – ${end}`
+  return `${sameMonth ? start : `${start} ${month(first)}`} – ${end}`
 }
 
 /**
  * Agenda (Figma: 'Agenda'): lessen, deadlines en eigen afspraken.
- * Hoeveel dagen? De instelling 'Dagen in de agenda': 1–4 dagen starten
+ * Hoeveel dagen? De instelling 'Dagen in de agenda' (niet gekozen: 1 op
+ * gsm, 5 op een groter scherm, zie useAgendaDays): 1–4 dagen starten
  * vandaag (wat komt eraan?), 5–7 dagen starten op maandag (de hele week).
  * Checkboxes = meerdere opties tegelijk aan of uit (→ les Focus on Forms).
  */
 export default function AgendaPage() {
   const { assignments, events, removeEvent } = useStudy()
   const { showToast } = useToast()
-  const { agendaDays } = useSettings()
+  const agendaDays = useAgendaDays()
+  const isPhone = useIsPhone()
   const [offset, setOffset] = useState(0)
   const [shown, setShown] = useState<Layer[]>(['lessen', 'opdrachten', 'eigen'])
   // Het item waarop je klikte, voor de detail-dialoog
@@ -185,14 +192,27 @@ export default function AgendaPage() {
       <PageHeader
         eyebrow={`Week ${isoWeek(first)} · ${range}`}
         title="Agenda"
+        // Gsm: enkel het icoon, links van Voorlezen op de rij van de titel
+        // (geen extra rij). aria-label geeft dezelfde naam als de tekst op
+        // een groot scherm (→ les Accessibility: elke control heeft een naam).
+        actionsBesideTitle
         actions={
-          <Button
-            icon={ShareIcon}
-            command="show-modal"
-            commandfor="agenda-delen"
-          >
-            Agenda delen
-          </Button>
+          isPhone ? (
+            <IconButton
+              icon={ShareIcon}
+              label="Agenda delen"
+              command="show-modal"
+              commandfor="agenda-delen"
+            />
+          ) : (
+            <Button
+              icon={ShareIcon}
+              command="show-modal"
+              commandfor="agenda-delen"
+            >
+              Agenda delen
+            </Button>
+          )
         }
       />
 
@@ -201,30 +221,37 @@ export default function AgendaPage() {
           <form onSubmit={event => event.preventDefault()}>
             <fieldset className="c-fieldset p-agenda__layers">
               <legend className="p-agenda__legend-label">Toon:</legend>
-              {LAYERS.map(layer => (
-                <label key={layer.value} className="c-choice">
-                  <input
-                    type="checkbox"
-                    name="toon"
-                    value={layer.value}
-                    checked={shown.includes(layer.value)}
-                    onChange={() => toggleLayer(layer.value)}
-                  />
-                  {layer.label}
-                </label>
-              ))}
+              {/* Eigen container naast 'Toon:': past het niet op één regel
+                  (gsm), dan begint de volgende regel onder 'Lessen', niet
+                  onder 'Toon:' */}
+              <div className="p-agenda__layer-options">
+                {LAYERS.map(layer => (
+                  <label key={layer.value} className="c-choice">
+                    <input
+                      type="checkbox"
+                      name="toon"
+                      value={layer.value}
+                      checked={shown.includes(layer.value)}
+                      onChange={() => toggleLayer(layer.value)}
+                    />
+                    {layer.label}
+                  </label>
+                ))}
+              </div>
             </fieldset>
           </form>
 
-          <Button
-            ref={addButtonRef}
-            variant="primary"
-            icon={Plus}
-            command="show-modal"
-            commandfor="nieuwe-afspraak"
-          >
-            Afspraak toevoegen
-          </Button>
+          {!isPhone && (
+            <Button
+              ref={addButtonRef}
+              variant="primary"
+              icon={Plus}
+              command="show-modal"
+              commandfor="nieuwe-afspraak"
+            >
+              Afspraak toevoegen
+            </Button>
+          )}
         </div>
 
         <div className="p-agenda__period">
@@ -238,11 +265,28 @@ export default function AgendaPage() {
             label={`Volgende ${unit}`}
             onClick={() => goTo('volgende')}
           />
-          <p className="text-label-14">{formatDayRange(first, last)}</p>
+          <p className="text-label-14">
+            {formatDayRange(first, last, isPhone)}
+          </p>
           {!isCurrent && (
             <Button onClick={() => startTransition(() => setOffset(0))}>
               Vandaag
             </Button>
+          )}
+          {/* Gsm: enkel het icoon, rechts op de rij van de pijlen (geen
+              eigen rij). Paars = de hoofdactie, ook zonder tekst; de naam
+              staat in aria-label. Na het bewaren komt de focus hier terug
+              (addButtonRef). */}
+          {isPhone && (
+            <IconButton
+              ref={addButtonRef}
+              variant="primary"
+              icon={Plus}
+              label="Afspraak toevoegen"
+              className="p-agenda__add"
+              command="show-modal"
+              commandfor="nieuwe-afspraak"
+            />
           )}
         </div>
       </div>

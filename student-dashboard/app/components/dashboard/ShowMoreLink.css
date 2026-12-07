@@ -1,0 +1,8 @@
+/* Standaard verborgen (ook voor een screen reader): enkel op gsm en tablet
+   bij een kaart op 'Klein' heeft de link zin. Dat beslist start.css.
+   Een <p> rond de link: die volgt de breedte van de lijst erboven (Card.css,
+   .c-card__scroll), de link zelf blijft zo breed als haar tekst. */
+.c-show-more {
+  display: none;
+  margin-block-start: var(--space-200);
+}

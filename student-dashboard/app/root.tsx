@@ -36,7 +36,16 @@ export const links: Route.LinksFunction = () => [
  */
 export function Layout({ children }: { children: ReactNode }) {
   const settingsState = useSettingsState()
-  const { settings } = settingsState
+  const { settings, isColorChanging } = settingsState
+
+  // De eigen kleur is data (een keuze van de student), geen design token:
+  // tokens.css maakt er de schaal brand-100 … brand-900 van.
+  // viewTransitionName: enkel tijdens een kleurwissel, zodat React de
+  // overvloeiing van de hele pagina laat staan (lib/settings.ts).
+  const style = {
+    ...(settings.brand === 'eigen' && { '--eigen-kleur': settings.customColor }),
+    ...(isColorChanging && { viewTransitionName: 'root' }),
+  } as CSSProperties
 
   return (
     <html
@@ -48,13 +57,7 @@ export function Layout({ children }: { children: ReactNode }) {
       data-compact={settings.compact}
       data-lettertype={settings.font}
       data-tekstgrootte={settings.textSize}
-      // De eigen kleur is data (een keuze van de student), geen design token:
-      // tokens.css maakt er de schaal brand-100 … brand-900 van.
-      style={
-        settings.brand === 'eigen'
-          ? ({ '--eigen-kleur': settings.customColor } as CSSProperties)
-          : undefined
-      }
+      style={style}
     >
       <head>
         <meta charSet="utf-8" />

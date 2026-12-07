@@ -56,6 +56,14 @@
     scrollbar-gutter: stable;
     /* height: auto animeren (accordion van de cursus) */
     interpolate-size: allow-keywords;
+    /* Gsm: de tabbalk ligt vast onderaan. Tab scrolt een knop net tot de
+       onderrand van het scherm, en daar lag de tabbalk erover: je zag niet
+       waar de focus stond (WCAG 2.4.11, → les Accessibility). Met
+       scroll-padding houdt de browser die strook vrij bij elke Tab (en bij
+       een #anker). Groot scherm: de variabele is 0, dan blijft er 8px. */
+    scroll-padding-block-end: calc(
+      var(--tab-bar-block-size) + var(--space-100)
+    );
     -webkit-text-size-adjust: none;
     text-size-adjust: none;
   }
@@ -263,22 +271,224 @@
   animation-timing-function: var(--motion-easing-uit);
 }
 
-/* Formaat wisselen: geen overvloeiing van twee kaarten door elkaar (dan
-   zie je twee randen) en niets uitrekken. Beide foto's op hun ware grootte
-   (width/height auto), linksboven; de groep (= de kaart die van maat
-   verandert) knipt ze af. Zo schuift de onderrand vloeiend mee, groter én
-   kleiner. De marge van 1rem laat het kader en de hoekpunten (buiten de
-   kaart) zichtbaar. */
+/* Verplaatsen en een ander formaat: de kaart (de groep) schuift en
+   verandert van maat, en knipt haar foto's af in haar eigen vorm.
+   - Beide foto's op ware grootte (width/height auto), linksboven: niets
+     wordt uitgerekt, de nieuwe foto staat meteen op haar eindmaat, dus
+     op het einde springt er niets.
+   - Oud en nieuw vloeien in elkaar over, overlappend (timing
+     hieronder). De browser telt ze op (mix-blend-mode:
+     plus-lighter), dus wat in beide gelijk is (achtergrond, titel, rand
+     bovenaan) blijft vol zichtbaar. Enkel wat verschilt vloeit over.
+     Niet na elkaar: dan is de kaart even half leeg en flikkert ze.
+     Niet beide vol: dan zie je de inhoud dubbel en blijven de randen
+     van de kleinere foto als lijnen in de grotere staan (bij krimpen).
+   - De knipmarge is net het kader (space-050 buiten de kaart, zie
+     CardSlot.css): meer marge laat een strook van de oude foto buiten
+     de kaart staan. De schaalbolletjes staan niet in de foto's
+     (ResizeEdges.css). */
 ::view-transition-group(.kaart-wissel) {
   overflow: clip;
-  overflow-clip-margin: var(--space-200);
+  overflow-clip-margin: var(--space-050);
+  /* Afgeknipt in de vorm van het kader (CardSlot.css), niet als een
+     rechte, harde rand */
+  border-radius: calc(var(--radius-large) + var(--space-050));
 }
 
 ::view-transition-old(.kaart-wissel),
 ::view-transition-new(.kaart-wissel) {
   inline-size: auto;
   block-size: auto;
+}
+
+/* De timing van de overvloeiing. De groep beweegt met easing-uit: na de
+   helft van de tijd is ze al ±85% van de weg. Daarom:
+   - de oude foto blijft eerst vol staan (de groep knipt haar af, met
+     ronde hoeken zoals het kader) en vervaagt pas vanaf 80%
+   - de nieuwe komt tussen 60% en 92%, als de kaart bijna op maat is:
+     zo staat haar rand nooit als losse lijn ver binnen de groep
+   Ze overlappen (de som is nooit minder dan 1), dus wat in beide gelijk
+   is, wordt nooit even doorzichtig. Lineair: de keyframes doen de timing. */
+@keyframes vt-kaart-oud {
+  0%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-kaart-nieuw {
+  0%,
+  60% {
+    opacity: 0;
+  }
+  92%,
+  100% {
+    opacity: 1;
+  }
+}
+
+::view-transition-old(.kaart-wissel) {
+  animation: vt-kaart-oud var(--motion-duration-normaal) linear both;
+}
+
+::view-transition-new(.kaart-wissel) {
+  animation: vt-kaart-nieuw var(--motion-duration-normaal) linear both;
+}
+
+/* 'Toon alle' bij Opdrachten op gsm (ShowAllButton, type
+   'kaart-uitklappen'): de kaart groeit of krimpt, de kaarten eronder
+   schuiven mee. Zoals hierboven: beide beelden op ware grootte, de groep
+   knipt af in de vorm van de kaart. */
+::view-transition-group(.kaart-uitklap) {
+  overflow: clip;
+  overflow-clip-margin: var(--space-050);
+  border-radius: calc(var(--radius-large) + var(--space-050));
+  animation-duration: var(--motion-duration-normaal);
+  animation-timing-function: var(--motion-easing-uit);
+}
+
+::view-transition-old(.kaart-uitklap),
+::view-transition-new(.kaart-uitklap) {
+  inline-size: auto;
+  block-size: auto;
+}
+
+/* Openklappen = een lade: meteen het nieuwe (lange) beeld, de groeiende
+   groep onthult het van boven naar onder. De bovenkant is in beide
+   beelden gelijk, dus er springt niets. */
+:root:active-view-transition-type(kaart-open) {
+  &::view-transition-old(.kaart-uitklap) {
+    animation: none;
+    opacity: 0;
+  }
+
+  &::view-transition-new(.kaart-uitklap) {
+    animation: none;
+  }
+}
+
+/* Dichtklappen: het lange beeld vervaagt terwijl de kaart krimpt, het
+   korte komt erin. Zo verdwijnt de knop onderaan niet even achter de
+   rand van de krimpende kaart. */
+:root:active-view-transition-type(kaart-dicht) {
+  &::view-transition-old(.kaart-uitklap) {
+    animation: vt-vervaag-uit var(--motion-duration-normaal) linear both;
+  }
+
+  &::view-transition-new(.kaart-uitklap) {
+    animation: vt-vervaag-in var(--motion-duration-normaal) linear both;
+  }
+}
+
+/* Wat boven de kaarten zweeft, blijft erboven tijdens het wisselen.
+   Tijdens een view transition tekent de browser elke kaart als eigen laag
+   boven de rest van de pagina (root). De bewerkbalk en de panelen
+   Formaat en Indeling horen anders bij die rest: dan schuiven de kaarten
+   eroverheen. Een eigen naam geeft ze een eigen laag, z-index legt die
+   bovenaan (→ les View transitions: de boom onder ::view-transition).
+   Hier wel in CSS, en enkel tijdens 'wissel-kaart': React geeft een
+   <ViewTransition> enkel een naam als er binnenin iets verandert, en aan
+   de balk en de panelen verandert niets.
+   De balk: React geeft hem in het oude beeld zelf de naam 'bewerkbalk'
+   (inline, wint van deze regel) en verbergt die groep dan, want er
+   verandert niets. Daarom een andere naam voor het nieuwe beeld,
+   'bewerkbalk-vast', zonder animatie: de balk staat er gewoon, bovenaan. */
+:root:active-view-transition-type(wissel-kaart) {
+  & .c-edit-bar {
+    view-transition-name: bewerkbalk-vast;
+  }
+
+  & .c-size-panel:popover-open {
+    view-transition-name: formaatpaneel;
+  }
+
+  & .c-layout-panel:popover-open {
+    view-transition-name: indelingspaneel;
+  }
+}
+
+/* Gsm: de tabbalk staat vast onderaan en de pagina scrolt eronder door.
+   Bij elke view transition (paginawissel, wissel in een kaart) ligt de
+   foto van de pagina of de kaart boven de rest, dus ook boven de tabbalk:
+   die verdween dan even. Altijd een eigen laag, bovenaan, zonder
+   animatie: de balk blijft gewoon staan. Het nieuwe beeld is 'live', dus
+   de actieve tab (pil) animeert wel gewoon mee. Op een groot scherm is
+   de tabbalk display: none en telt de naam niet mee. */
+.c-tab-bar {
+  view-transition-name: tabbalk;
+}
+
+::view-transition-old(tabbalk) {
+  display: none;
+}
+
+::view-transition-new(tabbalk) {
   animation: none;
+}
+
+/* Dezelfde volgorde als buiten de transition: de panelen (top layer)
+   boven de bewerkbalk, die boven de tabbalk, die boven de kaarten. Een
+   gelijke z-index laat de browser kiezen, en dan springen ze over
+   elkaar. */
+::view-transition-group(tabbalk) {
+  z-index: 2;
+}
+
+::view-transition-group(bewerkbalk-vast) {
+  z-index: 3;
+}
+
+::view-transition-group(formaatpaneel),
+::view-transition-group(indelingspaneel) {
+  z-index: 4;
+}
+
+/* Enkel een nieuw beeld (geen oud): standaard zou het invervagen */
+::view-transition-new(bewerkbalk-vast) {
+  animation: none;
+}
+
+/* De sticky 'Klaar' (start.css) zweeft boven de kaarten. Zelfde
+   aanpak als de tabbalk: een eigen laag zonder animatie, anders schuift
+   een kaart die wisselt of groeit er even overheen. Bij het in- en
+   uitvervagen (aanpas-modus) geeft React hem zelf een naam (inline, wint)
+   en doet hij gewoon de fade. */
+.p-start__done {
+  view-transition-name: klaarknop;
+}
+
+::view-transition-old(klaarknop) {
+  display: none;
+}
+
+::view-transition-new(klaarknop) {
+  animation: none;
+}
+
+::view-transition-group(klaarknop) {
+  z-index: 3;
+}
+
+/* Maar niet als er een dialoog open staat (bv. Instellingen op gsm).
+   Een dialoog ligt in de top layer, en die zit in de foto van de rest van
+   de pagina (root). Een eigen laag ligt daarboven: dan kwam de tabbalk
+   bij elke melding ('Opgeslagen: …') even boven de dialoog en zijn
+   donkere achtergrond (getest, vertraagd). Zonder naam blijven ze in die
+   foto, onder de dialoog, waar ze horen. */
+:root:has(dialog:modal) {
+  & .c-tab-bar,
+  & .p-start__done {
+    view-transition-name: none;
+  }
+}
+
+/* De gekozen kaart (die je verplaatst) schuift boven de andere kaarten,
+   niet eronder (class 'kaart-boven', start.tsx) */
+::view-transition-group(.kaart-boven) {
+  z-index: 1;
 }
 
 /* Berichten (type 'lijst-wissel'): een andere map of filter maakt de kaart
@@ -476,6 +686,26 @@
   animation-delay: 0s;
 }
 
+/* Gsm: Voorlezen staat naast de titel en schuift mee omhoog of omlaag
+   (de uitleg erboven is 2 regels). Beide richtingen wachten tot de oude
+   tekst weg is, net als de titel: anders schuift hij door de uitleg. */
+@media (width < 48rem) {
+  :root:active-view-transition-type(aanpas-stop)::view-transition-group(
+      .knop-schuif
+    ) {
+    animation-delay: var(--motion-duration-snel);
+  }
+}
+
+/* De titel (PageHeader): schuift naar zijn nieuwe plek, pas als de oude
+   uitleg of begroeting uitvervaagd is (delay = de duur van vervaag-uit).
+   Zo gaat er nooit tekst door tekst. */
+::view-transition-group(.titel-schuif) {
+  animation-duration: var(--motion-duration-normaal);
+  animation-timing-function: var(--motion-easing-uit);
+  animation-delay: var(--motion-duration-snel);
+}
+
 /* De bewerkbalk komt van onderen binnen en zakt weer weg, zoals de
    melding. Weg = korter en ease-in (→ les Micro interactions). */
 @keyframes vt-balk-in {
@@ -500,6 +730,19 @@
 ::view-transition-old(.balk-uit) {
   animation: vt-balk-uit var(--motion-duration-snel) var(--motion-easing-in)
     both;
+}
+
+/* Ander thema, hoofdkleur of grijzen (type 'kleur-wissel',
+   SettingsDialog): het hele scherm (root, met de dialoog) vloeit over van
+   de oude naar de nieuwe kleuren. De standaard-crossfade van de browser,
+   wat trager: het gebeurt zelden en het hele scherm verandert, dus een
+   rustige overgang (→ les Micro interactions: grotere verandering =
+   langer). Reduced motion: meteen (zie onder). */
+:root:active-view-transition-type(kleur-wissel) {
+  &::view-transition-old(root),
+  &::view-transition-new(root) {
+    animation-duration: var(--motion-duration-traag);
+  }
 }
 
 /* Ander lettertype, in 2 stappen (→ les Micro interactions: één keer

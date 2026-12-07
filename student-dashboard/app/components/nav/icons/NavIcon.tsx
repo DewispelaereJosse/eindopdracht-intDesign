@@ -1,7 +1,7 @@
-import type { ReactNode } from 'react'
+import type { ReactNode, SVGProps } from 'react'
 import './NavIcon.css'
 
-interface NavIconProps {
+interface NavIconProps extends SVGProps<SVGSVGElement> {
   /** Welk icoon (class-modifier), bv. 'home' → .c-nav-icon--home */
   name: string
   children: ReactNode
@@ -25,9 +25,12 @@ interface NavIconProps {
  *   feedback de beweging zelf, 250ms ease-out; bij loslaten terug
  *   loops    geen: één keer per hover. Reduced motion = stilstaan.
  */
-export function NavIcon({ name, children }: NavIconProps) {
+export function NavIcon({ name, children, ...rest }: NavIconProps) {
+  // ...rest: een icoon kan zelf iets extra meegeven, bv. een
+  // data-attribuut en events (RotateCcwIcon)
   return (
     <svg
+      {...rest}
       className={`c-nav-icon c-nav-icon--${name}`}
       viewBox="0 0 24 24"
       aria-hidden="true"

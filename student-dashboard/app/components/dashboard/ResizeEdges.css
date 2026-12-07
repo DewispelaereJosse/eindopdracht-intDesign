@@ -97,6 +97,18 @@
   }
 }
 
+/* Tijdens een wissel of nieuw formaat (view transition 'wissel-kaart',
+   start.tsx) staan de bolletjes niet in de foto's van de kaart. Anders
+   toont de browser ze twee keer (op de oude én de nieuwe hoeken) en knipt
+   de groep ze half af: ze glitchen. Meteen weg (transition: none), zodat
+   ze ook niet half in de oude foto staan. Na de overgang groeien ze terug
+   met hun gewone transition, zoals wanneer je een kaart kiest. Na de
+   hover-regel: bij gelijke specificity wint deze. */
+:root:active-view-transition-type(wissel-kaart) .c-resize-edges__handle {
+  scale: 0;
+  transition: none;
+}
+
 /* Tijdens het trekken: het formaat staat midden op de kaart */
 .c-resize-edges__preview {
   position: absolute;

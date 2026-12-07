@@ -38,6 +38,15 @@ import {
 import { capitalize, formatLongDate, greeting, TODAY } from '~/lib/dates'
 import './start.css'
 
+/** Waarom 'Klein' op gsm niet kan voor deze kaart (Formaatpaneel).
+    Klein = dicht, open met 'Toon alle' (ShowAllButton). */
+const NO_SMALL_ON_MOBILE: Partial<Record<CardId, string>> = {
+  resultaten: 'Een grafiek zie je altijd helemaal.',
+  lesrooster: 'Toont altijd alle lessen van de dag.',
+  berichten:
+    'Toont enkel de ongelezen berichten, de rest via ‘Alle berichten’.',
+}
+
 /** De juiste kaart voor een id (een switch: geen component uit een object) */
 function renderCard(id: CardId, decoration?: Decoration) {
   switch (id) {
@@ -80,6 +89,9 @@ export default function StartPage() {
   const [selected, setSelected] = useState<CardId | null>(null)
   const [announcement, setAnnouncement] = useState('')
   const [dialogVersion, setDialogVersion] = useState(0)
+  // Enkel voor de view transition van de laatste wissel (global.css): de
+  // kaart die je verplaatst of schaalt, ligt boven de andere
+  const [moving, setMoving] = useState<CardId | null>(null)
 
   const isEditing = draft !== null
   const dashboard = draft ?? saved
@@ -121,20 +133,36 @@ export default function StartPage() {
     showToast('Je startpagina is bewaard')
   }
 
-  /** Alle wijzigingen aan de draft als view transition met type 'wissel-kaart' */
-  function changeDraft(change: (current: DashboardState) => DashboardState) {
+  /** Alle wijzigingen aan de draft als view transition met type
+      'wissel-kaart'. `mover` = de kaart die je verplaatst of schaalt: die
+      schuift boven de andere (kaart-boven), niet eronder. */
+  function changeDraft(
+    change: (current: DashboardState) => DashboardState,
+    mover: CardId | null = null,
+  ) {
     startTransition(() => {
       addTransitionType('in-kaart')
       addTransitionType('wissel-kaart')
+      setMoving(mover)
       setDraft(current => (current ? change(current) : current))
     })
   }
 
+  /** De classes van een kaart bij 'wissel-kaart' (global.css) */
+  function swapClasses(id: CardId) {
+    return id === moving ? 'kaart-wissel kaart-boven' : 'kaart-wissel'
+  }
+
+  /** a = de kaart die je verplaatst (gesleept, of de gekozen kaart bij
+      Eerder/Later), b = de kaart op haar nieuwe plek */
   function swap(a: CardId, b: CardId) {
-    changeDraft(current => ({
-      ...current,
-      order: swapCards(current.order, a, b),
-    }))
+    changeDraft(
+      current => ({
+        ...current,
+        order: swapCards(current.order, a, b),
+      }),
+      a,
+    )
     setAnnouncement(`${CARD_NAMES[a]} en ${CARD_NAMES[b]} zijn gewisseld.`)
   }
 
@@ -150,10 +178,13 @@ export default function StartPage() {
       formaat (sizesOf vult de rest in): zo houdt ze dat ook als je ze
       verplaatst, en geen enkele indeling staat nog aangevinkt. */
   function resize(id: CardId, size: CardSize) {
-    changeDraft(current => ({
-      ...current,
-      sizes: { ...sizesOf(current), [id]: size },
-    }))
+    changeDraft(
+      current => ({
+        ...current,
+        sizes: { ...sizesOf(current), [id]: size },
+      }),
+      id,
+    )
     setAnnouncement(
       `${CARD_NAMES[id]}: breedte ${WIDTH_LABELS[size.width].toLowerCase()}, hoogte ${HEIGHT_LABELS[size.height].toLowerCase()}.`,
     )
@@ -212,27 +243,47 @@ export default function StartPage() {
           </ViewTransition>
         }
         title={capitalize(formatLongDate(TODAY))}
-        // Zelfde 'fade through' voor de knop: 'Kaarten aanpassen' vervaagt,
-        // Voorlezen schuift mee (PageHeader), dan vervaagt 'Klaar' in.
+        // 'Fade through': 'Kaarten aanpassen' vervaagt, Voorlezen schuift
+        // mee (PageHeader), dan vervaagt 'Klaar' in, onder de kop (zie
+        // verder). null = de plek in de kop blijft even staan, zodat
+        // 'Kaarten aanpassen' nog kan uitvervagen.
         actions={
-          <ViewTransition
-            key={isEditing ? 'klaar' : 'aanpassen'}
-            default="none"
-            enter={{ 'aanpas-modus': 'vervaag-in', default: 'none' }}
-            exit={{ 'aanpas-modus': 'vervaag-uit', default: 'none' }}
-          >
-            {isEditing ? (
-              <Button variant="primary" icon={Check} onClick={finish}>
-                Klaar
-              </Button>
-            ) : (
+          isEditing ? null : (
+            <ViewTransition
+              key="aanpassen"
+              default="none"
+              enter={{ 'aanpas-modus': 'vervaag-in', default: 'none' }}
+              exit={{ 'aanpas-modus': 'vervaag-uit', default: 'none' }}
+            >
               <Button icon={PencilIcon} onClick={startEditing}>
                 Kaarten aanpassen
               </Button>
-            )}
-          </ViewTransition>
+            </ViewTransition>
+          )
         }
       />
+
+      {/* 'Klaar' blijft bovenaan staan terwijl je naar een kaart verder op
+          de pagina scrolt (sticky), op elk scherm. In de kop kan dat niet:
+          sticky blijft binnen zijn ouder, en de kop is maar twee regels
+          hoog. Daarom een eigen rij onder de kop (start.css).
+          DOM-volgorde = wat je ziet: na de kop, voor de kaarten. De
+          <ViewTransition> staat rechtstreeks in de voorwaarde (geen div
+          erboven), anders vervaagt hij niet in of uit. */}
+      {isEditing && (
+        <ViewTransition
+          key="klaar-vast"
+          default="none"
+          enter={{ 'aanpas-modus': 'vervaag-in', default: 'none' }}
+          exit={{ 'aanpas-modus': 'vervaag-uit', default: 'none' }}
+        >
+          <div className="p-start__done">
+            <Button variant="primary" icon={Check} onClick={finish}>
+              Klaar
+            </Button>
+          </div>
+        </ViewTransition>
+      )}
 
       {/* Staat altijd in de DOM, zodat een screenreader elke wijziging hoort */}
       <p className="visually-hidden" aria-live="polite">
@@ -244,14 +295,18 @@ export default function StartPage() {
           // Een naam per kaart: verhuist de kaart, dan schuift ze naar haar
           // nieuwe plek. Enkel bij het type 'wissel-kaart'. Bij 'aanpas-modus'
           // vervaagt het kader in of uit (de oude en nieuwe kaart vloeien
-          // in elkaar over). Anders niets.
+          // in elkaar over). Anders niets. De kaart die je verplaatst of
+          // schaalt, schuift boven de andere (kaart-boven, global.css).
           <ViewTransition
             key={id}
             name={`kaart-${id}`}
             default="none"
             update={{
-              'wissel-kaart': 'kaart-wissel',
+              'wissel-kaart': swapClasses(id),
               'aanpas-modus': 'kaart-vervaag',
+              // 'Toon alle' (ShowAllButton): de kaart groeit of krimpt, de
+              // kaarten eronder schuiven mee (global.css)
+              'kaart-uitklappen': 'kaart-uitklap',
               default: 'none',
             }}
           >
@@ -319,7 +374,7 @@ export default function StartPage() {
               name={CARD_NAMES[selected]}
               size={sizes[selected]}
               mobileHeight={mobileHeightOf(draft, selected)}
-              canBeSmallOnMobile={selected !== 'resultaten'}
+              noSmallOnMobile={NO_SMALL_ON_MOBILE[selected]}
               onResize={size => resize(selected, size)}
               onMobileHeight={height => resizeOnMobile(selected, height)}
               canMoveEarlier={draft.order.indexOf(selected) > 0}

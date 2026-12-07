@@ -16,7 +16,7 @@ export default function AssignmentPage() {
   if (!assignment) {
     return (
       <>
-        <title>{`Opdracht niet gevonden · ${course.name}`}</title>
+        <title>{`Opdracht niet gevonden · ${course.name} · Mijn studie`}</title>
         <p>Deze opdracht bestaat niet bij {course.name}.</p>
         <p>
           <ButtonLink to="..">Naar het vak</ButtonLink>

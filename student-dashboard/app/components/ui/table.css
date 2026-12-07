@@ -3,6 +3,9 @@
   /* Een brede tabel scrollt op gsm horizontaal, de pagina niet */
   overflow-x: auto;
   overscroll-behavior-x: contain;
+  /* Container: een tabel kan zich aanpassen aan de breedte van haar kaart
+     (bv. het contract in studieoverzicht.css), niet aan die van het scherm */
+  container: tabel / inline-size;
 }
 
 .c-table {
@@ -43,5 +46,7 @@
   & .c-table__number {
     text-align: end;
     font-variant-numeric: tabular-nums;
+    /* "9,5 / 20" is één waarde: nooit over twee regels */
+    white-space: nowrap;
   }
 }

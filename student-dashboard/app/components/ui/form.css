@@ -139,6 +139,159 @@
   background-repeat: no-repeat;
 }
 
+/* Het menu zelf. Standaard tekent het besturingssysteem het (Windows:
+   een grijs kader met een blauwe balk), los van ons design. Met
+   appearance: base-select blijft het dezelfde native <select> (toetsen,
+   screenreader, formulier), maar het menu volgt de design tokens: zelfde
+   kader, schaduw en kleuren als de rest, ook in dark mode.
+   @supports: een browser die het niet kent, toont gewoon het menu van het
+   systeem (zoals vroeger). */
+@supports (appearance: base-select) {
+  .c-select,
+  .c-select::picker(select) {
+    appearance: base-select;
+  }
+
+  .c-select {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-100);
+    padding-inline-end: var(--space-150);
+    /* Het eigen pijltje hierboven niet meer: de browser tekent er een */
+    background-image: none;
+    cursor: pointer;
+
+    /* Het pijltje: Lucide 'chevron-down' (één icon set, → les Design
+       checklist) in plaats van het driehoekje van de browser. Een masker:
+       de vorm komt uit de SVG, de kleur uit het token, dus ook dark mode.
+       Draait om als het menu open is (state uit de HTML: :open, → les CSS
+       Nesting). Kort, want een menu open je vaak. */
+    &::picker-icon {
+      content: '';
+      inline-size: 1rem;
+      block-size: 1rem;
+      background-color: var(--color-icon-default);
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+        center / contain no-repeat;
+      transition: rotate var(--motion-duration-snel) var(--motion-easing-uit);
+    }
+
+    &:open::picker-icon {
+      rotate: 180deg;
+    }
+  }
+
+  /* Het menu: zoals een popover in de app (Formaat, Indeling). Komt kort
+     binnen (vervagen + 4px zakken), zonder bounce: het gebeurt vaak.
+     display en overlay discreet animeren, anders verdwijnt het menu
+     meteen bij het sluiten. */
+  .c-select::picker(select) {
+    /* Een lange lijst (de kwartieren bij Nieuwe afspraak) scrolt in het
+       menu in plaats van het hele scherm te vullen */
+    max-block-size: 18rem;
+    margin-block: var(--space-050);
+    padding: var(--space-050);
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-medium);
+    background-color: var(--color-background-surface);
+    color: var(--color-text-default);
+    box-shadow: var(--elevation-overlay);
+    opacity: 1;
+    translate: 0 0;
+    transition:
+      opacity var(--motion-duration-snel) var(--motion-easing-uit),
+      translate var(--motion-duration-snel) var(--motion-easing-uit),
+      display var(--motion-duration-snel) allow-discrete,
+      overlay var(--motion-duration-snel) allow-discrete;
+  }
+
+  .c-select:not(:open)::picker(select) {
+    opacity: 0;
+    translate: 0 calc(-1 * var(--space-050));
+  }
+
+  @starting-style {
+    .c-select:open::picker(select) {
+      opacity: 0;
+      translate: 0 calc(-1 * var(--space-050));
+    }
+  }
+
+  /* Een kopje (optgroup): klein en lichter, zoals de kopjes in
+     Instellingen. De opties eronder krijgen weer gewone tekst. */
+  .c-select optgroup {
+    padding-block-start: var(--space-100);
+    color: var(--color-text-subtle);
+    font: var(--font-weight-medium) var(--font-size-12) / var(--line-height-20)
+      var(--font-family-base);
+    text-transform: uppercase;
+
+    &:first-child {
+      padding-block-start: 0;
+    }
+  }
+
+  .c-select optgroup legend {
+    padding-inline: var(--space-150);
+  }
+
+  .c-select option {
+    display: flex;
+    align-items: center;
+    gap: var(--space-100);
+    min-block-size: 2.5rem; /* makkelijk te raken, ook met een vinger */
+    padding: var(--space-100) var(--space-150);
+    border-radius: var(--radius-small);
+    color: var(--color-text-default);
+    font: var(--font-weight-regular) var(--font-size-16) / var(--line-height-24)
+      var(--font-family-base);
+    text-transform: none;
+    transition: background-color var(--motion-duration-snel)
+      var(--motion-easing-uit);
+
+    &:hover,
+    &:focus-visible {
+      background-color: var(--color-background-sunken);
+    }
+
+    &:focus-visible {
+      outline-offset: calc(-1 * var(--space-025));
+    }
+
+    /* Gekozen: vinkje + kleur + weight + achtergrond, niet enkel kleur
+       (→ les Accessibility) */
+    &:checked {
+      background-color: var(--color-background-brand-subtle);
+      color: var(--color-text-brand);
+      font-weight: var(--font-weight-medium);
+    }
+
+    &::checkmark {
+      color: var(--color-text-brand);
+    }
+
+    /* Nog niet beschikbaar (bv. English): gedempt, en de tekst zegt
+       waarom (negative affordance, → les Affordances) */
+    &:disabled {
+      color: var(--color-text-disabled);
+      cursor: not-allowed;
+
+      &:hover {
+        background-color: transparent;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .c-select::picker-icon,
+    .c-select::picker(select),
+    .c-select option {
+      transition: none;
+    }
+  }
+}
+
 .c-fieldset {
   display: flex;
   flex-direction: column;
@@ -239,6 +392,6 @@
 }
 
 /* Het label van een uitgeschakeld veld dimt mee */
-.c-field:has(> .c-input:disabled) > .c-field__label {
+.c-field:has(> :is(.c-input, .c-select):disabled) > .c-field__label {
   color: var(--color-text-disabled);
 }

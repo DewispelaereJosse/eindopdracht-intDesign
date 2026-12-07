@@ -1,4 +1,6 @@
-import { LayoutGrid, Move, Palette, Scaling, X } from 'lucide-react'
+// Aanpassen = een kaart versieren (kleur of afbeelding): een penseel. Het
+// palet hoort bij Eigen kleur in Instellingen (één icoon = één betekenis)
+import { LayoutGrid, Move, Paintbrush, Scaling, X } from 'lucide-react'
 import {
   useEffect,
   useRef,
@@ -177,7 +179,7 @@ export function EditBar({
           disabled={!canCustomize}
           aria-describedby="bewerkbalk-hint"
         >
-          <Palette aria-hidden="true" />
+          <Paintbrush aria-hidden="true" />
           Aanpassen
         </button>
         <button

@@ -132,9 +132,12 @@
    Binnen zijn stuk maakt sin() er heen-en-terug van: sin(0°) = 0,
    sin(90°) = 1 (helemaal buiten), sin(180°) = 0 (terug). clamp() houdt
    het vakje stil buiten zijn stuk.
-   Weggaan: het getal loopt terug naar 0, dus het golfje gaat nog één keer
-   rond, in omgekeerde volgorde. Zo springt er nooit een vakje terug, ook
-   niet als je de muis wegtrekt terwijl het golfje bezig is.
+   Weggaan: het golfje speelt niet opnieuw. De duur van een transition
+   komt uit de stijl ná de wissel: bij progress 0 is ze 0, dus het getal
+   springt meteen terug naar 0. Was het golfje rond, dan zie je dat niet
+   (alle vakjes staan dan al thuis). Trek je de muis weg terwijl het nog
+   bezig is, dan glijdt het vakje dat nog buiten stond zelf terug (de
+   transition op de rects hieronder): er springt niets.
    Duur: 2.5 × snel = 375ms in totaal, elk vakje ±150ms: kort, want je
    gebruikt de balk vaak (→ les Micro interactions). */
 @property --c-lucide-grid-wave {
@@ -146,8 +149,9 @@
 :where(.lucide-layout-grid) {
   --c-lucide-grid-wave: var(--c-nav-icon-progress);
 
-  transition: --c-lucide-grid-wave calc(var(--motion-duration-snel) * 2.5)
-    linear;
+  /* progress 1 (hover): 375ms; progress 0 (weggaan): 0ms */
+  transition: --c-lucide-grid-wave
+    calc(var(--c-nav-icon-progress) * var(--motion-duration-snel) * 2.5) linear;
 }
 
 :where(.lucide-layout-grid) > rect {
@@ -161,8 +165,12 @@
 
   translate: calc(var(--c-lucide-grid-x) * 1.5px * var(--c-lucide-grid-out))
     calc(var(--c-lucide-grid-y) * 1.5px * var(--c-lucide-grid-out));
-  /* Volgt het getal rechtstreeks: een eigen transition zou achterlopen */
-  transition: none;
+  /* Tijdens hover volgt het vakje het getal rechtstreeks (duur 0: een
+     eigen transition zou achterlopen). Bij weggaan (progress 0) glijdt
+     het in 150ms naar huis, als het nog niet thuis stond. */
+  transition: translate
+    calc((1 - var(--c-nav-icon-progress)) * var(--motion-duration-snel))
+    var(--motion-easing-uit);
 }
 
 /* Richting per vakje: -1 = naar links/boven, 1 = naar rechts/onder */
@@ -190,13 +198,61 @@
   --c-lucide-grid-y: 1;
 }
 
-/* Kleur en decoratie: het palet kantelt, zoals je het oppakt */
+/* Eigen kleur (Instellingen): het palet kantelt, zoals je het oppakt */
 :where(.lucide-palette) > * {
   transform-origin: 12px 12px;
   rotate: calc(-20deg * var(--c-nav-icon-progress));
 }
 
+/* Aanpassen (een kaart versieren): het penseel kantelt rond zijn midden
+   en duwt op het doek eronder, zoals een echt penseel:
+   - de haren (3de pad, en de streep erover = 1ste pad) worden lager en
+     breder: 12% lager, 10% breder, met de punt (7, 21.5) als vast punt
+   - de steel (2de pad) zakt mee met de bovenkant van de haren
+   Enkel de losse properties rotate, translate en scale: elke browser laat
+   die als gewone getallen overgaan. (Een transform-lijst met berekende
+   waarden kan een browser soms niet stap voor stap laten overgaan, dan
+   springt hij halverwege.)
+   Rekenwerk: alle drie de properties draaien en schalen rond hetzelfde
+   punt (transform-origin 12, 12, het midden). De haren moeten schalen
+   rond hun punt; het verschil vangt translate op:
+     haren: R · (I − S) · (punt − midden)  = (0.78, 0.97)
+     steel: R · (S − I) · (bovenkant haren − punt) = (0.84, 1.02)
+   met R = 15° kantelen en S = (1.1, 0.88). Uitgerekend voor de hover
+   (progress 1), daarom × progress. */
+:where(.lucide-paintbrush) > * {
+  transform-origin: 12px 12px;
+  rotate: calc(-15deg * var(--c-nav-icon-progress));
+  /* Normaal (250ms) in plaats van snel: drie bewegingen tegelijk over een
+     grotere afstand. In 150ms is het een tik, geen duw (→ les Micro
+     interactions: grotere afstand = langer) */
+  transition-duration: var(--motion-duration-normaal);
+  /* In-en-uit: easing-uit legt het meeste af in de eerste 60ms en kruipt
+     dan naar het einde, dat leest als 'buigen en dan vastklikken'. Een
+     duw vertrekt en stopt zacht. */
+  transition-timing-function: var(--motion-easing-in-uit);
+}
+
+:where(.lucide-paintbrush) > :is(:nth-child(1), :nth-child(3)) {
+  scale: calc(1 + 0.1 * var(--c-nav-icon-progress))
+    calc(1 - 0.12 * var(--c-nav-icon-progress));
+  translate: calc(0.78px * var(--c-nav-icon-progress))
+    calc(0.97px * var(--c-nav-icon-progress));
+}
+
+:where(.lucide-paintbrush) > :nth-child(2) {
+  translate: calc(0.84px * var(--c-nav-icon-progress))
+    calc(1.02px * var(--c-nav-icon-progress));
+}
+
 /* ───── Een deel van het icoon beweegt ───── */
+
+/* Concepten: de pen (laatste pad) kantelt rond haar punt, alsof ze
+   schrijft; het notitieblok blijft staan */
+:where(.lucide-notebook-pen) > :last-child {
+  transform-origin: 12.5px 11.5px;
+  rotate: calc(-15deg * var(--c-nav-icon-progress));
+}
 
 /* Iemand toevoegen of verwijderen: het plus- of minteken (de lijnen)
    wordt groter, de persoon blijft staan */

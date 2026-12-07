@@ -1,23 +1,72 @@
-/* Figma: frame 'Header' (begroeting + datum, knoppen rechts) */
+/* Figma: frame 'Header' (begroeting + datum, knoppen rechts).
+   Een grid met benoemde vakken: de volgorde in de HTML blijft dezelfde,
+   enkel de plaats verschilt per scherm.
+   - Groot scherm: titels links; Voorlezen en de knoppen rechts, in het
+     midden van de twee regels.
+   - Gsm: Voorlezen rechts op de hoogte van de titel; de knoppen van de
+     pagina op een rij eronder.
+   - Met een terug-link (gsm en tablet, een bericht open): een eigen rij
+     onder de titel, terug links en Voorlezen rechts, zoals een app-balk. */
 .c-page-header {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-areas:
+    'eyebrow read actions'
+    'title read actions';
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-200);
+
+  @media (width < 48rem) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'eyebrow eyebrow'
+      'title read'
+      'actions actions';
+    column-gap: var(--space-200);
+
+    /* Een icoonknop (bv. Agenda delen) naast Voorlezen, op de rij van de
+       titel: geen extra rij. 8px tussen de twee knoppen, 16px tot de
+       titel. reading-flow: Tab volgt de rijen van het grid (knop, dan
+       Voorlezen), niet de DOM-volgorde (Voorlezen, dan knop). */
+    &[data-knoppen='naast-titel'] {
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      grid-template-areas:
+        'eyebrow eyebrow eyebrow'
+        'title actions read';
+      column-gap: var(--space-100);
+      reading-flow: grid-rows;
+
+      & .c-page-header__title {
+        margin-inline-end: var(--space-100);
+      }
+
+      & .c-page-header__actions {
+        margin-block-start: 0;
+      }
+    }
+  }
+
+  &:has(> .c-page-header__back) {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      'eyebrow eyebrow eyebrow'
+      'title title title'
+      'back . read'
+      'actions actions actions';
+  }
 }
 
-.c-page-header__titles {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-050);
-  min-inline-size: 0;
+/* Geen row-gap (een lege rij zou dan toch ruimte geven): marges */
+.c-page-header__eyebrow {
+  grid-area: eyebrow;
+  margin-block-end: var(--space-050);
 }
 
 .c-page-header__title {
+  grid-area: title;
   display: flex;
   align-items: center;
   gap: var(--space-150);
+  min-inline-size: 0;
 }
 
 /* Kleiner op smalle schermen, heading/32 vanaf tablet */
@@ -37,9 +86,48 @@
   }
 }
 
+.c-page-header__read {
+  grid-area: read;
+  justify-self: end;
+}
+
+/* Groot scherm: ruimte via marges, niet via column-gap. Zonder eigen
+   knoppen is de kolom actions leeg, en een gap zou Voorlezen dan toch van
+   de rand duwen. */
+@media (width >= 48rem) {
+  .c-page-header__read {
+    margin-inline-start: var(--space-200);
+  }
+
+  .c-page-header__actions {
+    margin-inline-start: var(--space-100);
+  }
+}
+
 .c-page-header__actions {
+  grid-area: actions;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-100);
+
+  /* Gsm: een eigen rij onder de titel, met dezelfde ruimte als vroeger */
+  @media (width < 48rem) {
+    margin-block-start: var(--space-200);
+  }
+
+  /* Leeg (actions = null): geen rij, ook geen marge */
+  &:empty {
+    display: none;
+  }
+}
+
+/* Terug en Voorlezen op een eigen rij: zelfde ruimte boven */
+.c-page-header__back,
+.c-page-header:has(> .c-page-header__back) .c-page-header__read {
+  margin-block-start: var(--space-200);
+}
+
+.c-page-header__back {
+  grid-area: back;
 }

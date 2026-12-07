@@ -39,6 +39,13 @@
   & .c-toggle-group__option {
     border-radius: var(--radius-small);
 
+    /* Gsm: iets minder ruimte opzij, zodat 'Alles · Aankondigingen ·
+       Gesprekken' op één regel past (292px nodig, 278px op een gsm van
+       360px). Nog altijd 8px tussen tekst en rand. */
+    @media (width < 48rem) {
+      padding-inline: var(--space-100);
+    }
+
     /* Geselecteerd: achtergrond + rand + kleur + weight, niet enkel kleur */
     &[aria-pressed='true'] {
       border-color: var(--color-border-default);
@@ -68,6 +75,29 @@
       border-block-end-color: var(--color-border-brand);
       color: var(--color-text-brand);
       font-weight: var(--font-weight-medium);
+    }
+
+    /* Smalle kaart: icoon boven het label, de teller als badge op het
+       icoon: zoals de tabbalk onderaan (herkenbaar). Naast elkaar hebben
+       drie tabs met icoon, label en teller ±420px nodig (gemeten); zo
+       bepaalt enkel het label de breedte van een tab.
+       Een container query (de kaart is een container, Card.css), geen
+       media query: het gaat om de breedte van de kaart, niet van het
+       scherm. Op een laptop (1024–1440px) is de lijst van Berichten maar
+       ±300px breed en viel 'Concepten' buiten de kaart. Op gsm verandert
+       er niets: daar is de kaart even smal. */
+    @container (width < 26.5rem) {
+      position: relative;
+      flex-direction: column;
+      gap: var(--space-050);
+      padding-inline: var(--space-050);
+
+      & .c-toggle-group__count {
+        position: absolute;
+        inset-block-start: var(--space-025);
+        /* Net rechts van het midden = rechtsboven op het icoon */
+        inset-inline-start: calc(50% + var(--space-050));
+      }
     }
   }
 }

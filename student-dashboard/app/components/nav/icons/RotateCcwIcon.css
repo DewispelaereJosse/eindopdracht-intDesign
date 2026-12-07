@@ -1,0 +1,75 @@
+/* Terugzetten: een zweepslag, zoals de laadcirkel van Windows. De pijl
+   draait één keer helemaal rond, tegen de klok in. Na een volle draai
+   ziet hij er weer net hetzelfde uit (zoals het tandwiel).
+
+   Twee tellers, elk van 0 naar 1, met een eigen easing:
+   - de punt: trekt traag op, schiet vooruit en remt zacht af
+   - de staart: vertrekt sneller dan de punt
+   Halverwege loopt de staart dus voor: de boog wordt korter (tot een
+   kwart draai). Op het einde haalt de punt hem in en is de boog weer
+   heel.
+
+   Geregistreerd als getal (@property): dan kan de browser de tellers
+   zelf laten overgaan. Een gewone custom property springt meteen naar
+   haar nieuwe waarde (→ les CSS Variables). */
+@property --c-rotate-ccw-head {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --c-rotate-ccw-tail {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+.c-nav-icon--rotate-ccw {
+  --c-rotate-ccw-head: var(--c-nav-icon-progress);
+  --c-rotate-ccw-tail: var(--c-nav-icon-progress);
+
+  /* Iets langer dan de andere iconen: een volle draai is een grotere
+     afstand, en deze knop gebruik je zelden (→ les Micro interactions:
+     wat zelden gebeurt, mag meer karakter hebben). */
+  transition-property: --c-rotate-ccw-head, --c-rotate-ccw-tail;
+  transition-timing-function:
+    cubic-bezier(0.7, 0, 0.2, 1), cubic-bezier(0.45, 0, 0.25, 1);
+  /* Heen en terug dezelfde duur. Laat je los terwijl hij nog draait, dan
+     keert de pijl vloeiend terug vanaf waar hij is (de browser maakt een
+     omgekeerde transition korter, naar hoe ver hij al was). Op de terugweg
+     loopt de staart niet voor (max(0, …) hieronder): de boog blijft heel. */
+  transition-duration: calc(1.5 * var(--motion-duration-traag));
+
+  /* Al helemaal rond (data-klaar, RotateCcwIcon.tsx): loslaten zet hem
+     meteen terug (duur 0 bij progress 0). Dat zie je niet: na een volle
+     draai is het beeld hetzelfde. Zo draait hij geen toer terug. Een
+     nieuwe hover (progress 1) speelt de zweepslag gewoon opnieuw. */
+  &[data-klaar] {
+    transition-duration: calc(
+      var(--c-nav-icon-progress) * 1.5 * var(--motion-duration-traag)
+    );
+  }
+}
+
+/* Boog en punt draaien samen, op het ritme van de punt. transform-origin
+   in eenheden van de viewBox (zie NavIcon.css). Geen eigen transition:
+   de teller beweegt al. */
+.c-nav-icon__spin {
+  transform-origin: 12px 12px;
+  rotate: calc(-360deg * var(--c-rotate-ccw-head));
+  transition: none;
+}
+
+/* De staart: hoeveel hij vóór loopt op de punt, als deel van de boog
+   (de boog is ongeveer 0.9 van een cirkel). De boog is 1 lang
+   (pathLength) en het streepje ook (dasharray 1). Een negatieve offset
+   schuift het begin (de staart) in de opening, de punt blijft staan
+   (→ les SVG: lijn tekenen met stroke-dasharray en stroke-dashoffset).
+   max(0, …): de staart komt nooit áchter de punt. */
+.c-nav-icon__tail {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(
+    -1 * max(0, var(--c-rotate-ccw-tail) - var(--c-rotate-ccw-head)) / 0.9
+  );
+  transition: none;
+}

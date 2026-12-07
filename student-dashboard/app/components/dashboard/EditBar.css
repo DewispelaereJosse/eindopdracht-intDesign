@@ -34,6 +34,9 @@
   max-inline-size: 100%;
   pointer-events: auto;
   translate: var(--c-edit-bar-x) var(--c-edit-bar-y);
+  /* Het Formaatpaneel hangt hieraan (SizePanel.css): de balk verandert
+     niet van maat bij een klik, de knoppen wel (scale bij :active) */
+  anchor-name: --bewerkbalk;
   /* Pijltjestoetsen: kort glijden. Op de initiële state, dus beide richtingen. */
   transition:
     translate var(--motion-duration-snel) var(--motion-easing-uit),

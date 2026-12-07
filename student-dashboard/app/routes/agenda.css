@@ -14,17 +14,28 @@
   gap: var(--space-200);
 }
 
-/* Checkboxes naast elkaar: ze horen samen (gestalt) */
+/* 'Toon:' links, de checkboxes ernaast. Een legend kan geen gewoon
+   flex-item zijn, daarom zweeft hij (float). De checkboxes staan in een
+   eigen flex-container: die schuift niet onder de float maar ernaast
+   (een flex-container ontwijkt floats). Wrappen ze op een smal scherm,
+   dan blijft de tweede regel uitgelijnd onder de eerste checkbox. */
 .p-agenda__layers {
-  flex-direction: row;
+  display: block;
+}
+
+.p-agenda__layer-options {
+  display: flex;
   flex-wrap: wrap;
   align-items: center;
-  column-gap: var(--space-200);
+  gap: var(--space-100) var(--space-200);
 }
 
 .p-agenda__legend-label {
   float: inline-start;
-  margin-inline-end: var(--space-050);
+  /* In het midden van een checkbox-regel (min. 2rem hoog, .c-choice in
+     form.css), dus op dezelfde lijn als 'Lessen' */
+  padding-block: calc((2rem - var(--line-height-20)) / 2);
+  margin-inline-end: var(--space-100);
   color: var(--color-text-subtle);
   font: var(--font-weight-regular) var(--font-size-14) / var(--line-height-20)
     var(--font-family-base);
@@ -40,6 +51,24 @@
   & p {
     margin-inline: var(--space-100);
   }
+
+  /* Gsm: één rij, nooit wrappen. Anders springt 'Afspraak toevoegen' naar
+     een nieuwe regel zodra 'Vandaag' verschijnt. Is de datum te lang
+     (bv. 5 dagen), dan breekt de datum zelf over twee regels: 2 × 20px =
+     even hoog als de knoppen, dus de rij wordt niet hoger. */
+  @media (width < 48rem) {
+    flex-wrap: nowrap;
+
+    & p {
+      min-inline-size: 0;
+      margin-inline: var(--space-050);
+    }
+  }
+}
+
+/* Gsm: Afspraak toevoegen aan de andere kant van de rij (rechts) */
+.p-agenda__add {
+  margin-inline-start: auto;
 }
 
 .p-agenda__legend {

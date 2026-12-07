@@ -13,6 +13,10 @@ interface DialogProps {
   onClose?: () => void
   /** Optionele knop links van de titel, bv. terug naar Instellingen */
   back?: ReactNode
+  /** Het kruisje rechtsboven. Uit bij een bevestiging die al een knop
+      'Annuleren' heeft: twee knoppen die hetzelfde doen is er een te veel.
+      Esc en een klik ernaast sluiten hem nog altijd. */
+  closeButton?: boolean
   children: ReactNode
 }
 
@@ -29,6 +33,7 @@ export function Dialog({
   ref,
   onClose,
   back,
+  closeButton = true,
   children,
 }: DialogProps) {
   const titleId = useId()
@@ -56,7 +61,9 @@ export function Dialog({
             </p>
           )}
         </div>
-        <IconButton icon={X} label="Sluiten" command="close" commandfor={id} />
+        {closeButton && (
+          <IconButton icon={X} label="Sluiten" command="close" commandfor={id} />
+        )}
       </div>
       {children}
     </dialog>

@@ -1,3 +1,5 @@
+// Eigen kleur: het palet. 'Aanpassen' van een kaart heeft een penseel
+// (EditBar.tsx): één icoon = één betekenis (→ les Affordances)
 import { Palette } from 'lucide-react'
 import {
   addTransitionType,
@@ -7,7 +9,10 @@ import {
   ViewTransition,
 } from 'react'
 import { useToast } from '~/context/ToastContext'
+import { DEFAULT_AGENDA_DAYS, useAgendaDays } from '~/lib/agendaDays'
+import { DEFAULT_DASHBOARD, updateDashboard } from '~/lib/dashboard'
 import {
+  DEFAULT_SETTINGS,
   useSettings,
   useUpdateSettings,
   type Settings,
@@ -17,11 +22,14 @@ import {
   type TextSize,
   type Theme,
 } from '~/lib/settings'
+import { RotateCcwIcon } from '../nav/icons/RotateCcwIcon'
+import { Button } from '../ui/Button'
 import { Dialog } from '../ui/Dialog'
 import { RadioSegment } from '../ui/RadioSegment'
 import { SwatchPicker } from '../ui/SwatchPicker'
 import { Switch } from '../ui/Switch'
 import { ColorSchemeDialog } from './ColorSchemeDialog'
+import { ResetSettingsDialog } from './ResetSettingsDialog'
 import '../ui/form.css'
 import './SettingsDialog.css'
 
@@ -133,6 +141,8 @@ function labelOf<T>(options: { value: T; label: string }[], value: T) {
  */
 export function SettingsDialog() {
   const settings = useSettings()
+  // Wat de agenda nu toont: zelf gekozen, of de standaard voor dit scherm
+  const agendaDays = useAgendaDays()
   const updateSettings = useUpdateSettings()
   const { showToast } = useToast()
   // Gekozen en geladen, maar de app wisselt nog (de transition): het veld
@@ -141,6 +151,8 @@ export function SettingsDialog() {
   const settingsRef = useRef<HTMLDialogElement>(null)
   const colorSchemeRef = useRef<HTMLDialogElement>(null)
   const moreRef = useRef<HTMLButtonElement>(null)
+  const resetRef = useRef<HTMLDialogElement>(null)
+  const resetButtonRef = useRef<HTMLButtonElement>(null)
 
   /** Opslaan + een melding die zegt wat er bewaard is. Elke wijziging
       krijgt een eigen melding: ze stapelen op, de oudere vervagen en
@@ -148,6 +160,21 @@ export function SettingsDialog() {
   function save(change: Partial<Settings>, what: string) {
     updateSettings(change)
     showToast(`Opgeslagen: ${what}`)
+  }
+
+  /** Thema, hoofdkleur of grijzen: álle kleuren veranderen tegelijk.
+      Zonder animatie flitst het hele scherm in één keer om. In een
+      transition met type 'kleur-wissel' vloeit het oude scherm zacht over
+      in het nieuwe (global.css). Werkt omdat de kleuren als attribuut op
+      <html> staan (root.tsx): dat verandert in dezelfde render, dus de
+      view transition ziet het oude en het nieuwe beeld.
+      'in-kaart': de pagina zelf doet geen paginawissel-animatie. */
+  function saveColors(change: Partial<Settings>, what: string) {
+    startTransition(() => {
+      addTransitionType('in-kaart')
+      addTransitionType('kleur-wissel')
+      save(change, what)
+    })
   }
 
   /** Ander lettertype: eerst maakt de dialoog vloeiend plaats (view
@@ -183,6 +210,35 @@ export function SettingsDialog() {
     colorSchemeRef.current?.close()
     settingsRef.current?.showModal()
     moreRef.current?.focus()
+  }
+
+  // 'Standaardinstellingen herstellen' wisselt ook van dialoog: eerst
+  // bevestigen (ResetSettingsDialog)
+  function openReset() {
+    settingsRef.current?.close()
+    resetRef.current?.showModal()
+  }
+
+  // Terug (of Annuleren): Instellingen opent met de focus op de knop
+  function backFromReset() {
+    resetRef.current?.close()
+    settingsRef.current?.showModal()
+    resetButtonRef.current?.focus()
+  }
+
+  /** Alles terug naar de standaard: de instellingen (DEFAULT_SETTINGS,
+      lib/settings.ts) én hoe Start eruitziet (DEFAULT_DASHBOARD: volgorde,
+      indeling, formaten en versiering van de kaarten, lib/dashboard.ts).
+      Het standaardlettertype eerst laden, zoals bij changeFont: anders
+      verspringt de tekst nog eens. Een ander lettertype typt de tekst
+      opnieuw in. */
+  async function resetSettings() {
+    const defaultFont = FONTS.find(font => font.value === DEFAULT_SETTINGS.font)
+    if (defaultFont) await loadFont(defaultFont.family)
+    updateSettings(DEFAULT_SETTINGS)
+    updateDashboard(DEFAULT_DASHBOARD)
+    showToast('Standaardinstellingen hersteld')
+    backFromReset()
   }
 
   return (
@@ -223,7 +279,7 @@ export function SettingsDialog() {
                         value={theme.value}
                         checked={settings.theme === theme.value}
                         onChange={() =>
-                          save(
+                          saveColors(
                             { theme: theme.value },
                             `thema ${theme.label.toLowerCase()}`,
                           )
@@ -243,7 +299,7 @@ export function SettingsDialog() {
                   )}
                   value={settings.brand}
                   onChange={brand =>
-                    save(
+                    saveColors(
                       { brand },
                       `hoofdkleur ${labelOf(BRAND_COLORS, brand).toLowerCase()}`,
                     )
@@ -282,7 +338,7 @@ export function SettingsDialog() {
                   hint="Uit: grijzen met een vleugje van je hoofdkleur"
                   checked={settings.neutralGrays}
                   onChange={neutralGrays =>
-                    save(
+                    saveColors(
                       { neutralGrays },
                       `neutrale grijzen ${onOff(neutralGrays)}`,
                     )
@@ -298,15 +354,21 @@ export function SettingsDialog() {
                   legend="Dagen in de agenda"
                   name="agenda-dagen"
                   options={AGENDA_DAYS}
-                  value={settings.agendaDays}
-                  onChange={agendaDays =>
+                  value={agendaDays}
+                  hintId="agenda-dagen-hint"
+                  onChange={days =>
                     save(
-                      { agendaDays },
-                      `${agendaDays} ${agendaDays === 1 ? 'dag' : 'dagen'} in de agenda`,
+                      { agendaDayChoice: days },
+                      `${days} ${days === 1 ? 'dag' : 'dagen'} in de agenda`,
                     )
                   }
                   stretch
                 />
+                <p id="agenda-dagen-hint" className="c-field__hint">
+                  {settings.agendaDayChoice === null
+                    ? `Standaard: ${DEFAULT_AGENDA_DAYS.phone} dag op gsm, ${DEFAULT_AGENDA_DAYS.larger} op een groter scherm.`
+                    : 'Zelf gekozen: geldt op elk scherm.'}
+                </p>
               </section>
 
               <section className="c-settings__group" aria-labelledby="taal">
@@ -415,7 +477,7 @@ export function SettingsDialog() {
                   hint="Donkerdere tekst en duidelijkere randen"
                   checked={settings.highContrast}
                   onChange={highContrast =>
-                    save(
+                    saveColors(
                       { highContrast },
                       `hoog contrast ${onOff(highContrast)}`,
                     )
@@ -433,10 +495,30 @@ export function SettingsDialog() {
               </section>
             </div>
           </form>
+
+          {/* Onderaan en apart (een lijn erboven): je gebruikt het zelden,
+              en het geldt voor álle instellingen, niet voor één groep
+              (→ les Design checklist, Gestalt: scheiden = meer ruimte).
+              Secondary, niet de hoofdkleur: het mag niet meer opvallen dan
+              de instellingen zelf. Zoals bij Windows en macOS. */}
+          <div className="c-settings__footer">
+            <Button
+              ref={resetButtonRef}
+              icon={RotateCcwIcon}
+              onClick={openReset}
+            >
+              Standaardinstellingen herstellen
+            </Button>
+          </div>
         </Dialog>
       </ViewTransition>
 
       <ColorSchemeDialog ref={colorSchemeRef} onBack={backToSettings} />
+      <ResetSettingsDialog
+        ref={resetRef}
+        onConfirm={resetSettings}
+        onBack={backFromReset}
+      />
     </>
   )
 }

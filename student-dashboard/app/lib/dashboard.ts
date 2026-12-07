@@ -20,12 +20,7 @@ export interface CardSize {
 
 export type DecorKind = 'geen' | 'kleur' | 'afbeelding'
 export type DecorColor =
-  | 'paars'
-  | 'blauw'
-  | 'turquoise'
-  | 'roze'
-  | 'bruin'
-  | 'grijs'
+  'paars' | 'blauw' | 'turquoise' | 'roze' | 'bruin' | 'grijs'
 export type DecorImage = 'bergen' | 'golven' | 'stippen' | 'eigen'
 export type DecorPosition = 'links' | 'rechts' | 'boven' | 'onder' | 'volledig'
 export type Transparency = 0 | 20 | 40 | 60 | 80 | 90
@@ -70,7 +65,9 @@ export const NO_DECORATION: Decoration = {
 export const DEFAULT_DASHBOARD: DashboardState = {
   order: ['lesrooster', 'opdrachten', 'resultaten', 'berichten'],
   layout: 'standaard',
-  mobileLayout: 'volledig',
+  // Gsm: standaard Compact (elke kaart Klein = een voorproefje met
+  // 'Toon alle'), anders is Start op gsm ±4 schermen lang
+  mobileLayout: 'compact',
   decorations: {},
   sizes: {},
   mobileHeights: {},
@@ -134,7 +131,10 @@ export function hasCustomSizes(state: DashboardState) {
 }
 
 /** De hoogte van een kaart op gsm */
-export function mobileHeightOf(state: DashboardState, id: CardId): MobileHeight {
+export function mobileHeightOf(
+  state: DashboardState,
+  id: CardId,
+): MobileHeight {
   return (
     state.mobileHeights[id] ??
     (state.mobileLayout === 'compact' ? 'klein' : 'groot')

@@ -1,3 +1,52 @@
+/* Aanpasmodus: 'Klaar' blijft bovenaan staan als je scrolt (elk scherm).
+   - 16px onder de titel, zoals 'Kaarten aanpassen' op gsm: de pagina zet
+     --space-layout tussen kop en deze rij, de negatieve marge maakt daar
+     16px van. Op gsm staat Klaar zo exact waar 'Kaarten aanpassen' stond.
+   - Gsm links (waar de knop stond), vanaf tablet rechts (daar stond de
+     knop rechts in de kop). De kaarten schuiven mee omlaag (kaart-vervaag).
+   - align-self = zo breed als de knop. Een volle strook zou de kaarten
+     ernaast onaanraakbaar maken als hij boven de kaarten zweeft.
+   - z-index boven de kaarten (een kaart die je schaalt heeft 2, CardSlot).
+   - Zweeft hij (stuck), dan krijgt hij een schaduw, zodat hij los van de
+     kaarten eronder staat (scroll-state query: zonder ondersteuning blijft
+     de knop gewoon zonder schaduw). */
+.p-start__done {
+  position: sticky;
+  z-index: 3;
+  inset-block-start: var(--space-200);
+  align-self: start;
+  margin-block-start: calc(var(--space-200) - var(--space-layout));
+  container-type: scroll-state;
+
+  @media (width >= 48rem) {
+    align-self: end;
+  }
+
+  /* De lijst van Button.css + de schaduw (transition vervangt de lijst) */
+  & .c-button {
+    transition:
+      background-color var(--motion-duration-snel) var(--motion-easing-uit),
+      scale var(--motion-duration-snel) var(--motion-easing-uit),
+      box-shadow var(--motion-duration-snel) var(--motion-easing-uit);
+  }
+
+  @container scroll-state(stuck: top) {
+    & .c-button {
+      box-shadow: var(--elevation-overlay);
+    }
+  }
+}
+
+/* Klaar kleeft bovenaan. Shift+Tab scrolt een knop tot de bovenrand van het
+   scherm: met deze strook komt hij onder Klaar te staan, niet erachter
+   (WCAG 2.4.11, zoals de tabbalk onderaan in global.css).
+   2.5rem = de hoogte van een knop (Button.css). */
+:root:has(.p-start__done) {
+  scroll-padding-block-start: calc(
+    var(--space-200) + 2.5rem + var(--space-100)
+  );
+}
+
 /* Grid met verschillende soorten inhoud: lijst, week, grafiek, berichten.
    Smal scherm (gsm, tablet): 1 kolom, per kaart Klein of Groot.
    Groot scherm: 6 kolommen en rijen van een vaste hoogte. Elke kaart neemt
@@ -19,6 +68,18 @@
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-layout);
 
+  /* Tablet: 2 kolommen. Smalle kaarten (Smal, Half) staan naast elkaar,
+     brede (Breed, Volledig) over de hele breedte (zie onder). Zo is er
+     minder scrollen dan met één kolom, en elke kaart blijft breed genoeg
+     voor haar inhoud (container queries in de kaarten). 'dense' vult een
+     open plek met de volgende smalle kaart; reading-flow houdt de
+     Tab-volgorde gelijk aan wat je ziet. */
+  @media (48rem <= width < 80rem) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: row dense;
+    reading-flow: grid-rows;
+  }
+
   @media (width >= 80rem) {
     grid-template-columns: repeat(6, minmax(0, 1fr));
     /* Vaste rijen: een kaart rekt niet meer mee met een hogere buur in een
@@ -36,6 +97,14 @@
 }
 
 .p-start > .c-card-slot {
+  @media (48rem <= width < 80rem) {
+    grid-column: span 2;
+
+    &:is([data-breedte='smal'], [data-breedte='half']) {
+      grid-column: span 1;
+    }
+  }
+
   @media (width >= 80rem) {
     --p-start-columns: 3;
     --p-start-rows: 2;
@@ -60,11 +129,30 @@
     }
   }
 
-  /* Gsm en tablet, Klein: een vaste hoogte, de inhoud scrolt in de kaart.
-     Behalve Resultaten: die grafiek scrolt nooit (zie onder). */
+  /* Gsm en tablet, Klein (enkel Opdrachten): een accordeon, geen
+     scrollvak. Een lijst die in de kaart scrolt is een val op touch: je duim
+     begint op de kaart en scrolt de lijst in plaats van de pagina. Dus:
+     dicht = enkel de kop (met "5 te doen · 1 te laat") en de knop 'Toon
+     alle …'; open = alle opdrachten (ShowAllButton). De state staat in
+     aria-expanded, CSS doet de rest (→ les Micro interactions: state →
+     attribuut → CSS). display: none haalt de lijst ook uit de
+     toegankelijkheidsboom en de Tab-volgorde. */
   @media (width < 80rem) {
-    &[data-gsm-hoogte='klein']:not(:has(.c-results-card)) {
-      block-size: 20rem;
+    &[data-gsm-hoogte='klein'] {
+      & .c-button.c-show-all {
+        display: flex;
+
+        /* Dicht: geen lijst erboven, dus ook geen ruimte ertussen */
+        &[aria-expanded='false'] {
+          margin-block-start: 0;
+        }
+      }
+
+      &
+        .c-card:has(.c-show-all[aria-expanded='false'])
+        .c-assignments-card__list {
+        display: none;
+      }
     }
   }
 }
@@ -85,11 +173,10 @@
 }
 
 /* De kaart vult haar vak; het laatste deel (de inhoud) neemt de rest van de
-   hoogte en scrollt als het niet past. Boven en onder geeft wat padding +
-   negatieve marge de focus ring plaats. Links en rechts: .c-card__scroll
-   (Card.css) zet de scrollbalk in de padding van de kaart, dus de inhoud
-   wordt niet smaller als je een kaart kleiner maakt, en blijft links en
-   rechts even ver van de rand. */
+   hoogte. Boven en onder geeft wat padding + negatieve marge de focus ring
+   plaats. Links en rechts: .c-card__scroll (Card.css) zet de scrollbalk in
+   de padding van de kaart, dus de inhoud wordt niet smaller als je een
+   kaart kleiner maakt, en blijft links en rechts even ver van de rand. */
 .p-start .c-card {
   min-block-size: 0;
 
@@ -98,25 +185,32 @@
     min-block-size: 0;
     margin-block: calc(-1 * var(--space-050));
     padding-block: var(--space-050);
-    overflow-y: auto;
-    overscroll-behavior: contain;
   }
 }
 
-/* Tijdens het aanpassen kan je niet in een kaart scrollen (ze is inert en
-   het kader ligt erop): dan ook geen scrollbalk, anders belooft die iets wat
-   niet werkt (false affordance, → les Affordances) */
-.p-start .c-card-slot[data-bewerken] .c-card > :last-child {
-  overflow: hidden;
+/* Enkel op een groot scherm scrollt de inhoud in de kaart (daar heb je een
+   muis en een vaste rijhoogte). Op gsm en tablet nooit: overflow: auto
+   maakt er een scroll-container van, en overscroll-behavior: contain liet
+   je veeg dan niet doorgaan naar de pagina, ook als er in de kaart niets
+   te scrollen viel. Je bleef 'hangen' op de kaart. */
+@media (width >= 80rem) {
+  .p-start .c-card > :last-child {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  /* Tijdens het aanpassen kan je niet in een kaart scrollen (ze is inert en
+     het kader ligt erop): dan ook geen scrollbalk, anders belooft die iets
+     wat niet werkt (false affordance, → les Affordances) */
+  .p-start .c-card-slot[data-bewerken] .c-card > :last-child {
+    overflow: hidden;
+  }
 }
 
-/* Gsm en tablet: Resultaten toont altijd de hele grafiek (de kaart groeit
-   mee). Een grafiek die je half ziet en apart moet scrollen, leest niet in
-   één oogopslag. */
+/* Gsm en tablet: de kaart groeit mee met Resultaten (de tabel) */
 @media (width < 80rem) {
   .p-start .c-results-card > :last-child {
     flex: none;
-    overflow: visible;
   }
 }
 

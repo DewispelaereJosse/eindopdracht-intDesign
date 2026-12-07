@@ -2,6 +2,9 @@
 .c-icon-button {
   --c-icon-button-background: var(--color-background-surface);
   --c-icon-button-background-hovered: var(--color-background-sunken);
+  --c-icon-button-background-pressed: var(--color-background-sunken);
+  --c-icon-button-color: var(--color-icon-default);
+  --c-icon-button-border: var(--color-border-default);
   /* Ook gelezen door een bewegend icoon dat zijn lijndikte moet kennen
      (SoundIcon): parent zet variables, child beslist */
   --c-icon-button-icon-size: 1.25rem;
@@ -12,10 +15,10 @@
   inline-size: 2.5rem;
   block-size: 2.5rem;
   padding: 0;
-  border: 1px solid var(--color-border-default);
+  border: 1px solid var(--c-icon-button-border);
   border-radius: var(--radius-medium);
   background-color: var(--c-icon-button-background);
-  color: var(--color-icon-default);
+  color: var(--c-icon-button-color);
   transition:
     background-color var(--motion-duration-snel) var(--motion-easing-uit),
     scale var(--motion-duration-snel) var(--motion-easing-uit);
@@ -30,6 +33,7 @@
   }
 
   &:active {
+    background-color: var(--c-icon-button-background-pressed);
     scale: 0.94;
   }
 
@@ -47,4 +51,15 @@
     color: var(--color-text-disabled);
     cursor: not-allowed;
   }
+}
+
+/* Primary: de belangrijkste actie van de pagina, zoals .c-button--primary
+   (bv. Afspraak toevoegen op gsm). Zelfde tokens: herkenbaar als
+   'hoofdknop', ook zonder tekst (→ les Affordances: meer nadruk). */
+.c-icon-button--primary {
+  --c-icon-button-background: var(--color-background-brand-default);
+  --c-icon-button-background-hovered: var(--color-background-brand-hovered);
+  --c-icon-button-background-pressed: var(--color-background-brand-pressed);
+  --c-icon-button-color: var(--color-text-inverse);
+  --c-icon-button-border: transparent;
 }

@@ -73,14 +73,20 @@
   min-inline-size: 0;
 }
 
+/* Naam en tijd op één regel. Past dat niet (een lang woord zoals
+   'Studentensecretariaat' in een smalle kaart), dan zakt de tijd naar een
+   eigen regel, nog altijd rechts. Zonder wrap stak de tijd buiten de kaart
+   (Start, 1280px) en kon je de lijst 4px opzij scrollen. */
 .c-message-row__top {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: var(--space-100);
+  column-gap: var(--space-100);
 }
 
 .c-message-row__time {
   flex-shrink: 0;
+  margin-inline-start: auto;
   color: var(--color-text-subtle);
   font: var(--font-weight-regular) var(--font-size-12) / var(--line-height-20)
     var(--font-family-base);

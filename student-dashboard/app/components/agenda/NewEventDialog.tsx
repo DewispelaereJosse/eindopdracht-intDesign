@@ -9,6 +9,20 @@ import { Dialog } from '../ui/Dialog'
 import '../ui/form.css'
 import './NewEventDialog.css'
 
+/** Elk kwartier van 08:00 tot 20:00 (dezelfde grenzen als vroeger min, max
+    en step op het tijdveld) */
+const TIMES = Array.from({ length: 49 }, (_, index) => {
+  const minutes = 8 * 60 + index * 15
+  const hour = String(Math.floor(minutes / 60)).padStart(2, '0')
+  return `${hour}:${String(minutes % 60).padStart(2, '0')}`
+})
+
+/** De keuzes, met het uur van een bestaande afspraak erbij als dat
+    tussen twee kwartieren valt (anders zou de select het niet tonen) */
+function timeOptions(current: string) {
+  return TIMES.includes(current) ? TIMES : [...TIMES, current].sort()
+}
+
 interface Errors {
   titel?: string
   datum?: string
@@ -176,39 +190,46 @@ export function NewEventDialog({ id, event, onClose }: NewEventDialogProps) {
               <label htmlFor={ids.van} className="c-field__label">
                 Van
               </label>
-              <input
+              {/* Een select in plaats van type="time": het menu van een tijdveld
+                  tekent het systeem zelf (los van het design, en met uren
+                  buiten 08–20). Dit menu volgt de tokens (form.css). */}
+              <select
                 id={ids.van}
                 name="van"
-                type="time"
-                className="c-input c-input--uur"
+                className="c-select c-input--uur"
                 defaultValue={event && !event.allDay ? timeOf(event.start) : '18:00'}
-                min="08:00"
-                max="20:00"
-                step={900}
                 disabled={allDay}
                 required
                 onChange={() => clearError('tot')}
-              />
+              >
+                {timeOptions(
+                  event && !event.allDay ? timeOf(event.start) : '18:00',
+                ).map(time => (
+                  <option key={time}>{time}</option>
+                ))}
+              </select>
             </div>
             <div className="c-field">
               <label htmlFor={ids.tot} className="c-field__label">
                 Tot
               </label>
-              <input
+              <select
                 id={ids.tot}
                 name="tot"
-                type="time"
-                className="c-input c-input--uur"
+                className="c-select c-input--uur"
                 defaultValue={event && !event.allDay ? timeOf(event.end) : '20:00'}
-                min="08:00"
-                max="20:00"
-                step={900}
                 disabled={allDay}
                 required
                 aria-invalid={errors.tot ? true : undefined}
                 aria-describedby={`${ids.tot}-fout`}
                 onChange={() => clearError('tot')}
-              />
+              >
+                {timeOptions(
+                  event && !event.allDay ? timeOf(event.end) : '20:00',
+                ).map(time => (
+                  <option key={time}>{time}</option>
+                ))}
+              </select>
             </div>
           </div>
           <FieldError id={`${ids.datum}-fout`} message={errors.datum} />

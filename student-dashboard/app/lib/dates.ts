@@ -125,6 +125,11 @@ export function formatMonth(day: string) {
   return MONTHS_LONG[parts(day).month - 1]
 }
 
+/** "2026-11-19" → "nov" (waar weinig plaats is, bv. de agenda op gsm) */
+export function formatMonthShort(day: string) {
+  return MONTHS_SHORT[parts(day).month - 1]
+}
+
 export function formatWeekdayShort(day: string) {
   return capitalize(DAYS_SHORT[weekdayOf(day)])
 }

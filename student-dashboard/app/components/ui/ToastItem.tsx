@@ -36,6 +36,10 @@ export function ToastItem({ toast, isNewest, onHide }: ToastItemProps) {
   const [hovered, setHovered] = useState(false)
   const [focused, setFocused] = useState(false)
   const paused = hovered || focused
+  // De versie waarvoor het vinkje al popte. Daarna geen animatie meer:
+  // verhuist de stapel naar een dialoog (Toast.tsx), dan start de browser
+  // een CSS-animatie anders opnieuw.
+  const [poppedVersion, setPoppedVersion] = useState<number | null>(null)
 
   // Effect event: leest altijd de nieuwste onHide, zonder dat de timer
   // opnieuw begint telkens de stapel verandert (bron: react.dev)
@@ -99,12 +103,14 @@ export function ToastItem({ toast, isNewest, onHide }: ToastItemProps) {
         onFocus={() => setFocused(true)}
         onBlur={handleBlur}
       >
-        {/* key = version: bij een nieuwe tekst popt het vinkje opnieuw,
-            zo zie je dat de melding iets nieuws zegt */}
+        {/* Bij een nieuwe tekst (version) popt het vinkje opnieuw: zo zie
+            je dat de melding iets nieuws zegt. Eén keer per versie
+            (data-pop, Toast.css). */}
         <CircleCheck
-          key={toast.version}
           className="c-toast__icon"
           aria-hidden="true"
+          data-pop={poppedVersion !== toast.version || undefined}
+          onAnimationEnd={() => setPoppedVersion(toast.version)}
         />
         <p className="text-label-14">{toast.text}</p>
         <IconButton

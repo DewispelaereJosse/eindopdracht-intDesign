@@ -96,7 +96,9 @@ export default function ProgressPage() {
             <thead>
               <tr>
                 <th scope="col">Vak</th>
-                <th scope="col">Jaar</th>
+                <th scope="col" className="p-studieoverzicht__year-column">
+                  Jaar
+                </th>
                 <th scope="col" className="c-table__number">
                   <abbr title="studiepunten">SP</abbr>
                 </th>
@@ -106,8 +108,16 @@ export default function ProgressPage() {
             <tbody>
               {courses.map(course => (
                 <tr key={course.id}>
-                  <th scope="row">{course.name}</th>
-                  <td>
+                  <th scope="row">
+                    {course.name}
+                    {/* Smalle tabel (gsm): het jaar onder de naam, de kolom
+                        Jaar verdwijnt (CSS). Altijd maar één van beide
+                        zichtbaar, dus ook maar één keer voorgelezen. */}
+                    <span className="p-studieoverzicht__year-inline">
+                      <YearBadge year={course.year} />
+                    </span>
+                  </th>
+                  <td className="p-studieoverzicht__year-column">
                     <YearBadge year={course.year} />
                   </td>
                   <td className="c-table__number">{course.credits}</td>
@@ -119,9 +129,10 @@ export default function ProgressPage() {
             </tbody>
             <tfoot>
               <tr>
-                <th scope="row" colSpan={2}>
-                  Totaal
-                </th>
+                <th scope="row">Totaal</th>
+                {/* Een eigen cel (geen colSpan): verdwijnt mee met de
+                    kolom Jaar, zodat SP en Status uitgelijnd blijven */}
+                <td className="p-studieoverzicht__year-column" />
                 <td className="c-table__number">{enrolledTotal}</td>
                 <td />
               </tr>

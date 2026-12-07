@@ -4,9 +4,11 @@
   align-items: start;
   gap: var(--space-layout);
 
-  /* Breed: lijst + bericht naast elkaar */
+  /* Breed: lijst + bericht naast elkaar. Minstens 21.5rem: dan passen de
+     filters (Alles · Aankondigingen · Gesprekken, 284px gemeten) op één
+     regel in de kaart. Bij 20rem braken ze op 1024–1280px over 2 regels. */
   @media (width >= 64rem) {
-    grid-template-columns: minmax(20rem, 0.55fr) minmax(0, 1fr);
+    grid-template-columns: minmax(21.5rem, 0.55fr) minmax(0, 1fr);
   }
 
   /* Smal: is er een bericht open, dan verdwijnt de lijst; anders het lege vak */
@@ -90,6 +92,30 @@
   & .c-toggle-group--segment {
     flex-wrap: wrap;
     align-self: flex-start;
+  }
+}
+
+/* De filters in een smalle kaart (container query, de kaart is een
+   container). Gemeten: met 12px opzij 308px breed, met 8px 284px.
+   - Smaller dan 19.5rem (laptop): 8px opzij, zoals op gsm (ToggleGroup.css).
+   - Smaller dan 18rem (gsm van 360px: 278px): het segment vult de breedte
+     en de drie opties delen de ruimte: minstens 4px opzij, in de praktijk
+     ±6px. Beter dan 'Gesprekken' alleen op een tweede regel. */
+@container (width < 19.5rem) {
+  .p-berichten__controls .c-toggle-group--segment .c-toggle-group__option {
+    padding-inline: var(--space-100);
+  }
+}
+
+@container (width < 18rem) {
+  .p-berichten__controls .c-toggle-group--segment {
+    align-self: stretch;
+
+    & .c-toggle-group__option {
+      flex: 1 1 auto;
+      justify-content: center;
+      padding-inline: var(--space-050);
+    }
   }
 }
 

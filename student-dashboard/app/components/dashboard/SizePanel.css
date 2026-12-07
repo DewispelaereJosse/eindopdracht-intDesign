@@ -6,7 +6,17 @@
   /* De standaard van een popover (midden van het scherm) uitzetten */
   inset: auto;
   margin: var(--space-100);
+  /* Waar: space-100 boven de rand van de bewerkbalk (anchor-name in
+     EditBar.css), niet boven de knop Formaat. Anders plakken twee paarse
+     kaders tegen elkaar (→ les Design checklist, Gestalt: scheiden = meer
+     witruimte). En de knop krimpt even bij een klik (:active): hing het
+     paneel aan de knop, dan zakte het mee en 'trilde' het bij het
+     sluiten. Horizontaal blijft het boven het midden van de knop (het
+     impliciete anker van de popover): een knop die vanuit zijn midden
+     krimpt, verschuift zijn midden niet. Past het niet boven de balk,
+     dan flipt het naar onder. */
   position-area: block-start;
+  inset-block-end: anchor(--bewerkbalk top);
   position-try-fallbacks: flip-block, flip-inline;
   flex-direction: column;
   gap: var(--space-stack);

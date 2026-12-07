@@ -74,6 +74,31 @@
   grid-column: 1 / -1;
 }
 
+/* Contract: past de tabel niet (gsm, ±25rem nodig), dan geen horizontaal
+   scrollen (de status, het belangrijkste, viel dan net buiten beeld en een
+   scrollbalk zie je op gsm niet). Het jaar verhuist onder de vaknaam en de
+   kolom Jaar verdwijnt; de status mag over 2 regels lopen. Zo blijft alle
+   info zichtbaar (→ les Data visualisatie: op mobiel minder kolommen).
+   display: none haalt de verborgen kopie ook uit de toegankelijkheidsboom. */
+.p-studieoverzicht__year-inline {
+  display: none;
+}
+
+@container tabel (width < 25rem) {
+  .p-studieoverzicht__year-column {
+    display: none;
+  }
+
+  .p-studieoverzicht__year-inline {
+    display: block;
+    margin-block-start: var(--space-050);
+  }
+
+  .c-table .c-status-badge {
+    white-space: normal;
+  }
+}
+
 .p-studieoverzicht__donut {
   display: flex;
   align-items: center;

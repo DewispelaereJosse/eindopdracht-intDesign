@@ -29,6 +29,7 @@ export function DeleteDocumentDialog({
 
   return (
     <Dialog
+      closeButton={false}
       id="document-verwijderen"
       ref={dialogRef}
       title="Document verwijderen?"

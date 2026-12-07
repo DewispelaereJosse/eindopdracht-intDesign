@@ -1,6 +1,8 @@
-import { Inbox } from 'lucide-react'
+// Concepten: notitieblok met pen, niet het potlood van 'Kaarten aanpassen'
+// en niet het document met pen van 'Ondertekenen' (Contracten). Eén icoon =
+// één betekenis (→ les Affordances)
+import { ChevronLeft, Inbox, NotebookPen } from 'lucide-react'
 import { SendIcon } from '~/components/nav/icons/SendIcon'
-import { PencilIcon } from '~/components/nav/icons/PencilIcon'
 import {
   addTransitionType,
   startTransition,
@@ -11,12 +13,14 @@ import { Outlet, useParams } from 'react-router'
 import { MessageRow } from '~/components/messages/MessageRow'
 import { NewMessageDialog } from '~/components/messages/NewMessageDialog'
 import { Button } from '~/components/ui/Button'
+import { IconButtonLink } from '~/components/ui/IconButton'
 import { Card } from '~/components/ui/Card'
 import { PageHeader } from '~/components/ui/PageHeader'
 import { ToggleGroup, type ToggleOption } from '~/components/ui/ToggleGroup'
 import { useStudy } from '~/context/StudyContext'
 import type { Draft, Message, SentMessage } from '~/data/types'
 import { formatMessageTime } from '~/lib/dates'
+import { useMediaQuery } from '~/lib/useIsPhone'
 import './berichten.css'
 import './bericht.css'
 
@@ -41,6 +45,8 @@ function matchesFilter(message: Message, filter: Filter) {
  */
 export default function MessagesPage() {
   const { messageId } = useParams()
+  // Smal (zoals berichten.css): met een open bericht is de lijst weg
+  const isNarrow = useMediaQuery('(width < 64rem)')
   const { messages, sent, drafts, unreadCount } = useStudy()
   const [folder, setFolder] = useState<Folder>('ontvangen')
   const [filter, setFilter] = useState<Filter>('alles')
@@ -104,7 +110,7 @@ export default function MessagesPage() {
     {
       value: 'concepten',
       label: 'Concepten',
-      icon: PencilIcon,
+      icon: NotebookPen,
       count: drafts.length,
       countLabel: drafts.length === 1 ? 'concept' : 'concepten',
     },
@@ -124,6 +130,18 @@ export default function MessagesPage() {
       <PageHeader
         eyebrow="Aankondigingen van docenten en gesprekken met medestudenten"
         title="Berichten"
+        back={
+          // Gsm en tablet: met een open bericht is de lijst weg. Dit brengt
+          // je terug (een link: navigeren, → les Routing). Breed scherm:
+          // lijst en bericht staan naast elkaar, dan is hij niet nodig.
+          messageId && isNarrow ? (
+            <IconButtonLink
+              to="/berichten"
+              icon={ChevronLeft}
+              label="Terug naar alle berichten"
+            />
+          ) : undefined
+        }
       />
 
       {/* Eigen boundaries rond lijst en bericht: een ander bericht openen

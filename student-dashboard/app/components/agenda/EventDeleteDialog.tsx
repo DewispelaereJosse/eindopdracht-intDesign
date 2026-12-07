@@ -31,6 +31,7 @@ export function EventDeleteDialog({
 }: EventDeleteDialogProps) {
   return (
     <Dialog
+      closeButton={false}
       id={id}
       ref={ref}
       title="Afspraak verwijderen?"

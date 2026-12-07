@@ -1,3 +1,4 @@
+import { CircleExclamationPoint } from 'lucide-react'
 import {
   addTransitionType,
   startTransition,
@@ -7,10 +8,12 @@ import {
 import { findCourse, gradeScale, results } from '~/data'
 import type { Decoration } from '~/lib/dashboard'
 import { formatNumber } from '~/lib/dates'
+import { useIsPhone } from '~/lib/useIsPhone'
 import { ResultsChart, type ResultRow } from '../charts/ResultsChart'
 import { Card } from '../ui/Card'
 import { ToggleGroup } from '../ui/ToggleGroup'
 import '../ui/table.css'
+import './ResultsCard.css'
 
 type View = 'grafiek' | 'tabel'
 
@@ -23,9 +26,15 @@ const VIEWS = [
  * Figma: kaart 'Resultaten per vak'.
  * Vraag: bij welk vak loop ik achter? Laagste gemiddelde bovenaan.
  * De tabel is de tekstversie van dezelfde data (→ les Data visualisatie).
+ * Gsm: enkel de tabel. De scores staan er als getal, en balken naast lange
+ * vaknamen worden op een smal scherm te kort om iets te zeggen (→ les Data
+ * visualisatie: op mobiel minder labels, of een tabel).
  */
 export function ResultsCard({ decoration }: { decoration?: Decoration }) {
   const [view, setView] = useState<View>('grafiek')
+  const isPhone = useIsPhone()
+  // Wat er nu getoond wordt: op gsm altijd de tabel (berekend, geen state)
+  const shown: View = isPhone ? 'tabel' : view
 
   const rows: ResultRow[] = [...results]
     .sort((a, b) => a.average - b.average)
@@ -61,23 +70,26 @@ export function ResultsCard({ decoration }: { decoration?: Decoration }) {
       linkHint="naar je studieoverzicht"
       decoration={decoration}
       actions={
-        <ToggleGroup
-          label="Toon als"
-          options={VIEWS}
-          value={view}
-          onChange={changeView}
-        />
+        // Op gsm valt er niets te kiezen: geen knoppen die niets doen
+        !isPhone && (
+          <ToggleGroup
+            label="Toon als"
+            options={VIEWS}
+            value={view}
+            onChange={changeView}
+          />
+        )
       }
     >
       {/* update="none": verhuist of schaalt de kaart, dan beweegt de inhoud
           mee met de kaart, niet als een aparte laag (anders loopt ze achter) */}
       <ViewTransition
-        key={view}
+        key={shown}
         enter="vervaag-in"
         exit="vervaag-uit"
         update="none"
       >
-        {view === 'grafiek' ? (
+        {shown === 'grafiek' ? (
           <ResultsChart
             rows={rows}
             max={gradeScale.max}
@@ -113,7 +125,23 @@ export function ResultsCard({ decoration }: { decoration?: Decoration }) {
                   <tr key={row.id}>
                     <th scope="row">{row.name}</th>
                     <td className="c-table__number">
-                      {formatNumber(row.average)} / {gradeScale.max}
+                      {/* Onder 10: icoon + kleur (zoals in de grafiek) en
+                          verborgen tekst, niet enkel kleur (→ les
+                          Accessibility) */}
+                      {row.average < gradeScale.pass ? (
+                        <span className="c-results-card__below">
+                          <CircleExclamationPoint aria-hidden="true" />
+                          {formatNumber(row.average)} / {gradeScale.max}
+                          <span className="visually-hidden">
+                            {' '}
+                            (onder {gradeScale.pass})
+                          </span>
+                        </span>
+                      ) : (
+                        <>
+                          {formatNumber(row.average)} / {gradeScale.max}
+                        </>
+                      )}
                     </td>
                     <td className="c-table__number">
                       {formatNumber(row.classAverage)}

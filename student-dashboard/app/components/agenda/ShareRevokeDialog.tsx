@@ -23,6 +23,7 @@ export function ShareRevokeDialog({
 }: ShareRevokeDialogProps) {
   return (
     <Dialog
+      closeButton={false}
       id="delen-intrekken"
       ref={ref}
       title="Delen intrekken?"

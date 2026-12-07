@@ -12,7 +12,7 @@ export default function TestPage() {
   if (!test) {
     return (
       <>
-        <title>{`Toets niet gevonden · ${course.name}`}</title>
+        <title>{`Toets niet gevonden · ${course.name} · Mijn studie`}</title>
         <p>Deze toets bestaat niet bij {course.name}.</p>
         <p>
           <ButtonLink to="..">Naar het vak</ButtonLink>

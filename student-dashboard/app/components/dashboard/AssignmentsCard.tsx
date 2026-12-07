@@ -1,3 +1,4 @@
+import { useId } from 'react'
 import { Link } from 'react-router'
 import { useStudy } from '~/context/StudyContext'
 import { findCourse } from '~/data'
@@ -6,6 +7,7 @@ import { formatDeadline } from '~/lib/dates'
 import { isOpen } from '~/lib/study'
 import { AssignmentStatusBadge } from '../courses/AssignmentStatusBadge'
 import { Card } from '../ui/Card'
+import { ShowAllButton } from './ShowAllButton'
 import './AssignmentsCard.css'
 
 /**
@@ -14,6 +16,7 @@ import './AssignmentsCard.css'
  */
 export function AssignmentsCard({ decoration }: { decoration?: Decoration }) {
   const { assignments } = useStudy()
+  const listId = useId()
 
   const open = assignments
     .filter(isOpen)
@@ -38,15 +41,16 @@ export function AssignmentsCard({ decoration }: { decoration?: Decoration }) {
       decoration={decoration}
     >
       {open.length > 0 ? (
-        // Scrollt binnen de kaart. tabIndex zodat je ook met het toetsenbord
-        // kan scrollen; overscroll-behavior: de pagina scrollt niet mee.
+        // Groot scherm: scrollt binnen de kaart. tabIndex zodat je ook met
+        // het toetsenbord kan scrollen. Gsm en tablet: nooit een scrollvak,
+        // op Klein dicht (accordeon) met 'Toon alle' (ShowAllButton).
         <div
           className="c-assignments-card__scroller c-card__scroll"
           tabIndex={0}
           role="region"
           aria-label="Open opdrachten"
         >
-          <ul className="c-assignments-card__list">
+          <ul id={listId} className="c-assignments-card__list">
             {open.map(assignment => (
               <li key={assignment.id}>
                 <Link
@@ -69,6 +73,15 @@ export function AssignmentsCard({ decoration }: { decoration?: Decoration }) {
               </li>
             ))}
           </ul>
+          {/* Gsm en tablet, kaart op Klein: de lijst is dicht, deze knop
+              klapt ze ter plekke open (start.css) */}
+          {open.length > 0 && (
+            <ShowAllButton
+              total={open.length}
+              noun="opdrachten"
+              controls={listId}
+            />
+          )}
         </div>
       ) : (
         <p className="text-subtle">Alles is ingediend. Goed bezig!</p>

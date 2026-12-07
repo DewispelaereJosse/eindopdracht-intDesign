@@ -28,8 +28,8 @@ interface SizePanelProps {
   name: string
   size: CardSize
   mobileHeight: MobileHeight
-  /** Grafieken scrollen nooit: daar kan 'Klein' op gsm niet */
-  canBeSmallOnMobile: boolean
+  /** Waarom 'Klein' op gsm niet kan voor deze kaart. Leeg = het kan wel. */
+  noSmallOnMobile?: string
   onResize: (size: CardSize) => void
   onMobileHeight: (height: MobileHeight) => void
   /** Eén plaats naar voren of naar achteren in de volgorde */
@@ -53,13 +53,14 @@ export function SizePanel({
   name,
   size,
   mobileHeight,
-  canBeSmallOnMobile,
+  noSmallOnMobile,
   onResize,
   onMobileHeight,
   canMoveEarlier,
   canMoveLater,
   onMove,
 }: SizePanelProps) {
+  const canBeSmallOnMobile = !noSmallOnMobile
   const titleId = useId()
 
   return (
@@ -107,9 +108,7 @@ export function SizePanel({
           onChange={onMobileHeight}
         />
         <p className="c-size-panel__hint">
-          {canBeSmallOnMobile
-            ? 'Klein: de inhoud scrolt in de kaart.'
-            : 'Een grafiek scrolt nooit: je ziet ze altijd helemaal.'}
+          {noSmallOnMobile ?? 'Klein: dicht, open met ‘Toon alle’.'}
         </p>
       </div>
 

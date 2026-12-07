@@ -13,6 +13,13 @@
   color: var(--color-text-default);
   box-shadow: var(--elevation-overlay);
   overscroll-behavior: contain;
+  /* Scrollbar zonder eigen achtergrond (track transparant): anders maakt
+     het grijze vlak de ronde hoek recht. Gewone breedte, niet 'thin': dan
+     blijven de pijltjes, voor wie liever klikt dan scrolt (→ les
+     Accessibility). 'both-edges' houdt even veel ruimte links als
+     rechts, zodat de inhoud symmetrisch blijft. */
+  scrollbar-color: var(--color-border-hovered) transparent;
+  scrollbar-gutter: stable both-edges;
 
   /* Binnenkomen en vertrekken. display en overlay animeren met allow-discrete,
      de beginstand bij het openen staat in @starting-style. */
@@ -81,7 +88,13 @@
   margin-block-end: var(--space-300);
 }
 
+/* Titel en beschrijving: samen een groep, dus dicht bij elkaar (8px),
+   maar niet tegen elkaar. Duidelijk minder dan de 24px naar de inhoud en
+   de knoppen eronder (gestalt: groeperen = minder witruimte, scheiden =
+   meer, → les Design checklist) */
 .c-dialog__titles {
+  display: grid;
+  gap: var(--space-100);
   flex: 1;
   min-inline-size: 0;
 }

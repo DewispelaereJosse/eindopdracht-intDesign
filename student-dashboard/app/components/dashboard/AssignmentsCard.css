@@ -1,10 +1,16 @@
 /* Figma: component 'Opdracht' */
 .c-assignments-card__scroller {
   max-block-size: 22rem;
-  /* De scrollbalk staat in de padding van de kaart (.c-card__scroll) */
-  overflow-y: auto;
-  overscroll-behavior: contain;
   border-radius: var(--radius-medium);
+
+  /* Enkel op een groot scherm een scrollvak. De scrollbalk staat in de
+     padding van de kaart (.c-card__scroll). Op gsm en tablet nooit:
+     overscroll-behavior: contain hield je veeg dan op de kaart vast, ook
+     als er niets te scrollen viel (zie start.css). */
+  @media (width >= 80rem) {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
 }
 
 .c-assignments-card__list {

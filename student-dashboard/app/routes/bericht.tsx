@@ -28,7 +28,11 @@ export default function MessageDetail() {
     )
   }
 
-  const replies = sent.filter(item => item.replyTo === message.id)
+  // 'sent' staat nieuwste eerst (Verzonden, StudyContext). Een gesprek leest
+  // van boven naar onder: oudste eerst, je laatste antwoord net boven het
+  // antwoordveld. filter geeft een nieuwe array, dus reverse past de state
+  // niet aan.
+  const replies = sent.filter(item => item.replyTo === message.id).reverse()
   const title = message.title ?? `Gesprek met ${message.from.name}`
 
   return (
